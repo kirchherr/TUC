@@ -73,8 +73,29 @@ jobs:
           assert importlib.util.find_spec("pip") is None
           assert importlib.util.find_spec("ensurepip") is None
           assert not Path("/opt/tuc/src/tuc/_context_exclusion_canary.txt").exists()
-          print(json.dumps({"status":"PASS","python":platform.python_version(),"numpy_present":False,"pip_present":False,"ensurepip_present":False,"context_canary_excluded":True}))
+          assert not any(Path("/run/tuc-updates").glob("*.deb"))
+          packages = {}
+          for stanza in Path("/var/lib/dpkg/status").read_text(encoding="utf-8").split("\n\n"):
+              fields = dict(line.split(": ", 1) for line in stanza.splitlines()
+                            if ": " in line and not line.startswith((" ", "\t")))
+              name = fields.get("Package")
+              if fields.get("Status") == "install ok installed" and name in {
+                  "libpam0g", "libpam-modules-bin", "libpam-modules", "libpam-runtime",
+                  "libzstd1", "zlib1g",
+              }:
+                  assert name not in packages
+                  packages[name] = fields["Version"]
+          print(json.dumps({"status":"PASS","python":platform.python_version(),"numpy_present":False,"pip_present":False,"ensurepip_present":False,"context_canary_excluded":True,"security_packages":packages,"package_archives_absent":True}))
           ' > "$RUNNER_TEMP/research-worker/runtime-canary.json"
+          python -I -S - <<'PY'
+          import json, os
+          from pathlib import Path
+          lock = Path("docker/research-source-worker/security-packages.json")
+          expected = {p["name"]: p["version"] for p in json.loads(lock.read_bytes())["packages"]}
+          path = Path(os.environ["RUNNER_TEMP"]) / "research-worker/runtime-canary.json"
+          assert json.loads(path.read_bytes())["security_packages"] == expected
+          print("Installed security packages match the reviewed lock")
+          PY
       - name: Reject host-network build requests without client entitlement
         run: |
           set -euo pipefail

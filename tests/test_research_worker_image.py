@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from hashlib import sha256
 from pathlib import Path
 
@@ -58,8 +59,15 @@ def test_current_sbom_binds_context_policy_and_keeps_historical_profile_distinct
         assert properties[f"tuc:material:{name}:sha256"] == sha256(data).hexdigest()
         assert properties[f"tuc:material:{name}:path"] == relative
     assert first["components"][0]["hashes"][0]["content"] == IMAGE.split("sha256:")[1]
-    assert len(first["components"]) == 1
-    assert first["dependencies"][0]["dependsOn"] == [first["components"][0]["bom-ref"]]
+    lock = json.loads((ROOT / GENERATOR._FILES["security_package_lock"]).read_bytes())
+    packages = first["components"][1:]
+    assert len(packages) == 6
+    assert {item["name"]: (item["version"], item["hashes"][0]["content"]) for item in packages} == {
+        item["name"]: (item["version"], item["sha256"]) for item in lock["packages"]
+    }
+    assert first["dependencies"][0]["dependsOn"] == [
+        component["bom-ref"] for component in first["components"]
+    ]
 
 
 @pytest.fixture
@@ -72,7 +80,7 @@ def materials(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "drift", ["floating-base", "extra-stage", "hidden-stage", "invalid-digest"]
+    "drift", ["floating-base", "extra-stage", "hidden-stage", "invalid-digest", "changed-package"]
 )
 def test_sbom_rejects_unlisted_build_inputs(materials, drift):
     recipe = materials / "docker/research-source-worker/Dockerfile"
@@ -82,6 +90,8 @@ def test_sbom_rejects_unlisted_build_inputs(materials, drift):
         recipe.write_text(recipe.read_text() + "\nFROM alpine:latest\n")
     elif drift == "hidden-stage":
         recipe.write_text(recipe.read_text() + "\n  from\talpine:latest\n")
+    elif drift == "changed-package":
+        recipe.write_text(recipe.read_text().replace("/updates/zlib1g.deb", "/updates/other.deb"))
     else:
         recipe.write_text(recipe.read_text().replace(IMAGE, IMAGE[:-1] + "g"))
     with pytest.raises(ValueError, match="supply-chain pins rejected"):
