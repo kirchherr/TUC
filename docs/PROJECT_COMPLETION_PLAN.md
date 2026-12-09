@@ -9,12 +9,14 @@ Updated on 2026-11-13 with the normally merged #143 source `8044760`, its
 Security findings from the actual image require the current refresh and a new
 candidate pin; the successful dry-run is not the M0 freeze.
 
-December 7 update. The `fdfcc19` candidate also needs replacement after Debian
-published fixes for eleven matches in its worker. Review the six signed-index
-package pins, then build on protected `main`, scan the actual rebuilt image and
-bind the new wheel to the handoff before M1. Review the external operator's
-actual host filter configuration and applicable libseccomp fixes alongside
-their execution evidence. [December worker security review](evidence/RESEARCH_WORKER_SECURITY_20261207.md)
+PR [#147](https://github.com/kirchherr/TUC/pull/147) brought the December 7
+package fixes to `main`. The December 9 scan of `1ce21db` found 40 matches
+with newly available fixes across ten glibc and util-linux packages. Review
+the updated package pins and rebuilt image before the protected candidate
+build, then bind the selected wheel to the handoff before M1. Review the
+external operator's host filter configuration and applicable libseccomp fixes
+alongside their execution evidence.
+[December 9 worker security review](evidence/RESEARCH_WORKER_SECURITY_20261209.md)
 
 ## What completion means
 

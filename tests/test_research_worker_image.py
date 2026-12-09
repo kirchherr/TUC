@@ -61,7 +61,7 @@ def test_current_sbom_binds_context_policy_and_keeps_historical_profile_distinct
     assert first["components"][0]["hashes"][0]["content"] == IMAGE.split("sha256:")[1]
     lock = json.loads((ROOT / GENERATOR._FILES["security_package_lock"]).read_bytes())
     packages = first["components"][1:]
-    assert len(packages) == 6
+    assert len(packages) == 16
     assert {item["name"]: (item["version"], item["hashes"][0]["content"]) for item in packages} == {
         item["name"]: (item["version"], item["sha256"]) for item in lock["packages"]
     }
