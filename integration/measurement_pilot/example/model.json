@@ -1,0 +1,88 @@
+{
+  "schema_version": "tuc.bounded_cpu_model.v0",
+  "graph": {
+    "schema_version": "source_intent.v0",
+    "name": "measurement_score",
+    "tensors": [
+      {
+        "name": "x",
+        "shape": [
+          1,
+          4
+        ]
+      },
+      {
+        "name": "weight",
+        "shape": [
+          4,
+          1
+        ]
+      },
+      {
+        "name": "bias",
+        "shape": [
+          1
+        ]
+      },
+      {
+        "name": "projection",
+        "shape": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "y",
+        "shape": [
+          1,
+          1
+        ]
+      }
+    ],
+    "operations": [
+      {
+        "name": "project",
+        "family": "matmul",
+        "inputs": [
+          "x",
+          "weight"
+        ],
+        "outputs": [
+          "projection"
+        ]
+      },
+      {
+        "name": "add_bias",
+        "family": "elementwise",
+        "inputs": [
+          "projection",
+          "bias"
+        ],
+        "outputs": [
+          "y"
+        ],
+        "attributes": {
+          "elementwise_kind": "add"
+        }
+      }
+    ],
+    "returns": [
+      {
+        "public_name": "score",
+        "tensor_name": "y",
+        "required": true
+      }
+    ]
+  },
+  "parameters": {
+    "weight": [
+      2,
+      1,
+      -1,
+      1
+    ],
+    "bias": [
+      -0.25
+    ]
+  }
+}

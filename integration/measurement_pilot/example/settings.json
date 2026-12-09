@@ -1,0 +1,25 @@
+{
+  "schema_version": "tuc.measurement_pilot_settings.v0",
+  "id_column": "measurement_id",
+  "delimiter": ";",
+  "decimal_mark": ",",
+  "features": [
+    {
+      "column": "temperature_delta_c",
+      "weight": 2
+    },
+    {
+      "column": "pressure_delta_kpa",
+      "weight": 1
+    },
+    {
+      "column": "vibration_delta_mm_s",
+      "weight": -1
+    },
+    {
+      "column": "reference_offset_mm",
+      "weight": 1
+    }
+  ],
+  "bias": -0.25
+}

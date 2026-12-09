@@ -1,0 +1,13 @@
+{
+  "schema_version": "tuc.measurement_pilot_profile.v0",
+  "model_digest": "4fecf9322fedf04242264460a9efd629d6d15a948e0c47e7687be86d3c50390f",
+  "id_column": "measurement_id",
+  "feature_columns": [
+    "temperature_delta_c",
+    "pressure_delta_kpa",
+    "vibration_delta_mm_s",
+    "reference_offset_mm"
+  ],
+  "delimiter": ";",
+  "decimal_mark": ","
+}
