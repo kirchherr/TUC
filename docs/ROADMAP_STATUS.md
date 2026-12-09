@@ -16,6 +16,13 @@ Codeowner path are verified; the old publisher was disabled with owner
 approval. The actual image review found available security corrections, so a
 worker/build-tool refresh and new candidate pin are required before freeze.
 
+December 7 update. The `fdfcc19` protected build validated the current CPU
+model path. Debian subsequently shipped fixes for eleven package matches in
+its worker. The research build now pins the six corrected packages. M0
+requires a protected build and review of the resulting candidate. Independent
+M1 execution and the M2 publication controls follow that selection.
+[December worker security review](evidence/RESEARCH_WORKER_SECURITY_20261207.md)
+
 | Milestone | Status |
 | --- | --- |
 | M0: candidate preparation and freeze | Protections/normal review verified; 0.2.0 engineering dry-run and signatures passed; legacy publisher disabled. Security refresh, rebuilt-image review and a new protected candidate freeze remain open. |

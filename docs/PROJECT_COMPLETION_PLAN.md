@@ -9,6 +9,13 @@ Updated on 2026-11-13 with the normally merged #143 source `8044760`, its
 Security findings from the actual image require the current refresh and a new
 candidate pin; the successful dry-run is not the M0 freeze.
 
+December 7 update. The `fdfcc19` candidate also needs replacement after Debian
+published fixes for eleven matches in its worker. Review the six signed-index
+package pins, then build on protected `main`, scan the actual rebuilt image and
+bind the new wheel to the handoff before M1. Review the external operator's
+actual host filter configuration and applicable libseccomp fixes alongside
+their execution evidence. [December worker security review](evidence/RESEARCH_WORKER_SECURITY_20261207.md)
+
 ## What completion means
 
 The next deliverable is a reviewed **bounded CPU model research release**:

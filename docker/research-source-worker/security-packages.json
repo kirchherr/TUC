@@ -1,0 +1,67 @@
+{
+  "schema_version": "tuc.research_worker_debian_security_inputs.v0",
+  "suite": "bookworm-security",
+  "archive_signing_key_fingerprint": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0",
+  "inrelease_url": "https://security.debian.org/debian-security/dists/bookworm-security/InRelease",
+  "inrelease_sha256": "0c11b84180357d7a629655c41d9ffc3c3cc89fb4673a55ac543a7edff68b9066",
+  "index_sha256": "5b694c85111c8cd3f92c8bd6035bbfab48d90ad5887a6b57dfd92299bd6126fa",
+  "index_bytes": 388344,
+  "index_date": "Mon, 07 Dec 2026 12:08:52 UTC",
+  "valid_until": "2026-12-14T12:08:52+00:00",
+  "packages": [
+    {
+      "name": "libpam0g",
+      "version": "1.5.2-6+deb12u3",
+      "architecture": "amd64",
+      "filename": "libpam0g_1.5.2-6+deb12u3_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam0g_1.5.2-6+deb12u3_amd64.deb",
+      "bytes": 92412,
+      "sha256": "2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f"
+    },
+    {
+      "name": "libpam-modules-bin",
+      "version": "1.5.2-6+deb12u3",
+      "architecture": "amd64",
+      "filename": "libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb",
+      "bytes": 76004,
+      "sha256": "085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51"
+    },
+    {
+      "name": "libpam-modules",
+      "version": "1.5.2-6+deb12u3",
+      "architecture": "amd64",
+      "filename": "libpam-modules_1.5.2-6+deb12u3_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-modules_1.5.2-6+deb12u3_amd64.deb",
+      "bytes": 293236,
+      "sha256": "70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d"
+    },
+    {
+      "name": "libpam-runtime",
+      "version": "1.5.2-6+deb12u3",
+      "architecture": "all",
+      "filename": "libpam-runtime_1.5.2-6+deb12u3_all.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/p/pam/libpam-runtime_1.5.2-6+deb12u3_all.deb",
+      "bytes": 161408,
+      "sha256": "7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509"
+    },
+    {
+      "name": "libzstd1",
+      "version": "1.5.4+dfsg2-5+deb12u1",
+      "architecture": "amd64",
+      "filename": "libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb",
+      "bytes": 290236,
+      "sha256": "67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c"
+    },
+    {
+      "name": "zlib1g",
+      "version": "1:1.2.13.dfsg-1+deb12u1",
+      "architecture": "amd64",
+      "filename": "zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb",
+      "bytes": 86880,
+      "sha256": "ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d"
+    }
+  ]
+}
