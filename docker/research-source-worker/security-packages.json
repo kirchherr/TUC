@@ -3,11 +3,11 @@
   "suite": "bookworm-security",
   "archive_signing_key_fingerprint": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0",
   "inrelease_url": "https://security.debian.org/debian-security/dists/bookworm-security/InRelease",
-  "inrelease_sha256": "0c11b84180357d7a629655c41d9ffc3c3cc89fb4673a55ac543a7edff68b9066",
-  "index_sha256": "5b694c85111c8cd3f92c8bd6035bbfab48d90ad5887a6b57dfd92299bd6126fa",
-  "index_bytes": 388344,
-  "index_date": "Mon, 07 Dec 2026 12:08:52 UTC",
-  "valid_until": "2026-12-14T12:08:52+00:00",
+  "inrelease_sha256": "484fb8dc80e67077af2285f4b82bce868a1a0b603609bb24265e82d7820dec1f",
+  "index_sha256": "92bf210bc207ae3ec6bf1e519d577fb815ab4fdda3156391b4344ed98c0e0969",
+  "index_bytes": 390884,
+  "index_date": "Wed, 09 Dec 2026 08:06:46 UTC",
+  "valid_until": "2026-12-16T08:06:46+00:00",
   "packages": [
     {
       "name": "libpam0g",
@@ -62,6 +62,96 @@
       "url": "https://security.debian.org/debian-security/pool/updates/main/z/zlib/zlib1g_1.2.13.dfsg-1+deb12u1_amd64.deb",
       "bytes": 86880,
       "sha256": "ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d"
+    },
+    {
+      "name": "libc6",
+      "version": "2.36-9+deb12u15",
+      "architecture": "amd64",
+      "filename": "libc6_2.36-9+deb12u15_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/g/glibc/libc6_2.36-9+deb12u15_amd64.deb",
+      "bytes": 2756844,
+      "sha256": "292f3899f35d62b04d97a519d099ed474bcf8208b4c2a367a80ed577810c2064"
+    },
+    {
+      "name": "libc-bin",
+      "version": "2.36-9+deb12u15",
+      "architecture": "amd64",
+      "filename": "libc-bin_2.36-9+deb12u15_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/g/glibc/libc-bin_2.36-9+deb12u15_amd64.deb",
+      "bytes": 609536,
+      "sha256": "3459e7cff90df2252857d38839cd19260b770e92dacca5696a8be4833a726a5f"
+    },
+    {
+      "name": "bsdutils",
+      "version": "1:2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "bsdutils_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/bsdutils_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 94832,
+      "sha256": "2bb15378c26a9f49594838ce8cfa060716db686ad5c2f19948544885d4c1e4f0"
+    },
+    {
+      "name": "libblkid1",
+      "version": "2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "libblkid1_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libblkid1_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 147868,
+      "sha256": "20d0e4391f05a7223e446cc119ef32d5c94c8de0428ce670f46596bf21f7cc32"
+    },
+    {
+      "name": "libmount1",
+      "version": "2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "libmount1_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libmount1_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 166244,
+      "sha256": "95d66e64efcc91e3fb727d566e6e2c5d4eff03384bf9d18ccd64b21488e4d0cb"
+    },
+    {
+      "name": "libsmartcols1",
+      "version": "2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "libsmartcols1_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libsmartcols1_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 107148,
+      "sha256": "ddfca769625cfe74ff5f5ee7382caba0c9818e5a207b8cf36f6a242b537a806e"
+    },
+    {
+      "name": "libuuid1",
+      "version": "2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "libuuid1_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/libuuid1_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 29056,
+      "sha256": "315500f13c5e74bffd953a7aa4ee5a524dfc3e01f385556953f68eac2f5d13eb"
+    },
+    {
+      "name": "mount",
+      "version": "2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "mount_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/mount_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 134588,
+      "sha256": "ffb73d361b2761e273051eac749c924740f5c8023d2fefa18382ebc3be05f823"
+    },
+    {
+      "name": "util-linux",
+      "version": "2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "util-linux_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 1177264,
+      "sha256": "8ebae6da0fee123e5204defcf0726459b8b7780eebe51a2d9c0c7d7389674485"
+    },
+    {
+      "name": "util-linux-extra",
+      "version": "2.38.1-5+deb12u4",
+      "architecture": "amd64",
+      "filename": "util-linux-extra_2.38.1-5+deb12u4_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux-extra_2.38.1-5+deb12u4_amd64.deb",
+      "bytes": 111060,
+      "sha256": "21b3b3e3cab69fa0eb0a0d7ff77845b66e0fc3aa7a685c289ad003e8077b0178"
     }
   ]
 }
