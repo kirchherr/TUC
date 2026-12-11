@@ -11,11 +11,12 @@ protected release remain open. The [completion review and plan](docs/PROJECT_COM
 defines the reviewed gaps, owner roles and required exit artifacts under
 [RFC0343](rfcs/0343-acceptance-led-roadmap.md).
 
-The [0.2.0 engineering dry-run at `8044760`](docs/evidence/RESEARCH_CANDIDATE_8044760.md)
-has verified normal Codeowner review, protected builds, checksums and
-signatures. The old publisher is disabled with owner approval. Security review
-requires a refreshed worker/build toolchain and a new candidate pin before
-M0 freeze; M1/M2 acceptance remains open.
+The 0.2.0 candidate from protected `main` at `9fb35ef` passed the release
+build, worker scan, provenance checks and a Linux rehearsal of the actual
+supplied wheel. Its exact source and artifact identities are ready for M0
+freeze review. M1 requires an independent operator. M2 requires an accepted
+M1 result and the reviewed publishing path.
+[Candidate evidence](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 
 | Order | Milestone | Exit requirement |
 | --- | --- | --- |

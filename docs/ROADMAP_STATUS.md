@@ -23,9 +23,15 @@ review of the regenerated image and a protected candidate build. Independent
 M1 execution and the M2 publication controls follow candidate selection.
 [December 9 worker security review](evidence/RESEARCH_WORKER_SECURITY_20261209.md)
 
+December 11 update. #149 merged the security refresh. The protected 0.2.0
+candidate from `9fb35ef` passed its build, actual image scan, eight
+attestation checks and the supplied-wheel Linux rehearsal. The exact
+identities and original observations are available for the freeze review.
+[Candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
+
 | Milestone | Status |
 | --- | --- |
-| M0: candidate preparation and freeze | Protections/normal review verified; 0.2.0 engineering dry-run and signatures passed; legacy publisher disabled. Security refresh, rebuilt-image review and a new protected candidate freeze remain open. |
+| M0: candidate preparation and freeze | Protected 0.2.0 build and supplied-wheel rehearsal passed. The candidate pin and scoped security assessment are ready for normal freeze review. |
 | M1: independent reproduction | Open; needs an independently controlled operator and the exact M0 candidate. |
 | M2: accepted research release | Open; depends on M0/M1, replacement publisher/actual PyPI binding and protected release approval. |
 | M3: independent backend author | Open human integration milestone; installed Gamma/Delta contracts are available. |

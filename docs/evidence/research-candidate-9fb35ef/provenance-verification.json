@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "run_id": 48736079581,
+  "run_attempt": 1,
+  "verifier_version": "2.106.1",
+  "verifier_executable_sha256": "2dba4233aa9e8ae3d4b779ea575d2fcc12641f6ef077fd4febe5e8fb1b895f62",
+  "trusted_roots_sha256": "b751601b8a079b8cbacff365715fa4f4dd769f90aed105cf517debc3903fcd91",
+  "repository_id": 1260144654,
+  "owner_id": 159765997,
+  "checks": [
+    {
+      "artifact": "tuc-0.2.0-py3-none-any.whl",
+      "predicate_type": "https://slsa.dev/provenance/v1",
+      "status": "PASS",
+      "output": "tuc-0.2.0-py3-none-any.whl.provenance.local-verification.json"
+    },
+    {
+      "artifact": "tuc-0.2.0-py3-none-any.whl",
+      "predicate_type": "https://cyclonedx.org/bom",
+      "status": "PASS",
+      "output": "tuc-0.2.0-py3-none-any.whl.sbom.local-verification.json"
+    },
+    {
+      "artifact": "tuc-0.2.0.tar.gz",
+      "predicate_type": "https://slsa.dev/provenance/v1",
+      "status": "PASS",
+      "output": "tuc-0.2.0.tar.gz.provenance.local-verification.json"
+    },
+    {
+      "artifact": "tuc-0.2.0.tar.gz",
+      "predicate_type": "https://cyclonedx.org/bom",
+      "status": "PASS",
+      "output": "tuc-0.2.0.tar.gz.sbom.local-verification.json"
+    },
+    {
+      "artifact": "tuc-objective-delta-reproduction-kit-v0.zip",
+      "predicate_type": "https://slsa.dev/provenance/v1",
+      "status": "PASS",
+      "output": "tuc-objective-delta-reproduction-kit-v0.zip.provenance.local-verification.json"
+    },
+    {
+      "artifact": "tuc-objective-delta-reproduction-receipt.v0.json",
+      "predicate_type": "https://slsa.dev/provenance/v1",
+      "status": "PASS",
+      "output": "tuc-objective-delta-reproduction-receipt.v0.json.provenance.local-verification.json"
+    },
+    {
+      "artifact": "tuc-source-ingestion-worker.oci.tar",
+      "predicate_type": "https://slsa.dev/provenance/v1",
+      "status": "PASS",
+      "output": "tuc-source-ingestion-worker.oci.tar.provenance.local-verification.json"
+    },
+    {
+      "artifact": "tuc-source-ingestion-worker.oci.tar",
+      "predicate_type": "https://cyclonedx.org/bom",
+      "status": "PASS",
+      "output": "tuc-source-ingestion-worker.oci.tar.sbom.local-verification.json"
+    }
+  ],
+  "certificate_identity_policy_enforced": true,
+  "signed_sboms_equal_downloaded_files": true,
+  "package_publication_performed": false,
+  "independent_operator_acceptance": false
+}

@@ -1,0 +1,178 @@
+{
+  "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "observed_utc": "2026-12-11T07:08:17.259735+00:00",
+  "requirements_sha256": "88847096f470feeb70f9e14bd61d2e9a7ab6f1ebf48b4beb069d1be08f05ab1f",
+  "python_hashes_match_upstream": true,
+  "python_packages": [
+    {
+      "name": "ast-serialize",
+      "version": "0.8.0",
+      "source": "https://pypi.org/pypi/ast-serialize/0.8.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "build",
+      "version": "1.5.0",
+      "source": "https://pypi.org/pypi/build/1.5.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "execnet",
+      "version": "2.1.2",
+      "source": "https://pypi.org/pypi/execnet/2.1.2/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "hypothesis",
+      "version": "6.165.3",
+      "source": "https://pypi.org/pypi/hypothesis/6.165.3/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "source": "https://pypi.org/pypi/iniconfig/2.3.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "librt",
+      "version": "0.15.0",
+      "source": "https://pypi.org/pypi/librt/0.15.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "mypy",
+      "version": "2.3.0",
+      "source": "https://pypi.org/pypi/mypy/2.3.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "mypy-extensions",
+      "version": "1.1.0",
+      "source": "https://pypi.org/pypi/mypy-extensions/1.1.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.4",
+      "source": "https://pypi.org/pypi/numpy/2.4.4/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "source": "https://pypi.org/pypi/packaging/26.3/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "source": "https://pypi.org/pypi/pathspec/1.1.1/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0",
+      "source": "https://pypi.org/pypi/pluggy/1.6.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.20.0",
+      "source": "https://pypi.org/pypi/pygments/2.20.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "pyproject-hooks",
+      "version": "1.2.0",
+      "source": "https://pypi.org/pypi/pyproject-hooks/1.2.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "source": "https://pypi.org/pypi/pytest/9.1.1/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "pytest-xdist",
+      "version": "3.8.0",
+      "source": "https://pypi.org/pypi/pytest-xdist/3.8.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.16.2",
+      "source": "https://pypi.org/pypi/ruff/0.16.2/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.1.0",
+      "source": "https://pypi.org/pypi/setuptools/84.1.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "source": "https://pypi.org/pypi/sortedcontainers/2.4.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "source": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "source": "https://pypi.org/pypi/wheel/0.48.0/json",
+      "available_advisory_ids": []
+    }
+  ],
+  "active_build_tools": [
+    {
+      "name": "actions/checkout",
+      "version": "6.0.2",
+      "source": "https://api.github.com/advisories?ecosystem=actions&affects=actions%2Fcheckout%406.0.2&per_page=100",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "actions/setup-python",
+      "version": "6.2.0",
+      "source": "https://api.github.com/advisories?ecosystem=actions&affects=actions%2Fsetup-python%406.2.0&per_page=100",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "docker/setup-buildx-action",
+      "version": "4.2.0",
+      "source": "https://api.github.com/advisories?ecosystem=actions&affects=docker%2Fsetup-buildx-action%404.2.0&per_page=100",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "actions/attest",
+      "version": "4.1.0",
+      "source": "https://api.github.com/advisories?ecosystem=actions&affects=actions%2Fattest%404.1.0&per_page=100",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "actions/upload-artifact",
+      "version": "7.0.1",
+      "source": "https://api.github.com/advisories?ecosystem=actions&affects=actions%2Fupload-artifact%407.0.1&per_page=100",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "github.com/moby/buildkit",
+      "version": "v0.35.0",
+      "source": "https://api.github.com/advisories?ecosystem=go&affects=github.com%2Fmoby%2Fbuildkit%40v0.35.0&per_page=100",
+      "available_advisory_ids": []
+    },
+    {
+      "name": "github.com/docker/buildx",
+      "version": "v0.34.1",
+      "source": "https://api.github.com/advisories?ecosystem=go&affects=github.com%2Fdocker%2Fbuildx%40v0.34.1&per_page=100",
+      "available_advisory_ids": []
+    }
+  ]
+}
