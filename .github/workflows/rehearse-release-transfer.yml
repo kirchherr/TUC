@@ -1,0 +1,185 @@
+name: Rehearse the TUC 0.2.0 package transfer
+
+on:
+  push:
+    branches:
+      - "kirchherr/rehearse-0.2.0-transfer"
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.repository_id == '1260144654' && github.repository_owner_id == '159765997'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      distribution_artifact: ${{ steps.transfer.outputs.artifact-id }}
+      wheel_sha256: ${{ steps.preflight.outputs.wheel_sha256 }}
+      sdist_sha256: ${{ steps.preflight.outputs.sdist_sha256 }}
+      publish_ready: ${{ steps.preflight.outputs.publish_ready }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Confirm the proposal tree and capture host inventory
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'b3a2913d538b3687cd281b628f295fdf0731b91d'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/rehearse-release-transfer.yml'
+          sha256sum docs/release/publish-research-release.yml scripts/preflight_research_release.py \
+            docs/release/tuc-0.2.0-pin.json docs/release/tuc-0.2.0-bundles.jsonl
+          python -VV
+          uname -rm
+          docker --host unix:///var/run/docker.sock info --format \
+            '{{.ServerVersion}} {{.CgroupVersion}} {{.DefaultRuntime}} {{json .SecurityOptions}}'
+          runc --version
+          dpkg-query -W -f='${Package} ${Version}\n' libseccomp2
+          runtime=$(readlink -f "$(command -v runc)")
+          library=$(readlink -f /usr/lib/x86_64-linux-gnu/libseccomp.so.2)
+          sha256sum "$runtime" "$library"
+          readelf -d "$runtime" | grep -E 'NEEDED|There is no dynamic section' || true
+      - name: Read the reviewed candidate pin
+        id: pin
+        run: |
+          set -euo pipefail
+          python -I -S - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("docs/release/tuc-0.2.0-pin.json")
+          with path.open("rb") as stream:
+              raw = stream.read(1024 * 1024 + 1)
+          assert 0 < len(raw) <= 1024 * 1024
+          pin = json.loads(raw)
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="ascii") as output:
+              for key in ("run", "artifact"):
+                  value = pin[key]
+                  assert type(value) is int and 0 < value < 10**15
+                  print(f"{key}={value}", file=output)
+          PY
+      - name: Download the exact candidate archive
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          github-token: ${{ github.token }}
+          repository: kirchherr/TUC
+          run-id: ${{ steps.pin.outputs.run }}
+          artifact-ids: ${{ steps.pin.outputs.artifact }}
+          path: ${{ runner.temp }}/candidate-archive
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Prepare the reviewed verifier
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --location --fail --silent --show-error \
+            --connect-timeout 15 --max-time 120 --max-filesize 15191210 \
+            --output "$RUNNER_TEMP/gh_2.106.1_linux_amd64.tar.gz" \
+            https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz
+          python -I -S scripts/prepare_research_verifier.py \
+            --archive "$RUNNER_TEMP/gh_2.106.1_linux_amd64.tar.gz" \
+            --output "$RUNNER_TEMP/tuc-verifier"
+      - name: Verify the archive and stage the reviewed distributions
+        id: preflight
+        env:
+          PUBLISH_REQUESTED: 'false'
+        run: |
+          set -euo pipefail
+          shopt -s nullglob dotglob
+          archives=("$RUNNER_TEMP/candidate-archive/"*)
+          [[ ${#archives[@]} -eq 1 ]]
+          options=()
+          if [[ "$PUBLISH_REQUESTED" == 'true' ]]; then
+            options+=(--publish-preflight)
+          fi
+          python -I -S scripts/preflight_research_release.py \
+            --pin docs/release/tuc-0.2.0-pin.json --archive "${archives[0]}" \
+            --bundles docs/release/tuc-0.2.0-bundles.jsonl \
+            --gh "$RUNNER_TEMP/tuc-verifier/gh" --output "$RUNNER_TEMP/tuc-staged" \
+            "${options[@]}"
+          python -I -S - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          staged = Path(os.environ["RUNNER_TEMP"]) / "tuc-staged/preflight.json"
+          result = json.loads(staged.read_bytes())
+          assert result["status"] == "PASS" and result["signature_checks"] == 8
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="ascii") as output:
+              for key in ("wheel_sha256", "sdist_sha256"):
+                  digest = result[key]
+                  assert re.fullmatch(r"[a-f0-9]{64}", digest)
+                  print(f"{key}={digest}", file=output)
+              print(f"publish_ready={str(result['publication_preflight']).lower()}", file=output)
+          PY
+      - name: Require rehearsal state and validate the original distributions
+        env:
+          READY: ${{ steps.preflight.outputs.publish_ready }}
+        run: |
+          set -euo pipefail
+          test "$READY" = 'false'
+          cd "$RUNNER_TEMP/tuc-staged"
+          python -I -S - <<'PY'
+          import json, pathlib
+          result = json.loads(pathlib.Path("preflight.json").read_bytes())
+          assert result["run"] == 48736079581 and result["artifact"] == 16498177920
+          assert result["operator_scope"] == "project_controlled"
+          assert result["source"] == "9fb35efc442d75cb0df73beb5025ee89258df978"
+          assert result["status"] == "PASS" and result["signature_checks"] == 8
+          for field in ("acceptance_record_checked", "publication_preflight",
+                        "independent_operator_acceptance", "external_origin_verified",
+                        "package_publication_performed"):
+              assert result[field] is False
+          assert len(list(pathlib.Path("verified-attestations").iterdir())) == 8
+          PY
+          sha256sum preflight.json distributions/* verified-attestations/*
+      - name: Transfer the two verified distributions
+        id: transfer
+        if: steps.preflight.outputs.publish_ready == 'false'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: tuc-0.2.0-transfer-rehearsal
+          path: |
+            ${{ runner.temp }}/tuc-staged/distributions/tuc-0.2.0-py3-none-any.whl
+            ${{ runner.temp }}/tuc-staged/distributions/tuc-0.2.0.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+
+  receive:
+    needs: verify
+    if: needs.verify.outputs.publish_ready == 'false' && needs.verify.outputs.distribution_artifact != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    steps:
+      - name: Receive the verified distributions from this run
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.verify.outputs.distribution_artifact }}
+          path: tuc-distributions
+          digest-mismatch: error
+      - name: Recheck the two package digests after transfer
+        env:
+          TUC_WHEEL_SHA256: ${{ needs.verify.outputs.wheel_sha256 }}
+          TUC_SDIST_SHA256: ${{ needs.verify.outputs.sdist_sha256 }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/tuc-distributions"
+          shopt -s nullglob dotglob
+          packages=(*)
+          [[ ${#packages[@]} -eq 2 ]]
+          [[ $TUC_WHEEL_SHA256 =~ ^[a-f0-9]{64}$ && $TUC_SDIST_SHA256 =~ ^[a-f0-9]{64}$ ]]
+          [[ -f tuc-0.2.0-py3-none-any.whl && ! -L tuc-0.2.0-py3-none-any.whl ]]
+          [[ -f tuc-0.2.0.tar.gz && ! -L tuc-0.2.0.tar.gz ]]
+          printf '%s  %s\n' "$TUC_WHEEL_SHA256" tuc-0.2.0-py3-none-any.whl \
+            "$TUC_SDIST_SHA256" tuc-0.2.0.tar.gz | sha256sum --strict --check
+      - name: Compare both files with the protected candidate
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/tuc-distributions"
+          sha256sum *
+          echo 'ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6  tuc-0.2.0-py3-none-any.whl' | sha256sum --strict --check
+          echo '013c1ff8a86d8467af7735960e0144e33eeccba9953d3c72bdabdc699c9a0941  tuc-0.2.0.tar.gz' | sha256sum --strict --check
