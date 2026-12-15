@@ -15,6 +15,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      pull-requests: read
     outputs:
       distribution_artifact: ${{ steps.transfer.outputs.artifact-id }}
       wheel_sha256: ${{ steps.preflight.outputs.wheel_sha256 }}
@@ -31,8 +32,8 @@ jobs:
       - name: Confirm the proposal tree and capture host inventory
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 'b3a2913d538b3687cd281b628f295fdf0731b91d'
-          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/rehearse-release-transfer.yml'
+          test "$(git rev-parse HEAD^2)" = '1cb0bfb0702718f7ab074a61717c104b17ba5396'
+          test "$(git diff --name-only HEAD^2 HEAD)" = '.github/workflows/rehearse-release-transfer.yml'
           sha256sum docs/release/publish-research-release.yml scripts/preflight_research_release.py \
             docs/release/tuc-0.2.0-pin.json docs/release/tuc-0.2.0-bundles.jsonl
           python -VV
@@ -87,6 +88,7 @@ jobs:
         id: preflight
         env:
           PUBLISH_REQUESTED: 'false'
+          TUC_RELEASE_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           shopt -s nullglob dotglob
