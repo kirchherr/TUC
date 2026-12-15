@@ -7,6 +7,7 @@ import re
 import stat
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 import zipfile
 from hashlib import sha256
@@ -178,6 +179,7 @@ def require_reviewed_acceptance(pin):
         or acceptance["external_origin_verified"] is not False
         or acceptance["independent_operator_acceptance"] is not False
         or acceptance["m0_review"] != f"https://github.com/{REPO}/pull/150"
+        or acceptance["m1_review"] != f"https://github.com/{REPO}/pull/151"
         or not isinstance(acceptance["host_filter_review_head"], str)
         or not COMMIT.fullmatch(acceptance["host_filter_review_head"])
         # Both known reviews explicitly keep the host finding open.
@@ -229,15 +231,42 @@ def require_reviewed_acceptance(pin):
 
 
 def public_get(path):
+    """Fetch only the public metadata used in this review, without following redirects."""
+    if path and not re.fullmatch(
+        r"pulls/[1-9][0-9]*|commits/[0-9a-f]{40}|git/ref/tags/v0\.2\.0", path
+    ):
+        raise Rejected("repository_endpoint")
     request = urllib.request.Request(
         f"https://api.github.com/repos/{REPO}/{path}".rstrip("/"),
         headers={"Accept": "application/vnd.github+json", "User-Agent": "TUC-release-preflight"},
     )
-    with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as response:
-        raw = response.read(MAX_JSON + 1)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        token = os.environ.get("TUC_RELEASE_READ_TOKEN")
+        if (
+            os.environ.get("GITHUB_REPOSITORY") != REPO
+            or os.environ.get("GITHUB_REPOSITORY_ID") != str(REPOSITORY_ID)
+            or os.environ.get("GITHUB_REPOSITORY_OWNER_ID") != str(OWNER_ID)
+            or not token
+            or not token.isascii()
+            or not token.isprintable()
+        ):
+            raise Rejected("repository_read_context")
+        request.add_unredirected_header("Authorization", "Bearer " + token)
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as response:
+            raw = response.read(MAX_JSON + 1)
+    except urllib.error.HTTPError as error:
+        # Report only the status and the documented exhaustion signal. Never log the body.
+        exhausted = (error.headers or {}).get("X-RateLimit-Remaining") == "0"
+        error.close()
+        reason = f"github_http_{error.code}" + ("_quota_exhausted" if exhausted else "")
+        raise Rejected(reason) from None
     if not 0 < len(raw) <= MAX_JSON:
         raise Rejected("repository_response")
-    return json.loads(raw, object_pairs_hook=unique_pairs)
+    result = json.loads(raw, object_pairs_hook=unique_pairs)
+    if not isinstance(result, dict):
+        raise Rejected("repository_response")
+    return result
 
 
 def validate_archive(path, pin):

@@ -43,6 +43,6 @@
   "transfer_positive_checks": 2,
   "transfer_test": "local copies checked by exact workflow shell block",
   "trusted_publisher_verified": false,
-  "verifier_script_sha256": "38dc9aa4292769824cb0b56ace03c90912c919448a520b2251e6ca8296624b78",
-  "workflow_sha256": "68701f4978f44eabfd010d8ecfe8e1e8e252c6f01411386eae07c7017c05eb0b"
+  "verifier_script_sha256": "b3c77689afbb0b4a8406d190e16aa7cc48cb424f04eae8d08fe8e8995bebb3fd",
+  "workflow_sha256": "8a054e73fc39e6c335ac259a119824123f19a771dd18eee8d6d464a6fb589f13"
 }

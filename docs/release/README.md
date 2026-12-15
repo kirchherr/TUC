@@ -3,7 +3,8 @@
 The project selected [protected build 48736079581](https://github.com/kirchherr/TUC/actions/runs/48736079581)
 in [PR #150](https://github.com/kirchherr/TUC/pull/150). The
 [project validation report](../evidence/PROJECT_REPRODUCTION_9FB35EF.md)
-covers the supplied wheel on a fresh Linux runner. This review concerns
+covers the supplied wheel on a fresh Linux runner. Its M1 review is
+[PR #151](https://github.com/kirchherr/TUC/pull/151). This review concerns
 transport and publishing controls. It grants no permission to publish.
 The [workflow proposal](publish-research-release.yml) is stored under
 `docs/release` for review with no Actions trigger. The
@@ -32,6 +33,14 @@ archive, the verified GitHub CLI 2.106.1 executable and an unused output
 directory with an existing parent. Use the reviewed Linux preparation tool
 to extract the executable from the official archive. The preflight contacts
 public GitHub endpoints for repository identity and trust material.
+Local requests use anonymous access. In Actions the proposed verification
+step uses the [job token](https://docs.github.com/en/actions/how-tos/security-for-github-actions/security-guides/use-github_token-in-workflows)
+for read access to repository metadata, reviews, commits and the release
+tag. Only a fixed set of GET paths is permitted. The verifier never follows
+redirects from the API or passes the token to the signature tool. HTTP
+failures report the status and a zero remaining quota when indicated.
+The [separate publishing job](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
+has no checkout and remains behind the protected environment.
 
 ```bash
 python3.12 -I -S scripts/preflight_research_release.py \

@@ -24,6 +24,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      pull-requests: read
     outputs:
       distribution_artifact: ${{ steps.transfer.outputs.artifact-id }}
       wheel_sha256: ${{ steps.preflight.outputs.wheel_sha256 }}
@@ -78,6 +79,7 @@ jobs:
         id: preflight
         env:
           PUBLISH_REQUESTED: ${{ inputs.publish }}
+          TUC_RELEASE_READ_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           shopt -s nullglob dotglob

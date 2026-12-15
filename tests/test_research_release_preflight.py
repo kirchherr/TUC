@@ -6,8 +6,10 @@ import os
 import re
 import tempfile
 import unittest
+import urllib.error
 from collections import Counter
 from hashlib import sha256
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -117,6 +119,9 @@ def test_proposal_has_no_active_trigger_and_keeps_permissions_separate() -> None
     verify, publish = source.split("\n  publish:\n")
     assert "github.ref == 'refs/heads/main' && github.ref_protected" in verify
     assert "contents: read" in verify and "actions: read" in verify
+    assert "pull-requests: read" in verify
+    assert verify.count("TUC_RELEASE_READ_TOKEN: ${{ github.token }}") == 1
+    assert "TUC_RELEASE_READ_TOKEN" not in publish
     assert "persist-credentials: false" in verify and "id-token:" not in verify
     assert "if: inputs.publish && steps.preflight.outputs.publish_ready == 'true'" in verify
     assert "if: inputs.publish && needs.verify.outputs.publish_ready == 'true'" in publish
@@ -157,6 +162,69 @@ class Local(unittest.TestCase):
                     path.write_bytes(data)
                     gate.read_pin(path)
 
+
+class RepositoryMetadata(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.dict(os.environ, {
+            **CONTEXT,
+            "GITHUB_ACTIONS": "true",
+            "TUC_RELEASE_READ_TOKEN": "fixture",
+        }, clear=True))
+        factory = self.enterContext(patch.object(gate.urllib.request, "build_opener"))
+        self.request = factory.return_value.open
+        self.request.return_value = BytesIO(b'{"id":1260144654}')
+
+    def test_scoped_github_read(self):
+        self.assertEqual(gate.public_get("pulls/151"), {"id": gate.REPOSITORY_ID})
+        request = self.request.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.github.com/repos/kirchherr/TUC/pulls/151")
+        self.assertEqual(request.get_method(), "GET")
+        self.assertEqual(request.unredirected_hdrs.get("Authorization"), "Bearer fixture")
+        self.assertNotIn("Authorization", request.headers)
+
+    def test_local_rehearsal_never_uses_ambient_tokens(self):
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "false", "GH_TOKEN": "unused"}):
+            gate.public_get("")
+        request = self.request.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.github.com/repos/kirchherr/TUC")
+        self.assertIsNone(request.get_header("Authorization"))
+
+    def test_unexpected_identity_or_endpoint_stops_before_request(self):
+        for key in ("GITHUB_REPOSITORY", "GITHUB_REPOSITORY_ID",
+                    "GITHUB_REPOSITORY_OWNER_ID", "TUC_RELEASE_READ_TOKEN"):
+            with self.subTest(key=key), patch.dict(os.environ, {key: ""}), self.assertRaisesRegex(
+                gate.Rejected, "repository_read_context"
+            ):
+                gate.public_get("")
+        for route in ("pulls/0", "pulls/151/comments", "commits/main", "git/ref/tags/v0.1.0"):
+            with self.subTest(route=route), self.assertRaisesRegex(
+                gate.Rejected, "repository_endpoint"
+            ):
+                gate.public_get(route)
+        self.request.assert_not_called()
+
+    def test_http_diagnostics_omit_headers_and_response(self):
+        for code, remaining, expected in (
+            (403, "0", "github_http_403_quota_exhausted"),
+            (403, "10", "github_http_403"),
+            (302, None, "github_http_302"),
+        ):
+            error = urllib.error.HTTPError(
+                "https://api.github.com", code, "hidden",
+                {"X-RateLimit-Remaining": remaining}, BytesIO(b"private body"),
+            )
+            self.request.side_effect = error
+            with self.subTest(code=code), self.assertRaises(gate.Rejected) as rejected:
+                gate.public_get("")
+            self.assertEqual(str(rejected.exception), expected)
+
+    def test_reject_ambiguous_metadata(self):
+        for body in (b"[]", b'{"a":1,"a":2}', b"x" * (gate.MAX_JSON + 1)):
+            self.request.return_value = BytesIO(body)
+            with self.assertRaises(gate.Rejected):
+                gate.public_get("")
+
+
 class MockedAuthority(unittest.TestCase):
     def setUp(self):
         # Fictional numbers and commits are confined to the in-memory API fixtures.
@@ -166,7 +234,7 @@ class MockedAuthority(unittest.TestCase):
             "source": gate.SOURCE,
             "wheel_sha256": PIN["checksums"][gate.WHEEL],
             "m0_review": URL + "150",
-            "m1_review": URL + "99999998",
+            "m1_review": URL + "151",
             "host_filter_review": URL + "99999999",
             "host_filter_review_head": "e" * 40,
             "operator_scope": "project_controlled",
@@ -183,7 +251,7 @@ class MockedAuthority(unittest.TestCase):
         }
         for number, head, merge in (
             ("150", gate.M0_HEAD, gate.M0_MERGE),
-            ("99999998", gate.M1_HEAD, "d" * 40),
+            ("151", gate.M1_HEAD, "d" * 40),
             ("99999999", "e" * 40, "a" * 40),
         ):
             self.responses["pulls/" + number] = {
@@ -225,6 +293,7 @@ class MockedAuthority(unittest.TestCase):
             ("wheel_sha256", "0" * 64),
             ("m0_review", URL + "145"),
             ("m1_review", "https://example.invalid/anything"),
+            ("m1_review", URL + "150"),
             ("host_filter_review_head", gate.M0_HEAD),
             ("host_filter_review_head", gate.M1_HEAD),
         ):
@@ -236,7 +305,7 @@ class MockedAuthority(unittest.TestCase):
         self.api.assert_not_called()
 
     def test_review_head_base_and_merge(self):
-        for number in ("150", "99999998", "99999999"):
+        for number in ("150", "151", "99999999"):
             for key, value in (
                 ("merged", False),
                 ("base", {"ref": "main", "repo": {"id": 1}}),
@@ -284,7 +353,7 @@ class MockedAuthority(unittest.TestCase):
             [call.args[0] for call in self.api.call_args_list],
             [
                 "pulls/150",
-                "pulls/99999998",
+                "pulls/151",
                 "commits/" + "d" * 40,
                 "pulls/99999999",
                 "git/ref/tags/v0.2.0",
