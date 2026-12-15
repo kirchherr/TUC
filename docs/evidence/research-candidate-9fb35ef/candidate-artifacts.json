@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "workflow_run": 48736079581,
+  "artifact_id": 16498177920,
+  "transport_sha256": "fe0a0782b4683486a68a0b67636fd6bdfe89a87740fc24e508d0968ed6cda36f",
+  "checksums": {
+    "tuc-0.2.0-py3-none-any.whl": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6",
+    "tuc-0.2.0.tar.gz": "013c1ff8a86d8467af7735960e0144e33eeccba9953d3c72bdabdc699c9a0941",
+    "tuc-objective-delta-reproduction-kit-v0.zip": "ddbe9d7e347ef03aa047a27df0272b8991380f20426c1e8be38205421c8ab42e",
+    "tuc-objective-delta-reproduction-receipt.v0.json": "f52f416fc2b894e833a051f7408b4157afefc4ce64f274f2552980e8eff2ec78",
+    "tuc-source-ingestion-worker.cdx.json": "273a6e9aea9b873655e6da58e9d60e2cf1743f2624d3fdb90ab8224cdd699ce6",
+    "tuc-source-ingestion-worker.oci-verification.json": "ea0485717a2414aadfc4437dac6c5248a30cc22569470b2340f356280f6e8c7b",
+    "tuc-source-ingestion-worker.oci.tar": "84dc4d9c0d5efd7e4120503fabfbbd8afe9cb90d584b206ff7ae4b587927cca7",
+    "tuc-source-ingestion-worker.research-attestation-verification.json": "be12a9a269b6060f0ebc04675373b36dc48ea20dfce75833dd687b38aa759e94",
+    "tuc.cdx.json": "2de3635d3021b7799665d4a093abe6c80fe5537236a17b847bee2ecfb9fd3d2d"
+  },
+  "closed_file_count": 10,
+  "wheel_file_count": 176,
+  "wheel_and_sdist_version": "0.2.0",
+  "sbom_materials_match_source": true,
+  "oci_archive_verification": {
+    "archive_digest": "sha256:84dc4d9c0d5efd7e4120503fabfbbd8afe9cb90d584b206ff7ae4b587927cca7",
+    "archive_size_bytes": 54924288,
+    "config_digest": "sha256:b207d992e88aa4864c72859b5a5fc10f59482d9e91a708dedc4830937c822f81",
+    "entrypoint": [
+      "python",
+      "-I",
+      "/opt/tuc/src/tuc/frontend/_isolated_source_ingestion_worker.py",
+      "--oci"
+    ],
+    "image_manifest_digest": "sha256:bb27dc95804abcbbcf827502b3640395780bed22662d8604da65851997e4a42e",
+    "layer_count": 7,
+    "platform": "linux/amd64",
+    "rootfs_diff_id_count": 7,
+    "schema_version": "tuc.source_worker_oci_archive_verification.v0",
+    "status": "PASS",
+    "user": "10001:10001",
+    "working_dir": "/run/tuc"
+  },
+  "worker_security_packages_verified": 16,
+  "historical_delta_receipt_unchanged": true,
+  "cryptographic_verification": "PASS",
+  "native_execution_performed": false,
+  "independent_operator_acceptance": false,
+  "provenance_verification_sha256": "f4a1f379ee60e0167a08c064486c7cb8b20381aaaf0e42f8736572ce53e4fdaa"
+}

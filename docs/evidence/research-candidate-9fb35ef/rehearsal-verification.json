@@ -1,0 +1,100 @@
+{
+  "observed_utc": "2026-12-11T14:04:32.828989+00:00",
+  "status": "PASS",
+  "workflow_source": "fd85682f5d94f72f76799206664a91dd3d72e28c",
+  "run_id": 48798034191,
+  "job_id": 150028279766,
+  "artifact_id": 16527154921,
+  "zip_bytes": 25839,
+  "zip_sha256": "349fb05d6449ff37e3a62a9da5768ae4d5f19cbb4b6d73195a283d539045b816",
+  "members_sha256": {
+    "supplied-host-runtime.json": "575a57b1cee9f26d83cfae0b167e3afa0369e522bca91d0e973da18fed42dda4",
+    "supplied-model-offline-audit.json": "e2dc44c6d2cb2b3c829807121352bfebf504be2a83b7c9cc0c1e29ecf3829ffe",
+    "supplied-model-rehearsal/cli/audit.json": "5015f33f6d52935bcc79579297c2183fb87857cefda501388da79865d6de0a0a",
+    "supplied-model-rehearsal/cli/ci-record.json": "5b35d86b4b8a35d56a92824378c75032730307945fa9ee429c48f8d178484857",
+    "supplied-model-rehearsal/cli/cli-observation.json": "ac739bebc07690e3006a4898707992b4f86a1e51704230437e05192cec224c22",
+    "supplied-model-rehearsal/cli/record.json": "6a77307516b633d45b45f8efa4581076c854549491960652026b7219a3ff8bd8",
+    "supplied-model-rehearsal/core/audit.json": "5015f33f6d52935bcc79579297c2183fb87857cefda501388da79865d6de0a0a",
+    "supplied-model-rehearsal/core/ci-record.json": "1635b2bb3aa0233c8486ea79faf3c797db313a0fbf6ac7cba3d56a4d6f31bc2c",
+    "supplied-model-rehearsal/core/record.json": "6a77307516b633d45b45f8efa4581076c854549491960652026b7219a3ff8bd8",
+    "supplied-model-rehearsal/rehearsal.json": "bd6276468f4ce8968af1b588fb18d330ea97da4335657f0d52cb589c46497f51",
+    "supplied-model-rehearsal/session/audit.json": "5015f33f6d52935bcc79579297c2183fb87857cefda501388da79865d6de0a0a",
+    "supplied-model-rehearsal/session/ci-record.json": "a0c1289c55df54914382523bff123de97ea1efcfd8ed91b045ca9bc9181f655f",
+    "supplied-model-rehearsal/session/record.json": "6a77307516b633d45b45f8efa4581076c854549491960652026b7219a3ff8bd8",
+    "supplied-model-rehearsal/session/session-observation.json": "60bf225bc984d8cfbf48c071345b041bb94d371933927cb016bc500414afccec",
+    "supplied-wheel-provenance.json": "659ffe5fa63b9f9069e58aeae0eedad5c85ee6de33b58e6747cc0083347a4aaf",
+    "supplied-wheel-repository-identity.json": "84031ca2252bd68944b74b40ab0fb05c18563559fc6d1304d3d269776a1de514",
+    "tuc-research-verifier/tool.json": "712a7b4705919afd41ae661488b5d613e2624f95f92b2c46dc5e731108e30e8c"
+  },
+  "source_commit": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "wheel_sha256": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6",
+  "fresh_local_audit_byte_equal_to_ci": true,
+  "audits": {
+    "cli": {
+      "model_checks": 3,
+      "native_execution_performed": false,
+      "record_sha256": "6a77307516b633d45b45f8efa4581076c854549491960652026b7219a3ff8bd8",
+      "rejection_checks": 4,
+      "request_checks": 3,
+      "response_checks": 3,
+      "scalar_checks": 18,
+      "schema_version": "tuc.bounded_model_application_native_audit.v0",
+      "status": "PASS",
+      "tuc_imported": false
+    },
+    "core": {
+      "model_checks": 3,
+      "native_execution_performed": false,
+      "record_sha256": "6a77307516b633d45b45f8efa4581076c854549491960652026b7219a3ff8bd8",
+      "rejection_checks": 4,
+      "request_checks": 3,
+      "response_checks": 3,
+      "scalar_checks": 18,
+      "schema_version": "tuc.bounded_model_application_native_audit.v0",
+      "status": "PASS",
+      "tuc_imported": false
+    },
+    "session": {
+      "model_checks": 3,
+      "native_execution_performed": false,
+      "record_sha256": "6a77307516b633d45b45f8efa4581076c854549491960652026b7219a3ff8bd8",
+      "rejection_checks": 4,
+      "request_checks": 3,
+      "response_checks": 3,
+      "scalar_checks": 18,
+      "schema_version": "tuc.bounded_model_application_native_audit.v0",
+      "status": "PASS",
+      "tuc_imported": false
+    }
+  },
+  "prepared_verifier": {
+    "archive_bytes": 15191210,
+    "archive_sha256": "1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d",
+    "archive_url": "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz",
+    "executable_bytes": 41611424,
+    "executable_run_by_preparation": false,
+    "executable_sha256": "d7c84653fee9e492ca7da25ba8619635e9d7b6d6d7ce3f1f0e0dea67bb61675c",
+    "platform": "linux_amd64",
+    "schema_version": "tuc.research_verifier_preparation.v0",
+    "status": "PASS",
+    "system_installation": false,
+    "vendor_checksums_sha256": "ab339c5bf27a31b17ea7f705aaaa649e96bdc5a490ae169ccf0fc66b13fe5484",
+    "version": "2.106.1"
+  },
+  "host_runtime_observation": {
+    "default_runtime": "runc",
+    "runc_version_reported_by_daemon": "1.5.3",
+    "libseccomp_version_reported_by_daemon": "2.5.5",
+    "runc_cli_version_output": "runc version 1.5.3\ncommit: v1.5.3-0-g46365c62\nspec: 1.3.0\ngo: go1.27.4\nlibseccomp: 2.5.5\n",
+    "local_libseccomp_package_version": "2.5.5-1ubuntu3.1",
+    "docker_security_options": [
+      "name=apparmor",
+      "name=seccomp,profile=builtin",
+      "name=cgroupns"
+    ],
+    "host_filter_patch_accepted": false,
+    "assessment": "Reported version requires applicable fix/backport or policy review under R7; inventory is not patch acceptance"
+  },
+  "independent_operator_acceptance": false,
+  "package_publication_performed": false
+}

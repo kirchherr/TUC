@@ -1,0 +1,78 @@
+{
+  "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "workflow_run": 48736079581,
+  "artifact_id": 16498177920,
+  "oci_sha256": "84dc4d9c0d5efd7e4120503fabfbbd8afe9cb90d584b206ff7ae4b587927cca7",
+  "oci": {
+    "archive_digest": "sha256:84dc4d9c0d5efd7e4120503fabfbbd8afe9cb90d584b206ff7ae4b587927cca7",
+    "archive_size_bytes": 54924288,
+    "config_digest": "sha256:b207d992e88aa4864c72859b5a5fc10f59482d9e91a708dedc4830937c822f81",
+    "entrypoint": [
+      "python",
+      "-I",
+      "/opt/tuc/src/tuc/frontend/_isolated_source_ingestion_worker.py",
+      "--oci"
+    ],
+    "image_manifest_digest": "sha256:bb27dc95804abcbbcf827502b3640395780bed22662d8604da65851997e4a42e",
+    "layer_count": 7,
+    "platform": "linux/amd64",
+    "rootfs_diff_id_count": 7,
+    "schema_version": "tuc.source_worker_oci_archive_verification.v0",
+    "status": "PASS",
+    "user": "10001:10001",
+    "working_dir": "/run/tuc"
+  },
+  "scanner_version": "0.76.2",
+  "database": {
+    "Version": 2,
+    "NextUpdate": "2026-12-12T07:12:25.561968387Z",
+    "UpdatedAt": "2026-12-11T07:12:25.5619691Z",
+    "DownloadedAt": "2026-12-11T13:58:14.6422823Z"
+  },
+  "database_sha256": "432099b4d195ac132386e795b2acacece2e47a31019bdc32c72c7674192464d7",
+  "report_sha256": "3affc3e9a501c70c24cfab71138cd719de3e7a1c0c132cc86948b14decc56d46",
+  "advisory_package_matches": 341,
+  "matches_by_severity": {
+    "LOW": 118,
+    "MEDIUM": 134,
+    "HIGH": 69,
+    "UNKNOWN": 18,
+    "CRITICAL": 2
+  },
+  "matches_with_available_fix": [],
+  "critical_matches": [
+    {
+      "VulnerabilityID": "CVE-2025-7458",
+      "PkgName": "libsqlite3-0",
+      "InstalledVersion": "3.40.1-2+deb12u2",
+      "FixedVersion": null,
+      "Severity": "CRITICAL",
+      "Status": "affected"
+    },
+    {
+      "VulnerabilityID": "CVE-2023-45853",
+      "PkgName": "zlib1g",
+      "InstalledVersion": "1:1.2.13.dfsg-1+deb12u1",
+      "FixedVersion": null,
+      "Severity": "CRITICAL",
+      "Status": "will_not_fix"
+    }
+  ],
+  "high_matches_by_package": {
+    "gzip": 1,
+    "libacl1": 1,
+    "libgssapi-krb5-2": 14,
+    "libk5crypto3": 14,
+    "libkrb5-3": 14,
+    "libkrb5support0": 14,
+    "libncursesw6": 1,
+    "libsqlite3-0": 4,
+    "libsystemd0": 1,
+    "libtinfo6": 1,
+    "libudev1": 1,
+    "ncurses-base": 1,
+    "ncurses-bin": 1,
+    "perl-base": 1
+  },
+  "language_package_matches": 0
+}

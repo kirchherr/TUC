@@ -24,12 +24,11 @@ All four owner-approved repository protections and the normal Codeowner path
 were verified through #143. Its protected engineering dry-run at `8044760`
 passed the full suite, checksums, SBOM/OCI checks and eight fresh cryptographic
 checks; [actual identities and retained evidence](evidence/RESEARCH_CANDIDATE_8044760.md)
-record the result. The subsequent image/security review requires a refreshed
-candidate before M0 freeze. Record the accepted new source, lock, wheel, image
-and verifier identities after that run and residual-finding review. M1 requires fresh observations
-from an independently controlled operator; project CI and the historical
-Objective Delta receipt do not supply that acceptance. M2 then governs
-publication and its separate approvals.
+record the result. The December 11 protected candidate from `9fb35ef` supplies
+the refreshed source, lock, wheel, image and verifier identities for normal
+M0 freeze review. M1 requires fresh observations from an independently
+controlled operator. M2 governs publication and its separate approvals.
+[Current candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 
 The 0.2.0 preparation adds a separate
 [research-candidate workflow](../.github/workflows/research-release-candidate.yml)
@@ -37,10 +36,10 @@ and [toolchain lock](../requirements/research-release.txt). It runs only through
 manual dispatch on protected `main`, builds and attests artifacts, verifies the
 worker attestation against its own workflow/source identity, and retains the
 GitHub CLI verification JSON. It has no publishing job or tag/PR trigger.
-The historical workflow, lock, v0 receipt writer and proof corpus remain intact.
-Their v0 readiness report describes that historical path. The successful
-`8044760` dry-run has its own workflow/source-bound verification record; the
-current security refresh needs a new protected run.
+The v0 readiness report describes the historical path. The `8044760` dry-run
+and the `9fb35ef` candidate each have their workflow/source-bound verification
+record. The December candidate includes the supplied-wheel rehearsal and
+the scoped assessment of its scanned image.
 
 The owner separately approved disabling historical workflow `289849327`.
 Its `disabled_manually` state was read back on 2026-11-13; both legacy tag
