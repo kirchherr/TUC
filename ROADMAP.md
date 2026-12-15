@@ -5,23 +5,19 @@
 The [TUC Master Plan](TUC_MASTER_PLAN.md) leads this roadmap.
 
 The next deliverable is a reviewed **bounded CPU model research release**.
-The engineering path is implemented and merged at
-`3324f72390c3e5711f1be519fa400dfe906df621`; independent acceptance and the next
-protected release remain open. The [completion review and plan](docs/PROJECT_COMPLETION_PLAN.md)
-defines the reviewed gaps, owner roles and required exit artifacts under
-[RFC0343](rfcs/0343-acceptance-led-roadmap.md).
-
-The 0.2.0 candidate from protected `main` at `9fb35ef` passed the release
-build, worker scan, provenance checks and a Linux rehearsal of the actual
-supplied wheel. Its exact source and artifact identities are ready for M0
-freeze review. M1 requires an independent operator. M2 requires an accepted
-M1 result and the reviewed publishing path.
-[Candidate evidence](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md)
+[PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
+[0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
+source `9fb35ef`. Use the original build for the
+[project-controlled Linux reproduction](docs/evidence/PROJECT_REPRODUCTION_9FB35EF.md).
+An external tester is optional for this delivery. There is no independent
+reproduction claim. The [completion plan](docs/PROJECT_COMPLETION_PLAN.md)
+applies [RFC0343](rfcs/0343-acceptance-led-roadmap.md) with the 0.2.0
+amendment in [RFC0344](rfcs/0344-project-controlled-release-validation.md).
 
 | Order | Milestone | Exit requirement |
 | --- | --- | --- |
 | M0 | Prepare and freeze the candidate | Resolve findings, verify actual CI/review/publishing controls, record exact candidate/artifact identities and passing required checks. |
-| M1 | Independent reproduction | A separately controlled operator returns attributable core/session/CLI results and passing audits for that candidate. |
+| M1 | Project validation for 0.2.0 | Review a fresh project run of the supplied wheel, host observations, core/session/CLI results, offline audits and limitations. |
 | M2 | Reviewed research release | Publish the accepted candidate with protected release approval, checksums, SBOM, verified provenance and explicit scope. |
 | M3 | Independent backend author | An outside developer integrates a data-only package through installed contracts without a TUC core change. |
 | M4 | Distinct physical portability | A dedicated reviewed experiment proves one bounded neutral workload on another vendor or ISA. |
@@ -30,9 +26,8 @@ M1 result and the reviewed publishing path.
 
 M0-M2 close the bounded CPU delivery. M3-M6 continue the larger TUC mission.
 During closure, implementation work resolves findings, reproduction obstacles
-or release requirements; new feature proposals must identify their separate
-hardware-independence proof value. Independent operator/author roles are still
-unassigned. CI repetition does not supply those roles.
+or release requirements. New feature proposals must identify their separate
+hardware-independence proof value. M3 still needs an independent author.
 
 ## Implemented model path and evidence
 
@@ -57,8 +52,8 @@ independent acceptance remains open.
 
 Current closing work: [bounded model application acceptance handoff](docs/BOUNDED_MODEL_APPLICATION_HANDOFF.md)
 records the merged model-to-CPU path and provides a deterministic offline
-audit distribution with CI verification. The next acceptance requires an
-independently controlled reproduction; same-project replay does not supply it.
+audit distribution with CI verification. For 0.2.0, M1 uses the exact
+supplied package and records the project as the operator.
 
 Current implementation: [Explicit Bounded Model Application Runtime](docs/BOUNDED_MODEL_APPLICATION_RUNTIME.md),
 RFC 0340, executes fully validated model requests through the existing isolated
@@ -301,9 +296,9 @@ Each phase maps to the proof ladder from the master plan.
 | 5 | Adoption | Attributable organizational use within an accepted scope |
 
 Evidence levels apply to a named boundary. Existing golden tests and installed
-same-project consumers establish their engineering contracts; independent
-operator, author and organization results require the corresponding M1/M3/M6
-evidence.
+same-project consumers establish their engineering contracts. Independent
+validation still needs a separately controlled run. Project M1 alone cannot
+grant it. Authorship and organizational acceptance have M3 and M6 criteria.
 
 ## Phase Alpha: Smallest Unarguable Proof
 
@@ -1760,11 +1755,10 @@ Go/No-Go:
 
 ## Current Priority Order
 
-1. **M0:** resolve the completion review, reconcile actual branch controls with
-   policy, establish eligible review ownership, review release inputs and freeze
-   one exact research candidate. Keep accepted proofs and scope gates passing.
-2. **M1:** obtain independently controlled reproduction of that candidate's
-   core, session and CLI experiments. Review origin and arithmetic separately.
+1. **M0** preserves the candidate identities selected in #150. Keep accepted
+   proofs and scope gates passing.
+2. **M1** requires project review of the post-freeze Linux execution and
+   separate offline audits. Record that no external reproduction was obtained.
 3. **M2:** publish the accepted bounded research release through existing
    protected release and publishing approvals, with durable evidence and
    verifiable artifact identities.

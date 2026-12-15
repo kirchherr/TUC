@@ -2,26 +2,30 @@
 
 Reviewed on 2026-11-12 against merged engineering baseline
 `3324f72390c3e5711f1be519fa400dfe906df621` (RFC0342, PR #140).
-Decision: [RFC0343](../rfcs/0343-acceptance-led-roadmap.md).
+The original [RFC0343](../rfcs/0343-acceptance-led-roadmap.md) now has a
+[0.2.0 amendment](../rfcs/0344-project-controlled-release-validation.md).
+
+On December 15, [PR #150](https://github.com/kirchherr/TUC/pull/150) merged
+the candidate review as `d8f40b8`. The package source remains `9fb35ef`.
+M1 now requires the [project-controlled reproduction](evidence/PROJECT_REPRODUCTION_9FB35EF.md)
+and ordinary review. The project can proceed without recruiting a tester.
+No independent reproduction is claimed. M2 retains the publishing controls.
+
+## Candidate history
 
 Updated on 2026-11-13 with the normally merged #143 source `8044760`, its
 [protected engineering dry-run and retained evidence](evidence/RESEARCH_CANDIDATE_8044760.md).
-Security findings from the actual image require the current refresh and a new
-candidate pin; the successful dry-run is not the M0 freeze.
+Security findings from the actual image prompted a refresh and a new candidate pin.
 
 PR [#147](https://github.com/kirchherr/TUC/pull/147) brought the December 7
 package fixes to `main`. The December 9 scan of `1ce21db` found 40 matches
-with newly available fixes across ten glibc and util-linux packages. Review
-the updated package pins and rebuilt image before the protected candidate
-build, then bind the selected wheel to the handoff before M1. Review the
-external operator's host filter configuration and applicable libseccomp fixes
-alongside their execution evidence.
+with newly available fixes across ten glibc and util-linux packages.
 [December 9 worker security review](evidence/RESEARCH_WORKER_SECURITY_20261209.md)
 
 On December 11, PR #149 merged the refreshed worker as `9fb35ef`. The
-protected 0.2.0 build passed from that source. Review the verified archive,
-image assessment, attestations and supplied-wheel rehearsal to select the
-exact candidate for M1.
+protected 0.2.0 build passed from that source. Its verified archive,
+image assessment, attestations and supplied-wheel rehearsal formed the
+candidate review in #150.
 [December 11 candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 
 ## What completion means
@@ -69,8 +73,8 @@ alert and PyPI environment controls were also read back on 2026-11-13: required
 reviewers, no self-review, no administrator bypass and unchanged deployment
 filters. The separately approved historical publisher retirement was also
 verified: its Actions state is `disabled_manually`, while CI and the candidate
-workflow remain active. The M0 freeze review includes the R6 evidence for
-the proposed `9fb35ef` candidate. Consumed merge exceptions confer no future
+workflow remain active. The M0 freeze review in #150 includes the R6 evidence
+for the selected `9fb35ef` candidate. Consumed merge exceptions confer no future
 permission.
 The observed effective-rule endpoint was
 `GET /repos/kirchherr/TUC/rules/branches/main`, backed by active ruleset
@@ -101,20 +105,20 @@ The observed effective-rule endpoint was
   gates. All 33 baseline main checks completed: 31 successes, two expected
   skips, no failures. CI conclusions apply to that exact revision.
 - Project-controlled replay and CI establish engineering reproducibility.
-  Independently controlled reproduction has not been supplied for this model
-  path. The published Objective Delta v0.1.0 experiment and
+  No independent reproduction is available for this model path. The published
+  Objective Delta v0.1.0 experiment and
   [its reproduction issue](https://github.com/kirchherr/TUC/issues/85) are a
   distinct scope; one experiment's result cannot silently close the other.
 
 ## Milestones
 
-The ordering below governs the next work. Owner roles describe required
-responsibility; an external operator or author has not yet been assigned.
+The ordering below governs the next work. M1 uses the project team as
+operator for 0.2.0. M3 still needs an independent backend author.
 
 | ID | Outcome and owner | Required exit artifact | Current state |
 | --- | --- | --- | --- |
-| M0 | Prepare and freeze the next research release candidate. Maintainer and repository owner. | No unresolved blocking findings; actual branch/review/publishing controls verified; version/support scope and exact source, lock, wheel, image and verifier identities recorded; exact-revision required CI passed. | The protected 0.2.0 candidate passed the build, worker scan, signed evidence verification and supplied-wheel rehearsal. The proposed pin awaits freeze review. |
-| M1 | Reproduce the frozen candidate outside project control. Independent operator, reviewed by maintainer. | Attributable fresh core, session and CLI observations, source/wheel bindings, command/run origin and passing offline audits; independence and scope accepted in review. | Open; requires M0's candidate pin and an independently controlled environment. |
+| M0 | Freeze the candidate. Maintainer and owner. | Resolve blocking findings, verify controls and required checks, record scope and exact source, lock, package, image and verifier identities. | Reviewed in #150. Use the original build 48736079581. |
+| M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | [Post-review result](evidence/PROJECT_REPRODUCTION_9FB35EF.md). Acceptance takes effect on normal merge of the evidence review. |
 | M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance; release notes bind M1's result and state the supported boundary. | Open; requires M0/M1, a reviewed replacement publisher and actual PyPI binding, then normal release/publishing approvals. |
 | M3 | Have another developer integrate a data-only backend through the installed contract. Independent backend author. | Author-owned package, negative conformance and inspectable plan, installed reproduction, no TUC core modification. | Open external author milestone; existing Gamma/Delta CI provides the starting contract. |
 | M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | Future; existing same-vendor GPU and C11 observations remain their original bounded proofs. |
@@ -127,7 +131,7 @@ They do not reopen arbitrary source, plugin or device authority by default.
 M6 uses the validated integration/portability results applicable to its pilot;
 M5 is required for performance claims or pilot performance acceptance criteria.
 
-## Immediate work: M0
+## M0 controls to preserve
 
 1. Resolve the review findings and keep the accepted numerical corpus, old
    receipts, goldens and proof-bound legacy CI intact. Keep actual current
@@ -157,7 +161,7 @@ M5 is required for performance claims or pilot performance acceptance criteria.
    materials and their proof remain unchanged. The old publisher has been
    disabled with owner approval. Keep publishing fail-closed until M2's
    replacement and actual PyPI binding are reviewed; create no 0.2.0 tag now.
-5. Review the protected `9fb35ef` candidate and record its single exact source
+5. Preserve the reviewed `9fb35ef` candidate and its single exact source
    and artifact identities for M1. Build input, lock, consumer or verifier
    changes require explicit review and applicable repeat validation. The
    candidate evidence preserves the original 0.2.0 build and rehearsal.
@@ -167,28 +171,18 @@ operator reproduction obstacle or release exit requirement. Put additional
 input surfaces, operations, runtime targets and optimization work through the
 milestone/RFC that supplies their distinct hardware-independence evidence.
 
-## Independent acceptance: M1
+## M1 project validation for 0.2.0
 
-The owner must identify an operator with independently controlled Linux x86-64,
-CPython 3.12 and local Docker, and an attributable return channel. Another
-same-maintainer VM or project CI run remains project-controlled evidence.
-Selecting an operator does not itself authorize outreach or remote execution.
-
-The [operator procedure](../integration/bounded_model_application/README.md)
-builds from a committed snapshot using hash-locked dependencies, executes the
-fixed native corpus and emits `operator-observation.json`. The
-[current handoff](BOUNDED_MODEL_APPLICATION_HANDOFF.md) extends the procedure
-with the already implemented session and installed-console experiments.
-Use M0's exact candidate pin for formal acceptance; replaying engineering
-baseline `3324f72` is also useful, with its original scope stated explicitly.
-The [supplied-wheel procedure](SUPPLIED_CANDIDATE_OPERATOR.md) uses the exact
-candidate package and lock. Its Linux rehearsal exercised the three consumers
-outside the checkout. The independent operator verifies the same package and
-returns attributable observations and the host filter assessment.
+Use the [supplied-wheel procedure](SUPPLIED_CANDIDATE_OPERATOR.md) on a fresh
+project runner with Linux x86-64, CPython 3.12 and local Docker. Check the
+original protected archive and signed evidence, install the exact wheel and
+locked dependencies outside the checkout, and exercise the three consumers.
+The [earlier handoff](BOUNDED_MODEL_APPLICATION_HANDOFF.md) remains available
+for the engineering baseline. It cannot replace this run.
 
 Acceptance requires all of the following in one review:
 
-- Exact source and independently supplied wheel identity, matching the reviewed
+- Exact source and original protected wheel identity, matching the reviewed
   consumer/verifier/build inputs and actual command/run origin.
 - Core numerical audit: three fixed contexts, eighteen scalar comparisons,
   four original rejection controls and the original record digest.
@@ -197,9 +191,14 @@ Acceptance requires all of the following in one review:
 - CLI observation: installed execution outside the checkout, batch sequences
   `[1,2]`, single sequence `1`, three successful requests, seven rejection
   controls and clean workspaces.
-- Attributable operator/environment control and a retained reviewed result.
-  Arithmetic verifiers check consistency and numbers; operator independence
-  and execution origin require separate provenance review.
+- The project run, commit, job, retained data and checksums. Review the
+  runtime and filter observations and record outstanding host findings.
+  Verify execution origin separately from the numerical audit. Keep
+  `external_origin_verified` and `independent_operator_acceptance` false.
+
+A future claim of independent reproduction requires a separately controlled
+host, operator identity and attributable fresh observations. That claim
+remains optional for 0.2.0. M3 through M6 keep their original criteria.
 
 Record discrepancies as reproducible findings. A pass covers the named source,
 environment and corpus. A changed release candidate needs explicit scope and
@@ -210,7 +209,8 @@ identity review; an old receipt is not automatically evidence for a new source.
 M2 requires a reviewed replacement for the disabled historical publisher and
 its verified PyPI Trusted Publisher binding. It then uses the exact accepted
 candidate after M0/M1 and normal environment approval. Release notes
-state that the bounded model path has the recorded external result. They keep
+identify the project as the operator, disclose the lack of independent
+validation and link the exact M1 evidence. They keep
 broader source support, executable plugin admission, physical cross-vendor
 portability and performance tied to their separate evidence requirements.
 

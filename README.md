@@ -6,6 +6,11 @@ naming a device, can target systems describe what they support, and can software
 choose between those targets while preserving the calculation's result and
 explaining every choice?
 
+The [TUC 0.2.0 validation report](docs/evidence/PROJECT_REPRODUCTION_9FB35EF.md)
+records a project-controlled Linux run of the original candidate wheel
+and a synthetic measurement pilot. Independent validation and public
+release are separate from this result.
+
 For the current bounded native CPU application path, see
 [the installed portable model CLI](docs/BOUNDED_MODEL_APPLICATION_CLI.md),
 [explicit model execution on the isolated CPU runtime](docs/BOUNDED_MODEL_APPLICATION_RUNTIME.md),

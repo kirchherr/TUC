@@ -30,9 +30,10 @@ available after CI artifact expiry; independent execution origin still requires
 an attributable external result.
 
 The [completion plan](PROJECT_COMPLETION_PLAN.md) separates this implemented
-engineering baseline from M0 release-candidate preparation, M1 independent
-acceptance and M2 protected delivery. Use the exact M0 candidate for formal
-release acceptance. Earlier source-pinned handoffs, including the2c9cf67
+engineering baseline from M0 candidate selection, M1 project validation for
+0.2.0 and M2 protected delivery. Use the
+[post-review reproduction](evidence/PROJECT_REPRODUCTION_9FB35EF.md)
+for M1. Earlier source-pinned handoffs, including the `2c9cf67`
 single-call handoff, remain evidence/instructions for their own source only.
 
 ## Original software evidence (PR #136)
@@ -138,7 +139,10 @@ For formal M1 acceptance, use the reviewed source frozen by M0, with the
 corresponding source-matched procedure and consumer hashes. A result against
 this engineering baseline does not silently cover changed candidate code.
 
-## Remaining independent acceptance
+## Optional independent validation
+
+This additional claim remains open. It is separate from project acceptance
+of 0.2.0 under [RFC0344](../rfcs/0344-project-controlled-release-validation.md).
 
 An operator outside the project must supply a fresh observation from an
 independently controlled Linux x86-64 environment. The

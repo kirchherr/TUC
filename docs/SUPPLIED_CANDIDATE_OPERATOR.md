@@ -1,5 +1,12 @@
 # Supplied bounded-model candidate procedure
 
+For TUC 0.2.0 the project operates the
+[M1 run](evidence/PROJECT_REPRODUCTION_9FB35EF.md) under
+[RFC0344](../rfcs/0344-project-controlled-release-validation.md).
+Use the exact original distribution and retain the actual run origin.
+Separate operator control is required only for an additional independent
+claim. A project run keeps both independence fields false.
+
 This procedure installs the 0.2.0 wheel from protected run `48736079581` on
 source `9fb35efc442d75cb0df73beb5025ee89258df978`. The candidate archive is
 available through January 10, 2027. Preserve its authenticated contents for
@@ -12,7 +19,9 @@ its revision with the returned observation.
 
 Use a disposable Linux x86-64 host under your control with CPython 3.12, venv,
 Git at `/usr/bin/git`, Docker at `/usr/bin/docker`, and the local
-`/var/run/docker.sock`. The fixed clients build and execute isolated C11
+`/var/run/docker.sock`. Use cgroup v2 for this audit. The original runner
+can observe both cgroup versions, while the retained candidate auditor
+requires version 2. The fixed clients build and execute isolated C11
 workloads. Their requirements come from the hash-locked research toolchain.
 
 Compare the candidate ZIP and all file digests to the recorded manifest.
@@ -74,9 +83,10 @@ the host, the handoff revision, the command/run log and the agreed return
 channel. Review locally recorded paths and environment details before sharing.
 
 Supply the configured Docker runtime, the daemon's linked libseccomp version,
-the actual filter profile and its applicable vendor fixes or backports. An
-eligible reviewer separately assesses the attributable host and execution
-origin. The next libseccomp review uses the fixes in 2.6.2 or the equivalent
+the actual filter profile and its applicable vendor fixes or backports.
+Record any unconfirmed linkage or backport explicitly. An eligible reviewer
+separately assesses the host and execution origin. The next libseccomp
+review uses the fixes in 2.6.2 or the equivalent
 vendor backports for the actual host configuration.
 [Upstream libseccomp fixes](https://github.com/seccomp/libseccomp/releases/tag/v2.6.2)
 
