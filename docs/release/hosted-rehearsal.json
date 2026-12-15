@@ -1,0 +1,94 @@
+{
+  "repository": "kirchherr/TUC",
+  "repository_id": 1260144654,
+  "event": "push",
+  "branch": "kirchherr/rehearse-0.2.0-transfer",
+  "commit": "a183f3df0b20b48c3c036155c701cfa9083ce81d",
+  "proposal": "1cb0bfb0702718f7ab074a61717c104b17ba5396",
+  "workflow": ".github/workflows/rehearse-release-transfer.yml",
+  "workflow_sha256": "7700cb129f1a9e61742cacc7deecdbec4d83897ab96059d949eda37963b5c2ff",
+  "run": 49532307940,
+  "attempt": 1,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 152499515332,
+      "name": "verify",
+      "started_at": "2026-12-15T11:44:49Z",
+      "completed_at": "2026-12-15T11:45:06Z",
+      "conclusion": "success",
+      "successful_steps": 13
+    },
+    {
+      "id": 152499848593,
+      "name": "receive",
+      "started_at": "2026-12-15T11:45:39Z",
+      "completed_at": "2026-12-15T11:45:50Z",
+      "conclusion": "success",
+      "successful_steps": 5
+    }
+  ],
+  "transfer": {
+    "artifact": 16875835769,
+    "bytes": 1841280,
+    "sha256": "0f1ff28a8306ed6b92916e7242a31b7a0e24460aac25867e654182a39b1d7de6",
+    "receiver_sha256": {
+      "tuc-0.2.0-py3-none-any.whl": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6",
+      "tuc-0.2.0.tar.gz": "013c1ff8a86d8467af7735960e0144e33eeccba9953d3c72bdabdc699c9a0941"
+    },
+    "expires_at": "2026-12-16T11:45:03Z"
+  },
+  "verification_host": {
+    "python": "3.12.16",
+    "kernel": "7.0.0-1020-azure x86_64",
+    "server": "28.0.4 2 runc [\"name=apparmor\",\"name=seccomp,profile=builtin\",\"name=cgroupns\"]",
+    "runc": "runc version 1.5.3",
+    "libseccomp_reported": "libseccomp: 2.5.5",
+    "libseccomp_package": "libseccomp2 2.5.5-1ubuntu3.1",
+    "runtime_requires_libseccomp_so_2": true,
+    "host_filter_patch_accepted": false
+  },
+  "preflight": {
+    "acceptance_record_checked": false,
+    "archive_sha256": "fe0a0782b4683486a68a0b67636fd6bdfe89a87740fc24e508d0968ed6cda36f",
+    "artifact": 16498177920,
+    "external_origin_verified": false,
+    "independent_operator_acceptance": false,
+    "operator_scope": "project_controlled",
+    "package_publication_performed": false,
+    "publication_preflight": false,
+    "repository_id": 1260144654,
+    "run": 48736079581,
+    "sdist_sha256": "013c1ff8a86d8467af7735960e0144e33eeccba9953d3c72bdabdc699c9a0941",
+    "signature_checks": 8,
+    "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+    "status": "PASS",
+    "verifier_sha256": "d7c84653fee9e492ca7da25ba8619635e9d7b6d6d7ce3f1f0e0dea67bb61675c",
+    "verifier_version": "2.106.1",
+    "wheel_sha256": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6"
+  },
+  "verified_sha256": {
+    "docs/release/publish-research-release.yml": "8a054e73fc39e6c335ac259a119824123f19a771dd18eee8d6d464a6fb589f13",
+    "scripts/preflight_research_release.py": "b3c77689afbb0b4a8406d190e16aa7cc48cb424f04eae8d08fe8e8995bebb3fd",
+    "docs/release/tuc-0.2.0-pin.json": "6cf63c9a02d4039666828f7a547dcf43a32f5cdb81b2518be491e5902ea419db",
+    "docs/release/tuc-0.2.0-bundles.jsonl": "8cde9a7240bb7097dc759b8c7c0f43f83c646da650d332b58deb6b3496ed637d",
+    "/usr/bin/runc": "9c1d6487f5139f4d71113e3a3eef1a4c881d7714b39ee47ed22bff9aba856b4d",
+    "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.5.5": "b4d9140a7797ccf3ac14f5d9d579b64f157111662940cb8330c632b11a8cea8e",
+    "preflight.json": "4e0dd29e3acb0a800bf6d4bcf16f6bdc4a5ca5aafa34926d487da6c0b90e2727",
+    "distributions/tuc-0.2.0-py3-none-any.whl": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6",
+    "distributions/tuc-0.2.0.tar.gz": "013c1ff8a86d8467af7735960e0144e33eeccba9953d3c72bdabdc699c9a0941",
+    "verified-attestations/tuc-0.2.0-py3-none-any.whl.provenance.json": "659ffe5fa63b9f9069e58aeae0eedad5c85ee6de33b58e6747cc0083347a4aaf",
+    "verified-attestations/tuc-0.2.0-py3-none-any.whl.sbom.json": "ec2f68c7db9772a9e3c155d40ac9959501d591015eaa33bd02b1ed4dd2871172",
+    "verified-attestations/tuc-0.2.0.tar.gz.provenance.json": "659ffe5fa63b9f9069e58aeae0eedad5c85ee6de33b58e6747cc0083347a4aaf",
+    "verified-attestations/tuc-0.2.0.tar.gz.sbom.json": "ec2f68c7db9772a9e3c155d40ac9959501d591015eaa33bd02b1ed4dd2871172",
+    "verified-attestations/tuc-objective-delta-reproduction-kit-v0.zip.provenance.json": "ec760b0b028bb0148714f67b6bdb01a1906962f9309004f7047fb2341d9a6fe1",
+    "verified-attestations/tuc-objective-delta-reproduction-receipt.v0.json.provenance.json": "ec760b0b028bb0148714f67b6bdb01a1906962f9309004f7047fb2341d9a6fe1",
+    "verified-attestations/tuc-source-ingestion-worker.oci.tar.provenance.json": "be12a9a269b6060f0ebc04675373b36dc48ea20dfce75833dd687b38aa759e94",
+    "verified-attestations/tuc-source-ingestion-worker.oci.tar.sbom.json": "9c18d3ef7cd542df9384a502524072362035dd38616ecd7bf732aa2609634ca8"
+  },
+  "publishing_environment_used": false,
+  "oidc_permission_requested": false,
+  "protected_dispatch": false,
+  "pypi_binding_verified": false,
+  "previous_run": 49531671470
+}

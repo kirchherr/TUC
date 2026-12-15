@@ -56,6 +56,33 @@ verified the same packages and rejected eleven invalid inputs or contexts.
 See the [local rehearsal record](linux-rehearsal.json). It records no
 trusted-publisher decision and no hosted transfer.
 
+## What the hosted rehearsal tested
+
+The [first attempt](https://github.com/kirchherr/TUC/actions/runs/49531671470/job/152497348212)
+downloaded the original archive but stopped on an HTTP error during the
+anonymous metadata lookup. The log did not record the status code. The
+revised lookup restricts the job token to the repository reads described
+above and reports HTTP status without printing response bodies.
+
+On December 15 the [verification job](https://github.com/kirchherr/TUC/actions/runs/49532307940/job/152499515332)
+checked the archive, verified eight signed subject bindings and transferred
+the wheel and source distribution. A [second job](https://github.com/kirchherr/TUC/actions/runs/49532307940/job/152499848593)
+received exactly those two files and verified both digests. A separate
+download matched the transfer archive digest. Both files matched the
+originals byte for byte. The eight verifier outputs matched the downloaded
+[M1 job](https://github.com/kirchherr/TUC/actions/runs/49521686768/job/152462577244)
+outputs. The [record](hosted-rehearsal.json) retains the digests and job
+identities after temporary artifact expiry. Offline tests compare the
+retained inputs and results. The actual jobs require review on GitHub.
+
+The [test workflow](https://github.com/kirchherr/TUC/blob/a183f3df0b20b48c3c036155c701cfa9083ce81d/.github/workflows/rehearse-release-transfer.yml)
+ran on a separate branch with read permissions. It required a negative
+publication decision for transfer and had no publishing step, environment
+or OIDC permission. Keep it off main. In the proposed workflow a dry run
+stops before transfer. A protected dispatch, the PyPI binding and upload
+remain untested. See the [security assessment](SECURITY-REVIEW.md) and
+[release notes for review](release-notes-draft.md).
+
 ## Decisions before activation
 
 1. Confirm the M1 evidence review merged with the expected head and tree.

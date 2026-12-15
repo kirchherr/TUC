@@ -32,7 +32,10 @@ and offline checks under [RFC0344](../rfcs/0344-project-controlled-release-valid
 The result carries no independent verification or host certification.
 M2 requires a separate assessment of residual image and host findings,
 publication governance and protected approvals.
-[Current candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
+The [M2 proposal](release/README.md) records the package transfer rehearsal
+and [updated risk assessment](release/SECURITY-REVIEW.md). The proposed
+publisher is inactive. The [candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
+remains bound to the December 11 build.
 
 The 0.2.0 preparation adds a separate
 [research-candidate workflow](../.github/workflows/research-release-candidate.yml)

@@ -108,6 +108,83 @@ def test_local_rehearsal_matches_review_files() -> None:
         assert result[flag] is False
 
 
+def test_hosted_rehearsal_transferred_only_the_pinned_distributions() -> None:
+    data = (BASE / "hosted-rehearsal.json").read_bytes()
+    assert sha256(data).hexdigest() == (
+        "d42759a818522e1ee6036aa8394dc31797eb0b323d7b0c10434ba02eb10f4d8f"
+    )
+    run = json.loads(data)
+    assert run["repository_id"] == gate.REPOSITORY_ID
+    assert (run["run"], run["attempt"], run["conclusion"]) == (49532307940, 1, "success")
+    assert [(j["id"], j["name"], j["conclusion"], j["successful_steps"])
+            for j in run["jobs"]] == [
+        (152499515332, "verify", "success", 13),
+        (152499848593, "receive", "success", 5),
+    ]
+    assert run["preflight"] == json.loads((BASE / "linux-rehearsal.json").read_bytes())[
+        "release_input"
+    ]
+    assert run["verification_host"]["host_filter_patch_accepted"] is False
+    for flag in ("publishing_environment_used", "oidc_permission_requested",
+                 "protected_dispatch", "pypi_binding_verified"):
+        assert run[flag] is False
+    hashes = run["verified_sha256"]
+    for path in (BASE / "publish-research-release.yml", BASE / "tuc-0.2.0-pin.json",
+                 BASE / "tuc-0.2.0-bundles.jsonl", ROOT / "scripts/preflight_research_release.py"):
+        assert hashes[path.relative_to(ROOT).as_posix()] == sha256(path.read_bytes()).hexdigest()
+    receipt = (json.dumps(run["preflight"], sort_keys=True, indent=2) + "\n").encode()
+    assert hashes["preflight.json"] == sha256(receipt).hexdigest()
+    expected = {name: PIN["checksums"][name] for name in (gate.WHEEL, gate.SDIST)}
+    assert run["transfer"]["receiver_sha256"] == expected
+    assert {k.removeprefix("distributions/"): v for k, v in hashes.items()
+            if k.startswith("distributions/")} == expected
+    signed = {k for k in hashes if k.startswith("verified-attestations/")}
+    assert signed == {
+        f"verified-attestations/{name}.{kind}.json"
+        for name in (gate.WHEEL, gate.SDIST, gate.OCI, gate.KIT, gate.DELTA)
+        for kind in (("provenance",) if name in (gate.KIT, gate.DELTA) else ("provenance", "sbom"))
+    }
+
+
+def test_security_refresh_reconciles_with_original_worker_and_lock() -> None:
+    data = (BASE / "security-review.json").read_bytes()
+    assert sha256(data).hexdigest() == (
+        "ff8ccff099a6f943bc7906f908a3b828a0615324ded53c421527fb77f4219a7e"
+    )
+    review = json.loads(data)
+    assert review["scope"] == "project_recheck_only"
+    assert review["source"] == review["candidate_tools"]["source"] == PIN["source"]
+    assert review["archive_sha256"] == PIN["archive_sha256"]
+    lock = (ROOT / "requirements/research-release.txt").read_bytes()
+    assert sha256(lock).hexdigest() == review["candidate_tools"]["requirements_sha256"]
+    worker = review["worker"]
+    assert worker["oci_sha256"] == PIN["checksums"][gate.OCI]
+    original = json.loads((M0 / "worker-advisory-matches.json").read_bytes())
+    assert len(original) == 341
+    assert len(review["new_matches"]) == len(review["changed_rows"]) == 4
+    for before, after in review["changed_rows"]:
+        assert before["Severity"] == "UNKNOWN"
+        assert after == {**before, "Severity": "MEDIUM"}
+        original.remove(before)
+        original.append(after)
+    rows = review["worker_rows"]
+    assert sorted(map(gate.encoded, original + review["new_matches"])) == sorted(
+        map(gate.encoded, rows)
+    )
+    assert len(rows) == worker["advisory_package_matches"] == 345
+    assert Counter(row["Severity"] for row in rows) == worker["matches_by_severity"]
+    fixable = [row for row in rows if row["FixedVersion"]]
+    assert fixable == worker["matches_with_available_fix"] == []
+    for key in ("pinned", "current_tag"):
+        converter = review["copy_only_converter"][key]
+        assert converter["matches"] == 402
+        fixes = converter["fixable_matches"]
+        assert len(fixes) == 57 and all(row["FixedVersion"] for row in fixes)
+        per_package = Counter(row["PkgName"] for row in fixes)
+        assert per_package == converter["fixable_matches_by_package"]
+        assert len(per_package) == 17 and per_package["pip"] == 6
+
+
 def test_proposal_has_no_active_trigger_and_keeps_permissions_separate() -> None:
     path = BASE / "publish-research-release.yml"
     assert not (ROOT / ".github/workflows" / path.name).exists()
