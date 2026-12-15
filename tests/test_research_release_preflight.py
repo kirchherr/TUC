@@ -1,0 +1,292 @@
+"""Check the inactive proposal and its exact release inputs entirely offline."""
+
+import base64
+import json
+import os
+import re
+import tempfile
+import unittest
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import preflight_research_release as gate
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "docs/release"
+M0 = ROOT / "docs/evidence/research-candidate-9fb35ef"
+M1 = ROOT / "docs/evidence/project-reproduction-9fb35ef"
+PIN = gate.read_pin(BASE / "tuc-0.2.0-pin.json")
+URL = "https://github.com/kirchherr/TUC/pull/"
+CONTEXT = {
+    "GITHUB_REPOSITORY": gate.REPO,
+    "GITHUB_REPOSITORY_ID": str(gate.REPOSITORY_ID),
+    "GITHUB_REPOSITORY_OWNER_ID": str(gate.OWNER_ID),
+    "GITHUB_REF": "refs/heads/main",
+    "GITHUB_REF_PROTECTED": "true",
+    "GITHUB_EVENT_NAME": "workflow_dispatch",
+    "GITHUB_WORKFLOW_REF": (
+        "kirchherr/TUC/.github/workflows/publish-research-release.yml@refs/heads/main"
+    ),
+}
+
+
+def test_pin_matches_reviewed_candidate_and_run() -> None:
+    candidate = json.loads((M0 / "candidate-artifacts.json").read_bytes())
+    job = json.loads((M1 / "job.json").read_bytes())
+    assert PIN["acceptance"] is None
+    assert PIN["source"] == candidate["source"] == job["source"] == gate.SOURCE
+    assert PIN["run"] == candidate["workflow_run"] == job["candidate"]
+    assert PIN["artifact"] == candidate["artifact_id"]
+    assert PIN["archive_sha256"] == candidate["transport_sha256"]
+    assert PIN["checksums"] == candidate["checksums"]
+    assert job["merge"] == gate.M0_MERGE
+    assert job["artifact_sha256"] == gate.M1_ARTIFACT
+    assert job["scope"] == "project_controlled"
+    for flag in ("independent_operator_acceptance", "external_origin_verified",
+                 "publication_authorized"):
+        assert job[flag] is False
+
+
+def test_selected_bundles_and_subjects_are_exact() -> None:
+    # Statement inspection tests input consistency. Preflight checks the signatures.
+    data = (BASE / "tuc-0.2.0-bundles.jsonl").read_bytes()
+    assert sha256(data).hexdigest() == PIN["bundles_sha256"]
+    retained = {
+        row
+        for name in ("provenance-bundles.jsonl", "worker.bundles.jsonl", "delta.bundles.jsonl")
+        for row in (M0 / name).read_bytes().splitlines()
+    }
+    selected = data.splitlines()
+    assert len(selected) == len(set(selected)) == 5
+    assert set(selected) <= retained
+    pairs: list[tuple[str, str]] = []
+    for row in selected:
+        envelope = json.loads(row)["dsseEnvelope"]
+        stmt = json.loads(base64.b64decode(envelope["payload"], validate=True))
+        for subject in stmt["subject"]:
+            name = subject["name"]
+            assert subject["digest"]["sha256"] == PIN["checksums"][name]
+            pairs.append((name, stmt["predicateType"]))
+    expected = [
+        (name, gate.PROVENANCE)
+        for name in (gate.WHEEL, gate.SDIST, gate.OCI, gate.KIT, gate.DELTA)
+    ] + [(name, gate.SBOM) for name in (gate.WHEEL, gate.SDIST, gate.OCI)]
+    assert Counter(pairs) == Counter(expected)
+
+
+def test_local_rehearsal_matches_review_files() -> None:
+    receipt = json.loads((BASE / "linux-rehearsal.json").read_bytes())
+    for key, path in (
+        ("workflow_sha256", BASE / "publish-research-release.yml"),
+        ("binding_sha256", BASE / "tuc-0.2.0-pin.json"),
+        ("verifier_script_sha256", ROOT / "scripts/preflight_research_release.py"),
+    ):
+        assert sha256(path.read_bytes()).hexdigest() == receipt[key]
+    assert receipt["result"] == "PASS"
+    assert receipt["signed_results_equal_to_windows"] == 8
+    assert receipt["distributions_byte_equal_to_windows"] == 2
+    assert len(set(receipt["negative_cases"])) == 11
+    for flag in ("github_actions_dispatched", "package_publication_performed",
+                 "trusted_publisher_verified", "publish_ready"):
+        assert receipt[flag] is False
+    result = receipt["release_input"]
+    assert result["signature_checks"] == 8 and result["status"] == "PASS"
+    assert result["operator_scope"] == "project_controlled"
+    assert result["verifier_sha256"] == gate.GH["posix"]
+    assert result["verifier_version"] == gate.VERIFIER_VERSION
+    for key in ("run", "source", "artifact", "archive_sha256"):
+        assert result[key] == PIN[key]
+    for key, name in (("wheel_sha256", gate.WHEEL), ("sdist_sha256", gate.SDIST)):
+        assert result[key] == PIN["checksums"][name]
+    for flag in ("publication_preflight", "acceptance_record_checked",
+                 "package_publication_performed", "external_origin_verified",
+                 "independent_operator_acceptance"):
+        assert result[flag] is False
+
+
+def test_proposal_has_no_active_trigger_and_keeps_permissions_separate() -> None:
+    path = BASE / "publish-research-release.yml"
+    assert not (ROOT / ".github/workflows" / path.name).exists()
+    source = path.read_text(encoding="utf-8")
+    assert re.findall(r"^  (\w+):", source.split("permissions:", 1)[0], re.M) == [
+        "workflow_dispatch"
+    ]
+    assert "default: false" in source and "permissions: {}" in source
+    verify, publish = source.split("\n  publish:\n")
+    assert "github.ref == 'refs/heads/main' && github.ref_protected" in verify
+    assert "contents: read" in verify and "actions: read" in verify
+    assert "persist-credentials: false" in verify and "id-token:" not in verify
+    assert "if: inputs.publish && steps.preflight.outputs.publish_ready == 'true'" in verify
+    assert "if: inputs.publish && needs.verify.outputs.publish_ready == 'true'" in publish
+    assert "environment: pypi" in publish and "id-token: write" in publish
+    assert "actions/checkout" not in publish and "skip-existing: false" in publish
+    assert "sha256sum --strict --check" in publish
+    actions = re.findall(r"uses:\s+([^\s]+)", source)
+    assert len(actions) == 6 and all(re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", a) for a in actions)
+    assert "secrets." not in source
+
+
+class Local(unittest.TestCase):
+    def test_damaged_download_and_cli(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work).resolve() / "other"
+            path.write_bytes(b"bad")
+            with self.assertRaisesRegex(gate.Rejected, "candidate_archive_digest"):
+                gate.validate_archive(path, PIN)
+            with self.assertRaisesRegex(gate.Rejected, "verifier_digest"):
+                gate.verified_cli(path)
+
+    def test_substituted_candidate(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work).resolve() / "other"
+            for k, v in (
+                ("source", "f" * 40),
+                ("artifact", 1),
+                ("archive_bytes", 5),
+                ("run", 1),
+                ("archive_sha256", "a" * 64),
+                ("run", True),
+            ):
+                with self.subTest(field=k), self.assertRaises(gate.Rejected):
+                    path.write_text(json.dumps({**PIN, k: v}))
+                    gate.read_pin(path)
+            for data in (b"{}", b"[]", b'{"item":1,"item":2}'):
+                with self.assertRaises(gate.Rejected):
+                    path.write_bytes(data)
+                    gate.read_pin(path)
+
+class MockedAuthority(unittest.TestCase):
+    def setUp(self):
+        # Fictional numbers and commits are confined to the in-memory API fixtures.
+        self.enterContext(patch.dict(os.environ, CONTEXT, clear=True))
+        self.enterContext(patch.object(gate.subprocess, "run", side_effect=AssertionError))
+        self.decision = {
+            "source": gate.SOURCE,
+            "wheel_sha256": PIN["checksums"][gate.WHEEL],
+            "m0_review": URL + "150",
+            "m1_review": URL + "99999998",
+            "host_filter_review": URL + "99999999",
+            "host_filter_review_head": "e" * 40,
+            "operator_scope": "project_controlled",
+            "project_run_artifact_sha256": gate.M1_ARTIFACT,
+            "independent_operator_acceptance": False,
+            "external_origin_verified": False,
+        }
+        self.responses = {
+            "git/ref/tags/v0.2.0": {
+                "ref": "refs/tags/v0.2.0",
+                "object": {"type": "commit", "sha": gate.SOURCE},
+            },
+            "commits/" + "d" * 40: {"sha": "d" * 40, "commit": {"tree": {"sha": gate.M1_TREE}}},
+        }
+        for number, head, merge in (
+            ("150", gate.M0_HEAD, gate.M0_MERGE),
+            ("99999998", gate.M1_HEAD, "d" * 40),
+            ("99999999", "e" * 40, "a" * 40),
+        ):
+            self.responses["pulls/" + number] = {
+                "merged": True,
+                "html_url": URL + number,
+                "merge_commit_sha": merge,
+                "base": {"ref": "main", "repo": {"id": gate.REPOSITORY_ID}},
+                "head": {"sha": head},
+            }
+        self.api = self.enterContext(
+            patch.object(gate, "public_get", side_effect=self.responses.__getitem__)
+        )
+
+    def check(self, **edits):
+        gate.require_reviewed_acceptance({**PIN, "acceptance": {**self.decision, **edits}})
+
+    def test_current_pin_refuses_publication(self):
+        with self.assertRaisesRegex(gate.Rejected, "reviewed_acceptance_missing"):
+            gate.require_reviewed_acceptance(PIN)
+        self.api.assert_not_called()
+
+    def test_wrong_workflow_context(self):
+        for key in CONTEXT:
+            with (
+                patch.dict(os.environ, {key: "other"}),
+                self.assertRaisesRegex(gate.Rejected, "publishing_context"),
+            ):
+                self.check()
+        self.api.assert_not_called()
+
+    def test_wrong_scope_or_reused_evidence(self):
+        for k, v in (
+            ("operator_scope", "independent"),
+            ("independent_operator_acceptance", True),
+            ("external_origin_verified", True),
+            ("independent_operator_acceptance", 0),
+            ("project_run_artifact_sha256", "a" * 64),
+            ("source", "b" * 40),
+            ("wheel_sha256", "0" * 64),
+            ("m0_review", URL + "145"),
+            ("m1_review", "https://example.invalid/anything"),
+            ("host_filter_review_head", gate.M0_HEAD),
+            ("host_filter_review_head", gate.M1_HEAD),
+        ):
+            with (
+                self.subTest(key=k),
+                self.assertRaisesRegex(gate.Rejected, "reviewed_acceptance_binding"),
+            ):
+                self.check(**{k: v})
+        self.api.assert_not_called()
+
+    def test_review_head_base_and_merge(self):
+        for number in ("150", "99999998", "99999999"):
+            for key, value in (
+                ("merged", False),
+                ("base", {"ref": "main", "repo": {"id": 1}}),
+                ("head", {"sha": "0" * 40}),
+                ("merge_commit_sha", None),
+            ):
+                row = self.responses["pulls/" + number]
+                with patch.dict(row, {key: value}), self.assertRaises(gate.Rejected):
+                    self.check()
+        with (
+            patch.dict(self.responses["pulls/150"], {"merge_commit_sha": "0" * 40}),
+            self.assertRaisesRegex(gate.Rejected, "wrong_m0_merge"),
+        ):
+            self.check()
+
+    def test_changed_m1_tree(self):
+        self.responses["commits/" + "d" * 40]["commit"]["tree"]["sha"] = "0" * 40
+        with self.assertRaisesRegex(gate.Rejected, "wrong_m1_tree"):
+            self.check()
+
+    def test_cannot_reuse_candidate_or_project_review_for_host(self):
+        for key in ("m0_review", "m1_review"):
+            with self.subTest(key=key), self.assertRaisesRegex(
+                gate.Rejected, "review_not_merged_or_wrong_head"
+            ):
+                self.check(host_filter_review=self.decision[key])
+
+    def test_missing_host_decision_has_no_network_or_subprocess(self):
+        for key in ("host_filter_review", "host_filter_review_head"):
+            partial = {k: v for k, v in self.decision.items() if k != key}
+            with self.subTest(key=key), self.assertRaisesRegex(
+                gate.Rejected, "reviewed_acceptance_missing"
+            ):
+                gate.require_reviewed_acceptance({**PIN, "acceptance": partial})
+        self.api.assert_not_called()
+
+    def test_wrong_tag(self):
+        self.responses["git/ref/tags/v0.2.0"]["object"]["sha"] = gate.M1_HEAD
+        with self.assertRaisesRegex(gate.Rejected, "release_tag_identity"):
+            self.check()
+
+    def test_synthetic_path_checks_all_links(self):
+        self.check()
+        self.assertEqual(
+            [call.args[0] for call in self.api.call_args_list],
+            [
+                "pulls/150",
+                "pulls/99999998",
+                "commits/" + "d" * 40,
+                "pulls/99999999",
+                "git/ref/tags/v0.2.0",
+            ],
+        )
