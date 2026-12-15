@@ -26,6 +26,17 @@ def test_manifest_matches_the_supplied_wheel() -> None:
     )
 
 
+def test_review_and_example_preserve_canonical_bytes() -> None:
+    index = (delivery.EVIDENCE / "SHA256SUMS").read_bytes()
+    example = "integration/measurement_pilot/example/measurement_export.csv"
+    csv = (Path(__file__).resolve().parents[1] / example).read_bytes()
+    assert index.count(b"\n") == 35 and b"\r" not in index
+    assert sha256(index).hexdigest() == delivery.INDEX_SHA
+    assert sha256(csv).hexdigest() == (
+        "8f466884ffc0f34be9c2dff1afe82eef7238b56acbc3d289a56cd6af9e101814"
+    )
+
+
 def test_reject_modified_index(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     (tmp_path / "SHA256SUMS").write_bytes(b"other review")
     monkeypatch.setattr(delivery, "EVIDENCE", tmp_path)

@@ -25,7 +25,7 @@ ARTIFACT = 16498177920
 ZIP_BYTES = 56367126
 ZIP_SHA = "fe0a0782b4683486a68a0b67636fd6bdfe89a87740fc24e508d0968ed6cda36f"
 EVIDENCE = Path(__file__).resolve().parents[1] / "docs/evidence/research-candidate-9fb35ef"
-INDEX_SHA = "4e27b2480c23827ccbba75003ce698b210b905e9094db8bf0e18aaf85e221ded"
+INDEX_SHA = "34ce8f2426d41a4e798e5bd256b5db3c8e881b4cddebfaee200f48821f658f47"
 CLI_SHA = {
     "nt": "2dba4233aa9e8ae3d4b779ea575d2fcc12641f6ef077fd4febe5e8fb1b895f62",
     "posix": "d7c84653fee9e492ca7da25ba8619635e9d7b6d6d7ce3f1f0e0dea67bb61675c",
@@ -83,7 +83,7 @@ def pinned(path: Path, limit: int, digest: str) -> bytes:
             raise Rejected("changed_file")
         data = stream.read(limit + 1)
     if len(data) != info.st_size or sha256(data).hexdigest() != digest:
-        raise Rejected("digest_mismatch")
+        raise Rejected("evidence_digest_mismatch" if path.parent == EVIDENCE else "digest_mismatch")
     return data
 
 

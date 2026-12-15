@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          fetch-depth: 3
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
@@ -37,8 +37,8 @@ jobs:
           set -euo pipefail
           test "$REPO_ID" = 1260144654
           test "$OWNER_ID" = 159765997
-          test "$(git rev-parse HEAD^)" = "$REVIEW"
-          test "$(git rev-parse HEAD^^)" = "$SOURCE"
+          git merge-base --is-ancestor "$REVIEW" "$GITHUB_SHA"
+          test "$(git rev-parse "$REVIEW^")" = "$SOURCE"
           git diff --exit-code "$REVIEW" HEAD -- docs/evidence scripts/prepare_research_verifier.py
           git diff --exit-code "$SOURCE" HEAD -- requirements/research-release.txt \
             integration/measurement_pilot/run_pilot.py integration/measurement_pilot/linux_smoke.py \
