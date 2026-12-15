@@ -83,9 +83,11 @@ seven rejection controls, batch `[1,2]`, single `1` and clean workspaces.
 [Supplied-wheel observations](research-candidate-9fb35ef/supplied-wheel/rehearsal.json)
 
 The GitHub runner reported runc 1.5.3, libseccomp 2.5.5 and Docker's built-in
-seccomp profile. The independently controlled M1 operator must document the
-actual host runtime, applicable vendor fixes and filter policy as part of
-the attributable return. The M0 freeze is the next review decision. M2 needs
-the accepted M1 result and the reviewed publishing path.
+seccomp profile. [PR #150](https://github.com/kirchherr/TUC/pull/150)
+merged this evidence on December 15. The
+[post-review project run](PROJECT_REPRODUCTION_9FB35EF.md) supplies the
+M1 observations, host inventory and scope limits for 0.2.0. Independent
+reproduction remains optional. M2 needs the accepted project result, review
+of applicable host and image findings, and the protected publishing path.
 [Operator procedure](../SUPPLIED_CANDIDATE_OPERATOR.md) ·
 [Upstream libseccomp fixes](https://github.com/seccomp/libseccomp/releases/tag/v2.6.2)

@@ -1,0 +1,96 @@
+{
+  "repository": "kirchherr/TUC",
+  "repository_id": 1260144654,
+  "owner_id": 159765997,
+  "run": 49521686768,
+  "attempt": 1,
+  "event": "push",
+  "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "candidate": 48736079581,
+  "merge": "d8f40b865ba1dc386351e1ef654741b08e349a2b",
+  "commit": "c319bc2fc8a36090ea1b4cdf8a1a50673424ceb9",
+  "workflow": ".github/workflows/verify-candidate-delivery.yml",
+  "job": 152462577244,
+  "url": "https://github.com/kirchherr/TUC/actions/runs/49521686768/job/152462577244",
+  "runner_image": "ubuntu24/20261129.29",
+  "started": "2026-12-15T10:44:05Z",
+  "completed": "2026-12-15T10:45:32Z",
+  "conclusion": "success",
+  "steps": [
+    [
+      "Set up job",
+      "success"
+    ],
+    [
+      "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "success"
+    ],
+    [
+      "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+      "success"
+    ],
+    [
+      "Confirm source, operator tools and dependency lock",
+      "success"
+    ],
+    [
+      "Download the original archive without extracting it",
+      "success"
+    ],
+    [
+      "Prepare the checksum-pinned Linux verifier",
+      "success"
+    ],
+    [
+      "Verify the original archive, signatures and signed SBOMs offline",
+      "success"
+    ],
+    [
+      "Record project host and require the audited Docker configuration",
+      "success"
+    ],
+    [
+      "Install the supplied wheel in a fresh environment and run all three consumers",
+      "success"
+    ],
+    [
+      "Recompute all numerical and lifecycle checks offline",
+      "success"
+    ],
+    [
+      "Install only the original TUC wheel and run focused tests",
+      "success"
+    ],
+    [
+      "Run the pilot, switch calibrations and roll back on Linux",
+      "success"
+    ],
+    [
+      "Bind all retained observations to this run",
+      "success"
+    ],
+    [
+      "Retain the project observations and synthetic pilot results",
+      "success"
+    ],
+    [
+      "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+      "success"
+    ],
+    [
+      "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "success"
+    ],
+    [
+      "Complete job",
+      "success"
+    ]
+  ],
+  "artifact": 16869457823,
+  "artifact_bytes": 96517,
+  "artifact_sha256": "8b00f74b0b627e9d25d45a774c3c3221b40e25ff811ffac3c0e6537bb9edd04a",
+  "scope": "project_controlled",
+  "external_origin_verified": false,
+  "independent_operator_acceptance": false,
+  "publication_authorized": false
+}

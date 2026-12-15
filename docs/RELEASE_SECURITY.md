@@ -25,9 +25,13 @@ were verified through #143. Its protected engineering dry-run at `8044760`
 passed the full suite, checksums, SBOM/OCI checks and eight fresh cryptographic
 checks; [actual identities and retained evidence](evidence/RESEARCH_CANDIDATE_8044760.md)
 record the result. The December 11 protected candidate from `9fb35ef` supplies
-the refreshed source, lock, wheel, image and verifier identities for normal
-M0 freeze review. M1 requires fresh observations from an independently
-controlled operator. M2 governs publication and its separate approvals.
+the refreshed source, lock, wheel, image and verifier identities reviewed
+in [PR #150](https://github.com/kirchherr/TUC/pull/150). M1 for 0.2.0 uses
+[fresh project-controlled observations](evidence/PROJECT_REPRODUCTION_9FB35EF.md)
+and offline checks under [RFC0344](../rfcs/0344-project-controlled-release-validation.md).
+The result carries no independent verification or host certification.
+M2 requires a separate assessment of residual image and host findings,
+publication governance and protected approvals.
 [Current candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 
 The 0.2.0 preparation adds a separate

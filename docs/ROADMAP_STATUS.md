@@ -4,10 +4,14 @@
 
 Reviewed engineering baseline: `3324f72390c3e5711f1be519fa400dfe906df621`,
 merged through PR #140. The bounded model-to-CPU path is implemented, including
-sessions and the installed CLI. Independent acceptance and the next reviewed
-research release are open. The [completion review and plan](PROJECT_COMPLETION_PLAN.md)
-defines findings, owners and exit artifacts under
-[RFC0343](../rfcs/0343-acceptance-led-roadmap.md).
+sessions and the installed CLI. [PR #150](https://github.com/kirchherr/TUC/pull/150)
+merged the candidate evidence on December 15. The [completion plan](PROJECT_COMPLETION_PLAN.md)
+applies [RFC0343](../rfcs/0343-acceptance-led-roadmap.md) with the
+[0.2.0 amendment](../rfcs/0344-project-controlled-release-validation.md).
+Project validation supplies M1 for this delivery. Independent reproduction
+remains unverified and optional. Publishing still needs M2.
+
+### Candidate history
 
 Update 2026-11-13: [#143's normally merged `8044760` dry-run](evidence/RESEARCH_CANDIDATE_8044760.md)
 passed all 35 checks (33 success, two expected skips), built/attested 0.2.0 and
@@ -18,9 +22,8 @@ worker/build-tool refresh and new candidate pin are required before freeze.
 
 December 9 update. The worker from merged main `1ce21db` passed the package
 and isolation checks for the December 7 update. A fresh scan found 40 matches
-with new Debian fixes across ten glibc and util-linux packages. M0 requires
-review of the regenerated image and a protected candidate build. Independent
-M1 execution and the M2 publication controls follow candidate selection.
+with new Debian fixes across ten glibc and util-linux packages. This led to
+review of the regenerated image and a protected candidate build.
 [December 9 worker security review](evidence/RESEARCH_WORKER_SECURITY_20261209.md)
 
 December 11 update. #149 merged the security refresh. The protected 0.2.0
@@ -29,10 +32,12 @@ attestation checks and the supplied-wheel Linux rehearsal. The exact
 identities and original observations are available for the freeze review.
 [Candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 
+### Current milestones
+
 | Milestone | Status |
 | --- | --- |
-| M0: candidate preparation and freeze | Protected 0.2.0 build and supplied-wheel rehearsal passed. The candidate pin and scoped security assessment are ready for normal freeze review. |
-| M1: independent reproduction | Open; needs an independently controlled operator and the exact M0 candidate. |
+| M0 candidate freeze | Reviewed in #150. Source `9fb35ef`, protected build 48736079581. |
+| M1 project validation | [Fresh Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). Normal merge of the evidence review records project acceptance. |
 | M2: accepted research release | Open; depends on M0/M1, replacement publisher/actual PyPI binding and protected release approval. |
 | M3: independent backend author | Open human integration milestone; installed Gamma/Delta contracts are available. |
 | M4: distinct physical vendor/ISA | Future bounded proof; current same-project CPU/GPU evidence retains its original scope. |

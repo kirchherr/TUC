@@ -297,10 +297,11 @@ Question: can another organization use it?
 The bounded model-to-CPU path now has portable capability declarations,
 bundles, requests, reusable sessions and an installed single/batch CLI. Its
 merged engineering baseline is `3324f72390c3e5711f1be519fa400dfe906df621`.
-[RFC0343](rfcs/0343-acceptance-led-roadmap.md) and the
+[RFC0343](rfcs/0343-acceptance-led-roadmap.md), amended for 0.2.0 by
+[RFC0344](rfcs/0344-project-controlled-release-validation.md), and the
 [project completion plan](docs/PROJECT_COMPLETION_PLAN.md) prioritize a frozen
-research release candidate, independently controlled reproduction and reviewed
-delivery before further scope expansion. Governance configuration, eligible
+candidate, project-controlled reproduction and reviewed delivery. Independent
+validation remains a separate claim. Governance configuration, eligible
 review ownership and release provenance are explicit exit requirements.
 
 Completing that bounded delivery advances the proof ladder. The wider mission

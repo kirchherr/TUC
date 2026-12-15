@@ -6,6 +6,8 @@
 *.md text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
+docs/evidence/project-reproduction-9fb35ef/SHA256SUMS text eol=lf
+integration/measurement_pilot/example/measurement_export.csv text eol=lf
 *.cu text eol=lf
 *.cuh text eol=lf
 *.c text eol=lf
