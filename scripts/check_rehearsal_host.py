@@ -1,5 +1,6 @@
 """Verify the disposable runner before and after the original-wheel tests."""
 
+import ctypes
 import json
 import os
 import platform
@@ -35,6 +36,46 @@ def info(field):
     )
 
 
+class ScmpVersion(ctypes.Structure):
+    _fields_ = [(name, ctypes.c_uint) for name in ("major", "minor", "micro")]
+
+
+def verify_runtime_library(library):
+    # libseccomp-golang v0.12.0 reports the lower of the compile and runtime
+    # versions. Check what the loader actually initializes for the pinned runc.
+    expected = Path("/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.2")
+    if (
+        digest("/usr/bin/runc") != os.environ["RUNC_SHA"]
+        or Path(library).resolve(strict=True) != expected
+        or digest(expected) != os.environ["LIB_SHA"]
+    ):
+        raise SystemExit("Unreviewed runtime or library")
+    report = subprocess.run(
+        ["/usr/bin/runc", "--version"],
+        env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LD_DEBUG": "libs"},
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    initialized = [
+        Path(line.split("calling init:", 1)[1].strip()).resolve(strict=True)
+        for line in report.stderr.splitlines()
+        if "calling init:" in line and "/libseccomp.so." in line
+    ]
+    if initialized != [expected] or report.stdout.strip() != output("/usr/bin/runc", "--version"):
+        raise SystemExit("Missing or inconsistent runtime loader evidence")
+    version = ctypes.CDLL(str(expected)).seccomp_version
+    version.argtypes = []
+    version.restype = ctypes.POINTER(ScmpVersion)
+    result = version().contents
+    return {
+        "runc_initialized": str(initialized[0]),
+        "library_version": f"{result.major}.{result.minor}.{result.micro}",
+    }
+
+
 runtime = info("Runtimes")["runc"]
 features = json.loads(runtime["status"]["org.opencontainers.runtime-spec.features"])
 annotations = features["annotations"]
@@ -45,6 +86,7 @@ linkage = output("/usr/bin/ldd", "/usr/bin/runc")
     if line.strip().startswith("libseccomp.so.2 => ")
 )
 record = {
+    **verify_runtime_library(library),
     "m2_merge": os.environ["M2"],
     "package_sha256": os.environ["DEB_SHA"],
     "runtime_path": runtime["path"],
@@ -87,9 +129,11 @@ if (
     or record["libseccomp_package"] != "2.6.2-2"
     or record["libseccomp_sha256"] != os.environ["LIB_SHA"]
     or record["runc_sha256"] != os.environ["RUNC_SHA"]
-    or record["daemon_seccomp"] != "2.6.2"
+    or record["daemon_seccomp"] != "2.5.5"
+    or record["library_version"] != "2.6.2"
+    or record["runc_initialized"] != record["libseccomp_path"]
     or record["seccomp_enabled"] is not True
-    or "libseccomp: 2.6.2" not in record["runc"].splitlines()
+    or "libseccomp: " + record["daemon_seccomp"] not in record["runc"].splitlines()
     or "runc version " + record["daemon_runc"] not in record["runc"].splitlines()
     or "commit: " + record["daemon_commit"] not in record["runc"].splitlines()
     or "name=seccomp,profile=builtin" not in record["security"]
