@@ -17,6 +17,8 @@ ADD --checksum=sha256:315500f13c5e74bffd953a7aa4ee5a524dfc3e01f385556953f68eac2f
 ADD --checksum=sha256:ffb73d361b2761e273051eac749c924740f5c8023d2fefa18382ebc3be05f823 https://security.debian.org/debian-security/pool/updates/main/u/util-linux/mount_2.38.1-5+deb12u4_amd64.deb /updates/mount.deb
 ADD --checksum=sha256:8ebae6da0fee123e5204defcf0726459b8b7780eebe51a2d9c0c7d7389674485 https://security.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux_2.38.1-5+deb12u4_amd64.deb /updates/util-linux.deb
 ADD --checksum=sha256:21b3b3e3cab69fa0eb0a0d7ff77845b66e0fc3aa7a685c289ad003e8077b0178 https://security.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux-extra_2.38.1-5+deb12u4_amd64.deb /updates/util-linux-extra.deb
+ADD --checksum=sha256:ac9301a38a247104e733d1237de1bf335f7a3c17d390dac7205552e6e5deca58 https://security.debian.org/debian-security/pool/updates/main/s/shadow/login_4.13.1+dfsg1-0+deb12u1_amd64.deb /updates/login.deb
+ADD --checksum=sha256:f20781e7c046a253514c16d0d3ef2acf7961151952cf3d1e3b44f6d05a6f27f9 https://security.debian.org/debian-security/pool/updates/main/s/shadow/passwd_4.13.1+dfsg1-0+deb12u1_amd64.deb /updates/passwd.deb
 
 FROM python:3.12-slim-bookworm@sha256:0f086103b026048cc50cb5da25ec435c023c5241a83fc44daea593377abc61c4
 
@@ -38,6 +40,7 @@ RUN --network=none --mount=type=bind,from=bookworm-security,source=/updates,targ
     && dpkg --install /run/tuc-updates/libpam0g.deb /run/tuc-updates/libpam-modules-bin.deb \
     && dpkg --install /run/tuc-updates/libpam-modules.deb /run/tuc-updates/libpam-runtime.deb \
         /run/tuc-updates/libzstd1.deb /run/tuc-updates/zlib1g.deb \
+    && dpkg --install /run/tuc-updates/login.deb /run/tuc-updates/passwd.deb \
     && python -m pip --isolated --disable-pip-version-check uninstall --yes pip \
     && rm -rf /usr/local/lib/python3.12/ensurepip \
     && groupadd --gid 10001 tuc-worker \

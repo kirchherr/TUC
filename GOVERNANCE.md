@@ -12,7 +12,7 @@ Maintainers are responsible for:
 
 - Reviewing pull requests.
 - Accepting or rejecting RFCs.
-- Maintaining CODEOWNERS and enforcing owner review for critical paths.
+- Maintaining CODEOWNERS and ensuring technical review of critical paths.
 - Protecting compatibility and project scope.
 - Maintaining CI, tests, documentation, and release quality.
 - Coordinating backend and runtime design decisions.
@@ -40,8 +40,12 @@ that it is:
 - Compatible with the current MVP scope or explicitly expands it.
 
 Security-sensitive, release-sensitive, compiler-boundary, backend-boundary, or
-runtime-boundary changes require owner review as defined in
+runtime-boundary changes require technical review as defined in
 [docs/REVIEW_POLICY.md](docs/REVIEW_POLICY.md).
+
+With one maintainer, a pull request can merge after technical review,
+required checks and resolution of review conversations. The release owner
+retains the separate [publication decision](docs/RELEASE_GOVERNANCE.md).
 
 ## Compatibility
 

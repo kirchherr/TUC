@@ -7,8 +7,11 @@ The [TUC Master Plan](TUC_MASTER_PLAN.md) leads this roadmap.
 The next deliverable is a reviewed **bounded CPU model research release**.
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
-source `9fb35ef`. Use the original build for the
-[project-controlled Linux reproduction](docs/evidence/PROJECT_REPRODUCTION_9FB35EF.md).
+source `9fb35ef`. [PR #151](https://github.com/kirchherr/TUC/pull/151)
+completed [project-controlled Linux validation](docs/evidence/PROJECT_REPRODUCTION_9FB35EF.md).
+[PR #152](https://github.com/kirchherr/TUC/pull/152) recorded the release
+procedure. M2 still requires the [host and image decision](docs/evidence/RELEASE_HOST_9FB35EF.md),
+actual PyPI binding, reviewed activation, protected dry run and publication.
 An external tester is optional for this delivery. There is no independent
 reproduction claim. The [completion plan](docs/PROJECT_COMPLETION_PLAN.md)
 applies [RFC0343](rfcs/0343-acceptance-led-roadmap.md) with the 0.2.0

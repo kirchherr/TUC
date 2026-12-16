@@ -7,9 +7,13 @@ The original [RFC0343](../rfcs/0343-acceptance-led-roadmap.md) now has a
 
 On December 15, [PR #150](https://github.com/kirchherr/TUC/pull/150) merged
 the candidate review as `d8f40b8`. The package source remains `9fb35ef`.
-M1 now requires the [project-controlled reproduction](evidence/PROJECT_REPRODUCTION_9FB35EF.md)
-and ordinary review. The project can proceed without recruiting a tester.
-No independent reproduction is claimed. M2 retains the publishing controls.
+[PR #151](https://github.com/kirchherr/TUC/pull/151) completed M1 with the
+[project-controlled reproduction](evidence/PROJECT_REPRODUCTION_9FB35EF.md).
+No independent reproduction is claimed. On December 16,
+[PR #152](https://github.com/kirchherr/TUC/pull/152) recorded the
+[release procedure](release/README.md). The [host and image review](evidence/RELEASE_HOST_9FB35EF.md)
+records a second project run and separates the worker update from the exact
+two packages proposed for publication.
 
 ## Candidate history
 
@@ -118,8 +122,8 @@ operator for 0.2.0. M3 still needs an independent backend author.
 | ID | Outcome and owner | Required exit artifact | Current state |
 | --- | --- | --- | --- |
 | M0 | Freeze the candidate. Maintainer and owner. | Resolve blocking findings, verify controls and required checks, record scope and exact source, lock, package, image and verifier identities. | Reviewed in #150. Use the original build 48736079581. |
-| M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | [Post-review result](evidence/PROJECT_REPRODUCTION_9FB35EF.md). Acceptance takes effect on normal merge of the evidence review. |
-| M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance; release notes bind M1's result and state the supported boundary. | Open; requires M0/M1, a reviewed replacement publisher and actual PyPI binding, then normal release/publishing approvals. |
+| M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | Completed in #151 at `abc9402` for the [original wheel](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
+| M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | Procedure reviewed in #152. Resolve the host and image scope, verify PyPI binding, review activation, run the protected dry run and obtain release and environment approvals. |
 | M3 | Have another developer integrate a data-only backend through the installed contract. Independent backend author. | Author-owned package, negative conformance and inspectable plan, installed reproduction, no TUC core modification. | Open external author milestone; existing Gamma/Delta CI provides the starting contract. |
 | M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | Future; existing same-vendor GPU and C11 observations remain their original bounded proofs. |
 | M5 | Evaluate performance under a separate accepted protocol. Benchmark/review owners. | Planner overhead, native reference provenance, methodology, repeated measurements and interpretation accepted by the existing performance gates. | Future; performance claims remain gated. |
@@ -136,10 +140,12 @@ M5 is required for performance claims or pilot performance acceptance criteria.
 1. Resolve the review findings and keep the accepted numerical corpus, old
    receipts, goldens and proof-bound legacy CI intact. Keep actual current
    observations publicly replayable after CI artifact expiry.
-2. Preserve the verified `main`, tag and environment controls. Required
-   `python`, `CodeQL` and `Dependency Review` checks, linear history and an
-   eligible Codeowner were exercised by #143's normal merge. Future PRs use
-   this path; past exceptions are not standing authorization.
+2. Preserve the [current branch rules](BRANCH_PROTECTION.md), tag and
+   environment controls. The 16 December 2026 change for one maintainer
+   retained pull requests, technical review, strict `python`, `CodeQL` and
+   `Dependency Review` checks, linear history and conversation resolution.
+   The Codeowner approval recorded for #143 reflects the earlier policy.
+   Publication still requires a separate release decision.
 3. Review the open dependency/action/image update queue against current
    authoritative security information and compatibility requirements. Resolve
    applicable security findings and validate any lock/pin change separately.

@@ -39,12 +39,18 @@ scalar comparisons and four rejection checks. Session reuse, CLI lifecycle
 and synthetic calibration rollback passed. The project verified the twelve
 client records offline. [Run identity and limits](https://github.com/kirchherr/TUC/blob/dcf0da10f3d31c765676a0adb5c80212f68145e0/docs/evidence/PROJECT_REPRODUCTION_9FB35EF.md)
 
+The [M1 review](https://github.com/kirchherr/TUC/pull/151) merged on
+December 15. The [December 16 host recheck](../evidence/RELEASE_HOST_9FB35EF.md)
+repeated the original wheel tests and synthetic pilot on a temporary runner
+with libseccomp 2.6.2. This observation is specific to that runner. The
+proposed PyPI payload contains the wheel and source distribution only.
+Keep the original worker archive as evidence. The separate worker refresh
+has its own digest and falls outside this candidate.
+
 ## Decisions for the final notes
 
-- Confirm normal merge of [M1 review #151](https://github.com/kirchherr/TUC/pull/151)
-  under [RFC 0344](../../rfcs/0344-project-controlled-release-validation.md).
-- Confirm disposition of [host filter and image findings](SECURITY-REVIEW.md). The
-  run inventory alone provides no assurance about equivalent backports.
+- Confirm disposition of [host and image findings](../evidence/RELEASE_HOST_9FB35EF.md)
+  for the declared model scope.
 - The release tag, final distribution links, actual publisher binding and
   protected deployment remain pending.
 

@@ -3,11 +3,11 @@
   "suite": "bookworm-security",
   "archive_signing_key_fingerprint": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0",
   "inrelease_url": "https://security.debian.org/debian-security/dists/bookworm-security/InRelease",
-  "inrelease_sha256": "484fb8dc80e67077af2285f4b82bce868a1a0b603609bb24265e82d7820dec1f",
-  "index_sha256": "92bf210bc207ae3ec6bf1e519d577fb815ab4fdda3156391b4344ed98c0e0969",
-  "index_bytes": 390884,
-  "index_date": "Wed, 09 Dec 2026 08:06:46 UTC",
-  "valid_until": "2026-12-16T08:06:46+00:00",
+  "inrelease_sha256": "570cc239579a3ad3f07035828ab38465d207270da423c4f2445ef1f64f96f2de",
+  "index_sha256": "c3bac242027286215b4219d81b1875b7cb18f37af863b6e87b0d7ec9fdd5f04c",
+  "index_bytes": 394004,
+  "index_date": "Tue, 15 Dec 2026 21:13:19 UTC",
+  "valid_until": "2026-12-22T21:13:19+00:00",
   "packages": [
     {
       "name": "libpam0g",
@@ -152,6 +152,24 @@
       "url": "https://security.debian.org/debian-security/pool/updates/main/u/util-linux/util-linux-extra_2.38.1-5+deb12u4_amd64.deb",
       "bytes": 111060,
       "sha256": "21b3b3e3cab69fa0eb0a0d7ff77845b66e0fc3aa7a685c289ad003e8077b0178"
+    },
+    {
+      "name": "login",
+      "version": "1:4.13.1+dfsg1-0+deb12u1",
+      "architecture": "amd64",
+      "filename": "login_4.13.1+dfsg1-0+deb12u1_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/s/shadow/login_4.13.1+dfsg1-0+deb12u1_amd64.deb",
+      "bytes": 615184,
+      "sha256": "ac9301a38a247104e733d1237de1bf335f7a3c17d390dac7205552e6e5deca58"
+    },
+    {
+      "name": "passwd",
+      "version": "1:4.13.1+dfsg1-0+deb12u1",
+      "architecture": "amd64",
+      "filename": "passwd_4.13.1+dfsg1-0+deb12u1_amd64.deb",
+      "url": "https://security.debian.org/debian-security/pool/updates/main/s/shadow/passwd_4.13.1+dfsg1-0+deb12u1_amd64.deb",
+      "bytes": 970124,
+      "sha256": "f20781e7c046a253514c16d0d3ef2acf7961151952cf3d1e3b44f6d05a6f27f9"
     }
   ]
 }

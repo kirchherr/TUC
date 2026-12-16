@@ -3,35 +3,26 @@
 TUC uses pull request review, CODEOWNERS, RFCs, and CI checks to protect compiler
 correctness, security boundaries, and release integrity.
 
-## Required Repository Setting
+## Review with one maintainer
 
-The default branch ruleset must enable:
+Use a pull request for every change to the default branch. Review the
+actual diff, test results and outstanding discussions before merging.
+The [branch rules](BRANCH_PROTECTION.md) require current checks and
+resolved conversations. They require zero approving reviews and allow
+the maintainer to merge after the technical review.
 
-- Require a pull request before merging.
-- Require review from Code Owners.
-- Require conversation resolution before merging.
-- Dismiss stale approvals when new commits are pushed.
-- Require the documented status checks from
-  [Branch protection policy](BRANCH_PROTECTION.md).
+[CODEOWNERS](../.github/CODEOWNERS) identifies the accounts responsible
+for each path and can route review requests. A second account does not
+establish a second reviewer. Describe automated checks and technical
+review accurately and claim independent review only when it occurred.
 
-CODEOWNERS only requests and enforces reviews when GitHub branch protection or
-rulesets enable Code Owner review.
-
-## Current Owners
-
-The initial owner for all protected areas is:
-
-```text
-@kirchherr
-```
-
-Future maintainer teams should replace individual ownership where possible, for
-example `@tuc-org/tuc-maintainers`, once the repository is moved into an
-organization or maintainer teams exist.
+A merge never authorizes a release. The release owner must explicitly
+authorize publication and the [deployment rules](RELEASE_GOVERNANCE.md)
+still apply.
 
 ## Critical Change Classes
 
-These changes require explicit owner review:
+Cover these changes explicitly in the technical review:
 
 - GitHub Actions, Dependabot, release workflows, branch rules, or publishing.
 - Dockerfiles, dependency manifests, package metadata, or build-system changes.
@@ -49,7 +40,7 @@ These changes require explicit owner review:
 
 ## Review Expectations
 
-Owner review should answer:
+The technical review should answer:
 
 - Which trust boundary changed?
 - Which invariants are validated before lowering or publishing?
@@ -73,7 +64,7 @@ Owner review should answer:
 A maintainer may merge when:
 
 - Required checks pass.
-- Required owner review is complete.
+- The technical review covers the current changes and conversations are resolved.
 - Security-relevant questions are answered in the PR or linked RFC.
 - Any temporary exception is documented as follow-up work.
 
