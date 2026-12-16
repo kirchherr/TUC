@@ -1,0 +1,200 @@
+name: Recheck the supplied 0.2.0 wheel and pilot with libseccomp 2.6.2
+
+on:
+  push:
+    branches:
+      - "kirchherr/rehearse-0.2.0-host"
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse-on-patched-host:
+    if: github.repository == 'kirchherr/TUC'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    env:
+      SOURCE: 9fb35efc442d75cb0df73beb5025ee89258df978
+      REVIEW: d8f40b865ba1dc386351e1ef654741b08e349a2b
+      M2: 6ddcbcad6b5fe7f98a372d78a220155f64cd43a5
+      RUNC_SHA: 9c1d6487f5139f4d71113e3a3eef1a4c881d7714b39ee47ed22bff9aba856b4d
+      DEB_SHA: 1cc62d1a95fb8acc883f05f5141afc2be1ad6222acf7076ce7b0325716ae7170
+      LIB_SHA: cf17e66930f8476180d87bb3fbe9d1e7b701c95b92846c799476850973c0f3f8
+      WHEEL: tuc-0.2.0-py3-none-any.whl
+      WHEEL_SHA: ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+      - name: Confirm source, operator tools and dependency lock
+        env:
+          REPO_ID: ${{ github.repository_id }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          set -euo pipefail
+          test "$REPO_ID" = 1260144654
+          test "$OWNER_ID" = 159765997
+          test "$(git rev-parse "$M2^{tree}")" = 1c6c0b08d2a0fffa94289dffbfb5ee30b15ee820
+          git merge-base --is-ancestor "$M2" "$GITHUB_SHA"
+          git diff --exit-code "$M2" HEAD -- docs src
+          # Exact inputs from the M1 run c319bc2, even if its test branch is retired.
+          sha256sum --strict --check <<'DIGESTS'
+          6a2f2e600b2adefe208a65d185b4aa3b67b9f2a977ea332b14eeb6f6a26f8704  scripts/verify_candidate_delivery.py
+          9a8d7bb279fd6de0bb0490f6373e36f3b05e15e90809aa6cff867eac7988ce9a  tests/test_candidate_delivery.py
+          0e81df7ba5519afb85895e712c1afa5bf2d0799c8e6ef74021bc547106677a73  integration/measurement_pilot/linux_recovery.py
+          DIGESTS
+          git merge-base --is-ancestor "$REVIEW" "$GITHUB_SHA"
+          test "$(git rev-parse "$REVIEW^")" = "$SOURCE"
+          test "$(git rev-parse "$REVIEW^{tree}")" = 8b2c5fe592c5d5c2f8222953e6aaec13317b509a
+          git diff --exit-code "$REVIEW" HEAD -- docs/evidence/research-candidate-9fb35ef scripts/prepare_research_verifier.py \
+            scripts/rehearse_supplied_model_wheel.py scripts/audit_supplied_model_candidate.py \
+            integration/bounded_model_application/audit_native_receipt.py
+          git diff --exit-code "$SOURCE" HEAD -- requirements/research-release.txt \
+            integration/measurement_pilot/run_pilot.py integration/measurement_pilot/linux_smoke.py \
+            integration/measurement_pilot/example tests/test_measurement_pilot.py
+          echo '88847096f470feeb70f9e14bd61d2e9a7ab6f1ebf48b4beb069d1be08f05ab1f  requirements/research-release.txt' | sha256sum --strict --check
+      - name: Download the original archive without extracting it
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          github-token: ${{ github.token }}
+          repository: kirchherr/TUC
+          run-id: '48736079581'
+          artifact-ids: '16498177920'
+          path: ${{ runner.temp }}/candidate-archive
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Prepare the checksum-pinned Linux verifier
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 --location \
+            --fail --silent --show-error --connect-timeout 15 --max-time 120 \
+            --retry 2 --retry-max-time 180 --max-filesize 15191210 \
+            --output "$RUNNER_TEMP/gh_2.106.1_linux_amd64.tar.gz" \
+            https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz
+          python -I -S scripts/prepare_research_verifier.py \
+            --archive "$RUNNER_TEMP/gh_2.106.1_linux_amd64.tar.gz" \
+            --output "$RUNNER_TEMP/tuc-verifier"
+      - name: Verify the original archive, signatures and signed SBOMs offline
+        run: |
+          set -euo pipefail
+          mapfile -d '' -t archives < <(find "$RUNNER_TEMP/candidate-archive" -type f -print0)
+          test "${#archives[@]}" -eq 1
+          python -I -S scripts/verify_candidate_delivery.py \
+            --archive "${archives[0]}" --gh "$RUNNER_TEMP/tuc-verifier/gh" \
+            --output "$RUNNER_TEMP/staged"
+          (cd "$RUNNER_TEMP/staged/distributions" && echo "$WHEEL_SHA  $WHEEL" | sha256sum --strict --check)
+      - name: Check the fixed library and the exact runtime on this disposable runner
+        env:
+          TUC_RUNNER_TYPE: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$TUC_RUNNER_TYPE" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$(dpkg --print-architecture)" = amd64
+          echo "$RUNC_SHA  /usr/bin/runc" | sha256sum --strict --check
+          /usr/bin/runc --version
+          test "$(/usr/bin/docker --host unix:///var/run/docker.sock ps -q)" = ""
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error --max-filesize 300000 \
+            --connect-timeout 15 --max-time 60 --retry 2 -o libseccomp.deb \
+            https://deb.debian.org/debian/pool/main/libs/libseccomp/libseccomp2_2.6.2-2_amd64.deb
+          echo "$DEB_SHA  libseccomp.deb" | sha256sum --strict --check
+          test "$(dpkg-deb -f libseccomp.deb Package)" = libseccomp2
+          test "$(dpkg-deb -f libseccomp.deb Architecture)" = amd64
+          test "$(dpkg-deb -f libseccomp.deb Version)" = 2.6.2-2
+          dpkg-deb -x libseccomp.deb inspected
+          echo "$LIB_SHA  inspected/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.2" | sha256sum --strict --check
+          sudo -n /usr/bin/dpkg --install libseccomp.deb
+          sudo -n /usr/bin/systemctl restart containerd.service docker.service
+          /usr/bin/docker --host unix:///var/run/docker.sock info --format '{{.ServerVersion}}'
+          python -I -S "$GITHUB_WORKSPACE/scripts/check_rehearsal_host.py"
+      - name: Install the supplied wheel in a fresh environment and run all three consumers
+        run: |
+          set -euo pipefail
+          python -I -S scripts/rehearse_supplied_model_wheel.py run \
+            --wheel "$RUNNER_TEMP/staged/distributions/$WHEEL" --output "$RUNNER_TEMP/native"
+      - name: Recompute all numerical and lifecycle checks offline
+        run: |
+          set -euo pipefail
+          python -I -S scripts/audit_supplied_model_candidate.py "$RUNNER_TEMP/native" \
+            | tee "$RUNNER_TEMP/project-audit.json"
+      - name: Install only the original TUC wheel and run focused tests
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/venv"
+          py="$RUNNER_TEMP/venv/bin/python"
+          "$py" -I -m pip install --require-hashes -r requirements/research-release.txt
+          "$py" -I -m pip install --no-deps --no-index "$RUNNER_TEMP/staged/distributions/$WHEEL"
+          "$py" -I -m pip check
+          "$py" -m pytest -q tests/test_candidate_delivery.py tests/test_measurement_pilot.py \
+            tests/test_supplied_model_candidate_audit.py tests/test_supplied_model_wheel_rehearsal.py \
+            tests/test_research_verifier_preparation.py
+          "$RUNNER_TEMP/venv/bin/ruff" check scripts/verify_candidate_delivery.py \
+            tests/test_candidate_delivery.py integration/measurement_pilot/linux_recovery.py
+          "$RUNNER_TEMP/venv/bin/mypy" scripts/verify_candidate_delivery.py \
+            integration/measurement_pilot/linux_recovery.py
+      - name: Run the pilot, switch calibrations and roll back on Linux
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/venv/bin/python"
+          cp -R integration/measurement_pilot "$RUNNER_TEMP/pilot"
+          cd "$RUNNER_TEMP"
+          "$py" -I - <<'PY'
+          from importlib.metadata import version
+          from pathlib import Path
+          import sys
+          import tuc
+          import numpy
+          assert version("tuc") == "0.2.0" and numpy.__version__ == "2.4.4"
+          assert Path(tuc.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+          PY
+          /usr/bin/docker --host unix:///var/run/docker.sock version --format '{{.Server.Os}}/{{.Server.Arch}} {{.Server.Version}}' | tee docker-version.txt
+          "$py" -I "$RUNNER_TEMP/pilot/linux_recovery.py" "$RUNNER_TEMP/observations"
+      - name: Confirm the same Docker and runtime measurements after the pilot
+        env:
+          TUC_RUNNER_TYPE: ${{ runner.environment }}
+        run: python -I -S scripts/check_rehearsal_host.py
+      - name: Bind all retained observations to this run
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          sha256sum project-host.json project-audit.json staged/delivery.json native/rehearsal.json \
+            native/{core,session,cli}/{record,audit,ci-record}.json \
+            native/session/session-observation.json native/cli/cli-observation.json \
+            observations/{initial/result,alternate,rollback,pilot-summary}.json \
+            | tee SHA256SUMS
+      - name: Retain the project observations and synthetic pilot results
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: tuc-0.2.0-host-rehearsal-9fb35ef
+          path: |
+            ${{ runner.temp }}/project-host.json
+            ${{ runner.temp }}/project-audit.json
+            ${{ runner.temp }}/SHA256SUMS
+            ${{ runner.temp }}/native/rehearsal.json
+            ${{ runner.temp }}/native/core/record.json
+            ${{ runner.temp }}/native/core/audit.json
+            ${{ runner.temp }}/native/core/ci-record.json
+            ${{ runner.temp }}/native/session/record.json
+            ${{ runner.temp }}/native/session/audit.json
+            ${{ runner.temp }}/native/session/ci-record.json
+            ${{ runner.temp }}/native/session/session-observation.json
+            ${{ runner.temp }}/native/cli/record.json
+            ${{ runner.temp }}/native/cli/audit.json
+            ${{ runner.temp }}/native/cli/ci-record.json
+            ${{ runner.temp }}/native/cli/cli-observation.json
+            ${{ runner.temp }}/staged/delivery.json
+            ${{ runner.temp }}/staged/verified-attestations/*.json
+            ${{ runner.temp }}/observations/
+            ${{ runner.temp }}/docker-version.txt
+            ${{ runner.temp }}/tuc-verifier/tool.json
+          if-no-files-found: error
+          retention-days: 30
