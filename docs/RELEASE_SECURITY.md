@@ -71,9 +71,11 @@ byte-identical. The image CI compares the loaded image ID to the verified OCI
 config, observes Python and dependency/installer absence, and exercises a fixed
 source request under the existing constrained, network-disabled protocol.
 
-The research worker installs sixteen Bookworm security packages for the
-December PAM, Zstandard, zlib, glibc and util-linux fixes. Docker verifies
-their SHA-256 values before the offline install from a temporary read-only
+The frozen worker installed sixteen Bookworm security packages for the
+December PAM, Zstandard, zlib, glibc and util-linux fixes. The updated
+worker adds two [shadow package fixes](evidence/RELEASE_HOST_9FB35EF.md)
+for future builds. The original signed archive remains unchanged. Docker verifies
+the package hashes before the offline install from a temporary read-only
 mount. The SBOM binds the package lock and the image check compares actual
 installed package versions against it. The copy-only converter has a
 separate base-image assessment.

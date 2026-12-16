@@ -8,8 +8,11 @@ sessions and the installed CLI. [PR #150](https://github.com/kirchherr/TUC/pull/
 merged the candidate evidence on December 15. The [completion plan](PROJECT_COMPLETION_PLAN.md)
 applies [RFC0343](../rfcs/0343-acceptance-led-roadmap.md) with the
 [0.2.0 amendment](../rfcs/0344-project-controlled-release-validation.md).
-Project validation supplies M1 for this delivery. Independent reproduction
-remains unverified and optional. Publishing still needs M2.
+Project validation closed M1 in [#151](https://github.com/kirchherr/TUC/pull/151).
+Independent reproduction remains unverified and optional. The
+[procedure review](https://github.com/kirchherr/TUC/pull/152) merged on
+December 16. The [host and image assessment](evidence/RELEASE_HOST_9FB35EF.md)
+records the patched Linux rerun and a separate worker update.
 
 ### Candidate history
 
@@ -37,8 +40,8 @@ identities and original observations are available for the freeze review.
 | Milestone | Status |
 | --- | --- |
 | M0 candidate freeze | Reviewed in #150. Source `9fb35ef`, protected build 48736079581. |
-| M1 project validation | [Fresh Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). Normal merge of the evidence review records project acceptance. |
-| M2: accepted research release | Open; depends on M0/M1, replacement publisher/actual PyPI binding and protected release approval. |
+| M1 project validation | Completed in #151 with the [Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
+| M2: accepted research release | Open. Review the host and image decision, verify PyPI binding, review activation, complete the protected dry run and obtain the release approvals. |
 | M3: independent backend author | Open human integration milestone; installed Gamma/Delta contracts are available. |
 | M4: distinct physical vendor/ISA | Future bounded proof; current same-project CPU/GPU evidence retains its original scope. |
 | M5: performance | Future separate protocol; existing performance claim gates remain in force. |

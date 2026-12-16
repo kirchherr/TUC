@@ -1,0 +1,32 @@
+{
+  "schema_version": "tuc.measurement_pilot_result.v0",
+  "tuc_version": "0.2.0",
+  "completed_at": "2026-12-16T07:13:21.765245+00:00",
+  "csv_sha256": "8f466884ffc0f34be9c2dff1afe82eef7238b56acbc3d289a56cd6af9e101814",
+  "profile_sha256": "709d7b6ea5cfcf85a9d38cec515ed77ed26b4407f8e1d6352522ec2a8ffcca3a",
+  "model_sha256": "03f9bf4b9e81a92ceaa36ead3b4ad55b0b0340f08123e349ed18ce298b66daef",
+  "model_digest": "b0ae595b83c255eb11811e7583a7ba70a7764e8a241c0690ef012042d48da613",
+  "program_digest": "04b1b7f4d619e63cd18c3669acd4611b2b71e02d3db6ffc8b6a1447f4735232b",
+  "batch_digest": "f1041d4c8897df2046e72390f85a77a60dec847e725baad33c373f35c3a5352a",
+  "job_sha256": "ac01529676e32a497f3c64965415fad6350021c1af987cc9233fcd1bf073c606",
+  "results": [
+    {
+      "measurement_id": "MS-001/2026",
+      "request_id": "row_01",
+      "request_digest": "a6fe91297c0d0372404050a6260dbf6c599dae82c479743ba436b9dd97ce49e2",
+      "score": 1.5
+    },
+    {
+      "measurement_id": "10020",
+      "request_id": "row_02",
+      "request_digest": "f24a85891f4cbf2578e732f03d0004439b8ccd69fcfeb320c326cec1356c6e02",
+      "score": 0.0
+    },
+    {
+      "measurement_id": "Pr\u00fcfstand 3",
+      "request_id": "row_03",
+      "request_digest": "72e9bed9db907e78ec48a2b23bea10746172dc2ac297975f9d40eadffbdb1c56",
+      "score": 2.25
+    }
+  ]
+}

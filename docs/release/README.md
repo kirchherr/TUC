@@ -10,6 +10,11 @@ The [workflow proposal](publish-research-release.yml) is stored under
 `docs/release` for review with no Actions trigger. The
 [candidate pin](tuc-0.2.0-pin.json) leaves `acceptance` unset.
 
+[PR #152](https://github.com/kirchherr/TUC/pull/152) recorded this
+procedure before the [December 16 host recheck](../evidence/RELEASE_HOST_9FB35EF.md).
+Do not use #152 as the host decision. Before activation verify the actual
+decision, exact approved head, merged tree and the two original package hashes.
+
 ## Review the inputs
 
 The proposed release uses the original archive 16498177920, source
