@@ -11,9 +11,11 @@ the candidate review as `d8f40b8`. The package source remains `9fb35ef`.
 [project-controlled reproduction](evidence/PROJECT_REPRODUCTION_9FB35EF.md).
 No independent reproduction is claimed. On December 16,
 [PR #152](https://github.com/kirchherr/TUC/pull/152) recorded the
-[release procedure](release/README.md). The [host and image review](evidence/RELEASE_HOST_9FB35EF.md)
-records a second project run and separates the worker update from the exact
-two packages proposed for publication.
+[release procedure](release/README.md). [PR #153](https://github.com/kirchherr/TUC/pull/153)
+merged the [host and image review](evidence/RELEASE_HOST_9FB35EF.md).
+The [local rehearsal](release/review-rehearsal-153.json) checked the three
+evidence merges and the two original distributions. The worker update
+remains outside the proposed deployment scope.
 
 ## Candidate history
 
@@ -123,7 +125,7 @@ operator for 0.2.0. M3 still needs an independent backend author.
 | --- | --- | --- | --- |
 | M0 | Freeze the candidate. Maintainer and owner. | Resolve blocking findings, verify controls and required checks, record scope and exact source, lock, package, image and verifier identities. | Reviewed in #150. Use the original build 48736079581. |
 | M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | Completed in #151 at `abc9402` for the [original wheel](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
-| M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | Procedure reviewed in #152. Resolve the host and image scope, verify PyPI binding, review activation, run the protected dry run and obtain release and environment approvals. |
+| M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | Procedure in #152 and bounded host scope in #153. Verify PyPI binding, review activation, run the protected dry run and obtain release and environment approvals. |
 | M3 | Have another developer integrate a data-only backend through the installed contract. Independent backend author. | Author-owned package, negative conformance and inspectable plan, installed reproduction, no TUC core modification. | Open external author milestone; existing Gamma/Delta CI provides the starting contract. |
 | M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | Future; existing same-vendor GPU and C11 observations remain their original bounded proofs. |
 | M5 | Evaluate performance under a separate accepted protocol. Benchmark/review owners. | Planner overhead, native reference provenance, methodology, repeated measurements and interpretation accepted by the existing performance gates. | Future; performance claims remain gated. |

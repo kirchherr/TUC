@@ -4,12 +4,13 @@ import base64
 import json
 import os
 import re
+import sys
 import tempfile
 import unittest
 import urllib.error
 from collections import Counter
 from hashlib import sha256
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -17,6 +18,7 @@ from scripts import preflight_research_release as gate
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "docs/release"
+REHEARSED = BASE / "preflight-152.py.txt"
 M0 = ROOT / "docs/evidence/research-candidate-9fb35ef"
 M1 = ROOT / "docs/evidence/project-reproduction-9fb35ef"
 PIN = gate.read_pin(BASE / "tuc-0.2.0-pin.json")
@@ -83,9 +85,12 @@ def test_local_rehearsal_matches_review_files() -> None:
     for key, path in (
         ("workflow_sha256", BASE / "publish-research-release.yml"),
         ("binding_sha256", BASE / "tuc-0.2.0-pin.json"),
-        ("verifier_script_sha256", ROOT / "scripts/preflight_research_release.py"),
+        ("verifier_script_sha256", REHEARSED),
     ):
         assert sha256(path.read_bytes()).hexdigest() == receipt[key]
+    assert receipt["verifier_script_sha256"] == (
+        "b3c77689afbb0b4a8406d190e16aa7cc48cb424f04eae8d08fe8e8995bebb3fd"
+    )
     assert receipt["result"] == "PASS"
     assert receipt["signed_results_equal_to_windows"] == 8
     assert receipt["distributions_byte_equal_to_windows"] == 2
@@ -106,6 +111,29 @@ def test_local_rehearsal_matches_review_files() -> None:
                  "package_publication_performed", "external_origin_verified",
                  "independent_operator_acceptance"):
         assert result[flag] is False
+
+
+def test_current_rehearsal_adds_only_verified_merges_to_the_original_result() -> None:
+    original = (BASE / "linux-rehearsal.json").read_bytes()
+    assert sha256(original).hexdigest() == (
+        "cd0e0f46fde9dc8111e98b54215a819cb2ec37bddc3915da2f0d5966b77e2473"
+    )
+    updated = (BASE / "review-rehearsal-153.json").read_bytes()
+    assert sha256(updated).hexdigest() == (
+        "1ce6bf01c1709f293d1a6d40fa7f4dab593310204b4adf5bcb79119dfcccd449"
+    )
+    receipt = json.loads(updated)
+    history = receipt["release_input"].pop("reviewed_merges")
+    assert history == {
+        "150": {"head": gate.M0_HEAD, "merge": gate.M0_MERGE, "tree": gate.M0_TREE},
+        "151": {"head": gate.M1_HEAD, "merge": gate.M1_MERGE, "tree": gate.M1_TREE},
+        "153": {"head": gate.HOST_HEAD, "merge": gate.HOST_MERGE, "tree": gate.HOST_TREE},
+    }
+    script = ROOT / "scripts/preflight_research_release.py"
+    assert receipt == {
+        **json.loads(original),
+        "verifier_script_sha256": sha256(script.read_bytes()).hexdigest(),
+    }
 
 
 def test_hosted_rehearsal_transferred_only_the_pinned_distributions() -> None:
@@ -130,8 +158,10 @@ def test_hosted_rehearsal_transferred_only_the_pinned_distributions() -> None:
         assert run[flag] is False
     hashes = run["verified_sha256"]
     for path in (BASE / "publish-research-release.yml", BASE / "tuc-0.2.0-pin.json",
-                 BASE / "tuc-0.2.0-bundles.jsonl", ROOT / "scripts/preflight_research_release.py"):
+                 BASE / "tuc-0.2.0-bundles.jsonl"):
         assert hashes[path.relative_to(ROOT).as_posix()] == sha256(path.read_bytes()).hexdigest()
+    digest = sha256(REHEARSED.read_bytes()).hexdigest()
+    assert hashes["scripts/preflight_research_release.py"] == digest
     receipt = (json.dumps(run["preflight"], sort_keys=True, indent=2) + "\n").encode()
     assert hashes["preflight.json"] == sha256(receipt).hexdigest()
     expected = {name: PIN["checksums"][name] for name in (gate.WHEEL, gate.SDIST)}
@@ -273,7 +303,10 @@ class RepositoryMetadata(unittest.TestCase):
                 gate.Rejected, "repository_read_context"
             ):
                 gate.public_get("")
-        for route in ("pulls/0", "pulls/151/comments", "commits/main", "git/ref/tags/v0.1.0"):
+        for route in (
+            "pulls/0", "pulls/151/comments", "pulls/152", "commits/main", "git/ref/tags/v0.1.0",
+            "commits/" + gate.M1_MERGE, "git/commits/" + gate.M1_HEAD, "git/commits/" + "f" * 40,
+        ):
             with self.subTest(route=route), self.assertRaisesRegex(
                 gate.Rejected, "repository_endpoint"
             ):
@@ -304,7 +337,7 @@ class RepositoryMetadata(unittest.TestCase):
 
 class MockedAuthority(unittest.TestCase):
     def setUp(self):
-        # Fictional numbers and commits are confined to the in-memory API fixtures.
+        # All responses are synthetic. No API request, tag or approval is issued.
         self.enterContext(patch.dict(os.environ, CONTEXT, clear=True))
         self.enterContext(patch.object(gate.subprocess, "run", side_effect=AssertionError))
         self.decision = {
@@ -312,8 +345,8 @@ class MockedAuthority(unittest.TestCase):
             "wheel_sha256": PIN["checksums"][gate.WHEEL],
             "m0_review": URL + "150",
             "m1_review": URL + "151",
-            "host_filter_review": URL + "99999999",
-            "host_filter_review_head": "e" * 40,
+            "host_filter_review": URL + "153",
+            "host_filter_review_head": gate.HOST_HEAD,
             "operator_scope": "project_controlled",
             "project_run_artifact_sha256": gate.M1_ARTIFACT,
             "independent_operator_acceptance": False,
@@ -324,14 +357,15 @@ class MockedAuthority(unittest.TestCase):
                 "ref": "refs/tags/v0.2.0",
                 "object": {"type": "commit", "sha": gate.SOURCE},
             },
-            "commits/" + "d" * 40: {"sha": "d" * 40, "commit": {"tree": {"sha": gate.M1_TREE}}},
         }
-        for number, head, merge in (
-            ("150", gate.M0_HEAD, gate.M0_MERGE),
-            ("151", gate.M1_HEAD, "d" * 40),
-            ("99999999", "e" * 40, "a" * 40),
+        for number, head, merge, tree in (
+            ("150", gate.M0_HEAD, gate.M0_MERGE, gate.M0_TREE),
+            ("151", gate.M1_HEAD, gate.M1_MERGE, gate.M1_TREE),
+            ("153", gate.HOST_HEAD, gate.HOST_MERGE, gate.HOST_TREE),
         ):
+            self.responses["git/commits/" + merge] = {"sha": merge, "tree": {"sha": tree}}
             self.responses["pulls/" + number] = {
+                "number": int(number),
                 "merged": True,
                 "html_url": URL + number,
                 "merge_commit_sha": merge,
@@ -373,6 +407,8 @@ class MockedAuthority(unittest.TestCase):
             ("m1_review", URL + "150"),
             ("host_filter_review_head", gate.M0_HEAD),
             ("host_filter_review_head", gate.M1_HEAD),
+            ("host_filter_review_head", "73d386ab87b8accd6fa81bcb50b3f1b9caa9e6a0"),
+            ("host_filter_review", URL + "152"),
         ):
             with (
                 self.subTest(key=k),
@@ -382,9 +418,15 @@ class MockedAuthority(unittest.TestCase):
         self.api.assert_not_called()
 
     def test_review_head_base_and_merge(self):
-        for number in ("150", "151", "99999999"):
+        for number in ("150", "151", "153"):
             for key, value in (
                 ("merged", False),
+                ("number", 152),
+                ("number", float(number)),
+                ("head", None),
+                ("base", {"ref": "main", "repo": None}),
+                ("html_url", URL + "152"),
+                ("merge_commit_sha", "b" * 40),
                 ("base", {"ref": "main", "repo": {"id": 1}}),
                 ("head", {"sha": "0" * 40}),
                 ("merge_commit_sha", None),
@@ -392,23 +434,77 @@ class MockedAuthority(unittest.TestCase):
                 row = self.responses["pulls/" + number]
                 with patch.dict(row, {key: value}), self.assertRaises(gate.Rejected):
                     self.check()
-        with (
-            patch.dict(self.responses["pulls/150"], {"merge_commit_sha": "0" * 40}),
-            self.assertRaisesRegex(gate.Rejected, "wrong_m0_merge"),
-        ):
-            self.check()
 
-    def test_changed_m1_tree(self):
-        self.responses["commits/" + "d" * 40]["commit"]["tree"]["sha"] = "0" * 40
-        with self.assertRaisesRegex(gate.Rejected, "wrong_m1_tree"):
-            self.check()
+    def test_changed_review_trees_and_commit_identities(self):
+        for merge in (gate.M0_MERGE, gate.M1_MERGE, gate.HOST_MERGE):
+            data = self.responses["git/commits/" + merge]
+            for changed in ({"tree": {"sha": "0" * 40}}, {"sha": "b" * 40}, {"tree": None}):
+                with (
+                    self.subTest(merge=merge, changed=changed),
+                    patch.dict(data, changed),
+                    self.assertRaisesRegex(gate.Rejected, "wrong_review_tree"),
+                ):
+                    self.check()
 
     def test_cannot_reuse_candidate_or_project_review_for_host(self):
         for key in ("m0_review", "m1_review"):
             with self.subTest(key=key), self.assertRaisesRegex(
-                gate.Rejected, "review_not_merged_or_wrong_head"
+                gate.Rejected, "reviewed_acceptance_binding"
             ):
                 self.check(host_filter_review=self.decision[key])
+        self.api.assert_not_called()
+
+    def test_rehearsal_needs_no_tag_or_acceptance(self):
+        self.responses.pop("git/ref/tags/v0.2.0")
+        with patch.dict(os.environ, {}, clear=True):
+            result = gate.verify_review_history()
+        self.assertEqual(list(result), ["150", "151", "153"])
+        self.assertEqual(result["153"], {
+            "head": gate.HOST_HEAD, "merge": gate.HOST_MERGE, "tree": gate.HOST_TREE,
+        })
+        self.assertIsNone(PIN["acceptance"])
+        self.assertEqual(self.api.call_count, 6)
+
+    def test_open_or_substituted_host_review_never_passes_rehearsal(self):
+        row = self.responses["pulls/153"]
+        for edits in (
+            {"merged": False},
+            {"head": {"sha": gate.M1_HEAD}},
+            {"merge_commit_sha": gate.M1_MERGE},
+            {"base": {"ref": "other", "repo": {"id": gate.REPOSITORY_ID}}},
+        ):
+            with (
+                self.subTest(edits=edits),
+                patch.dict(row, edits),
+                self.assertRaises(gate.Rejected),
+            ):
+                gate.verify_review_history()
+
+    def test_dry_run_rejects_wrong_host_tree_before_staging(self):
+        self.responses[""] = {
+            "id": gate.REPOSITORY_ID, "owner": {"id": gate.OWNER_ID}, "full_name": gate.REPO
+        }
+        self.responses["git/commits/" + gate.HOST_MERGE]["tree"] = {"sha": gate.M1_TREE}
+        with tempfile.TemporaryDirectory() as work:
+            target = Path(work).resolve() / "staging"
+            args = [
+                "preflight", "--pin", str(BASE / "tuc-0.2.0-pin.json"),
+                "--bundles", str(BASE / "tuc-0.2.0-bundles.jsonl"),
+                "--archive", "fixture.zip", "--gh", "fixture", "--output", str(target),
+            ]
+            with (
+                patch.object(sys, "argv", args),
+                patch.object(sys, "stdout", new_callable=StringIO) as stdout,
+                patch.object(gate, "validate_archive", return_value={}),
+                patch.object(gate, "verified_cli"),
+                patch.object(gate, "verify_signatures") as signatures,
+            ):
+                self.assertEqual(gate.main(), 1)
+            self.assertEqual(json.loads(stdout.getvalue()), {
+                "status": "REJECTED", "reason": "wrong_review_tree",
+            })
+            signatures.assert_not_called()
+            self.assertFalse(target.exists())
 
     def test_missing_host_decision_has_no_network_or_subprocess(self):
         for key in ("host_filter_review", "host_filter_review_head"):
@@ -430,9 +526,11 @@ class MockedAuthority(unittest.TestCase):
             [call.args[0] for call in self.api.call_args_list],
             [
                 "pulls/150",
+                "git/commits/" + gate.M0_MERGE,
                 "pulls/151",
-                "commits/" + "d" * 40,
-                "pulls/99999999",
+                "git/commits/" + gate.M1_MERGE,
+                "pulls/153",
+                "git/commits/" + gate.HOST_MERGE,
                 "git/ref/tags/v0.2.0",
             ],
         )

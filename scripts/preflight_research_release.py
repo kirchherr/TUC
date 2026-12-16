@@ -56,6 +56,11 @@ M0_MERGE = "d8f40b865ba1dc386351e1ef654741b08e349a2b"
 M1_HEAD = "dcf0da10f3d31c765676a0adb5c80212f68145e0"
 M1_TREE = "7e14734cc6d4a63fae800ea53218b06d149ba503"
 M1_ARTIFACT = "8b00f74b0b627e9d25d45a774c3c3221b40e25ff811ffac3c0e6537bb9edd04a"
+M0_TREE = "8b2c5fe592c5d5c2f8222953e6aaec13317b509a"
+M1_MERGE = "abc94025307141ba28cff1a98d3e724549ce7ed8"
+HOST_HEAD = "baecc15fe0575923283cac56fa719de84edee264"
+HOST_MERGE = "ae0b5e5c5af5c3f718e79a38cf44341335178103"
+HOST_TREE = "6168f500ddcaa372c53cad34bba8027c60ace210"
 CANDIDATE_HASH = "fe0a0782b4683486a68a0b67636fd6bdfe89a87740fc24e508d0968ed6cda36f"
 
 
@@ -140,9 +145,46 @@ def read_pin(path):
     return pin
 
 
+def field(record, *keys):
+    """Treat absent or malformed nested GitHub data as missing evidence."""
+    for key in keys:
+        if not isinstance(record, dict):
+            return None
+        record = record.get(key)
+    return record
+
+
+def verify_review_history():
+    """Check the three merge identities without consulting a release tag or granting approval."""
+    verified = {}
+    for number, head, merge, tree in (
+        (150, M0_HEAD, M0_MERGE, M0_TREE),
+        (151, M1_HEAD, M1_MERGE, M1_TREE),
+        (153, HOST_HEAD, HOST_MERGE, HOST_TREE),
+    ):
+        review = public_get(f"pulls/{number}")
+        if (
+            type(review.get("number")) is not int
+            or review["number"] != number
+            or review.get("html_url") != f"https://github.com/{REPO}/pull/{number}"
+            or review.get("merged") is not True
+            or field(review, "base", "ref") != "main"
+            or field(review, "base", "repo", "id") != REPOSITORY_ID
+            or field(review, "head", "sha") != head
+        ):
+            raise Rejected("review_not_merged_or_wrong_head")
+        if review.get("merge_commit_sha") != merge:
+            raise Rejected("wrong_review_merge")
+        # Fetch the Git object without including file patches in the bounded response.
+        merged = public_get(f"git/commits/{merge}")
+        if merged.get("sha") != merge or field(merged, "tree", "sha") != tree:
+            raise Rejected("wrong_review_tree")
+        verified[str(number)] = {"head": head, "merge": merge, "tree": tree}
+    return verified
+
+
 def require_reviewed_acceptance(pin):
-    # This branch runs only in the reviewed main-branch publish workflow. The pin
-    # and underlying review evidence are inputs governed by CODEOWNERS.
+    # Publication also requires the protected workflow context, decision and exact tag.
     expected_context = {
         "GITHUB_REPOSITORY": REPO,
         "GITHUB_REPOSITORY_ID": str(REPOSITORY_ID),
@@ -180,61 +222,33 @@ def require_reviewed_acceptance(pin):
         or acceptance["independent_operator_acceptance"] is not False
         or acceptance["m0_review"] != f"https://github.com/{REPO}/pull/150"
         or acceptance["m1_review"] != f"https://github.com/{REPO}/pull/151"
-        or not isinstance(acceptance["host_filter_review_head"], str)
-        or not COMMIT.fullmatch(acceptance["host_filter_review_head"])
-        # Both known reviews explicitly keep the host finding open.
-        or acceptance["host_filter_review_head"] in {M0_HEAD, M1_HEAD}
-        or any(
-            type(acceptance[k]) is not str
-            or not re.fullmatch(
-                r"https://github\.com/kirchherr/TUC/pull/[1-9][0-9]*", acceptance[k]
-            )
-            for k in ("m0_review", "m1_review", "host_filter_review")
-        )
+        or acceptance["host_filter_review"] != f"https://github.com/{REPO}/pull/153"
+        or acceptance["host_filter_review_head"] != HOST_HEAD
     ):
         raise Rejected("reviewed_acceptance_binding")
-    expected_heads = {
-        "m0_review": M0_HEAD,
-        "m1_review": M1_HEAD,
-        "host_filter_review": acceptance["host_filter_review_head"],
-    }
-    for role, expected_head in expected_heads.items():
-        url = acceptance[role]
-        review = public_get("pulls/" + url.rsplit("/", 1)[1])
-        if (
-            review.get("html_url") != url
-            or review.get("merged") is not True
-            or review.get("base", {}).get("ref") != "main"
-            or review.get("base", {}).get("repo", {}).get("id") != REPOSITORY_ID
-            or review.get("head", {}).get("sha") != expected_head
-        ):
-            raise Rejected("review_not_merged_or_wrong_head")
-        merge = review.get("merge_commit_sha")
-        if type(merge) is not str or not COMMIT.fullmatch(merge):
-            raise Rejected("missing_merge_identity")
-        if role == "m0_review" and merge != M0_MERGE:
-            raise Rejected("wrong_m0_merge")
-        if role == "m1_review":
-            merged = public_get("commits/" + merge)
-            if (
-                merged.get("sha") != merge
-                or merged.get("commit", {}).get("tree", {}).get("sha") != M1_TREE
-            ):
-                raise Rejected("wrong_m1_tree")
+    reviews = verify_review_history()
     tag = public_get("git/ref/tags/v0.2.0")
     if (
         tag.get("ref") != "refs/tags/v0.2.0"
-        or tag.get("object", {}).get("type") != "commit"
-        or tag.get("object", {}).get("sha") != pin["source"]
+        or field(tag, "object", "type") != "commit"
+        or field(tag, "object", "sha") != pin["source"]
     ):
         raise Rejected("release_tag_identity")
+    return reviews
 
 
 def public_get(path):
     """Fetch only the public metadata used in this review, without following redirects."""
-    if path and not re.fullmatch(
-        r"pulls/[1-9][0-9]*|commits/[0-9a-f]{40}|git/ref/tags/v0\.2\.0", path
-    ):
+    if path not in {
+        "",
+        "pulls/150",
+        "pulls/151",
+        "pulls/153",
+        f"git/commits/{M0_MERGE}",
+        f"git/commits/{M1_MERGE}",
+        f"git/commits/{HOST_MERGE}",
+        "git/ref/tags/v0.2.0",
+    }:
         raise Rejected("repository_endpoint")
     request = urllib.request.Request(
         f"https://api.github.com/repos/{REPO}/{path}".rstrip("/"),
@@ -435,20 +449,21 @@ def main():
     options = parser.parse_args()
     try:
         pin = read_pin(options.pin)
-        if options.publish_preflight:
-            require_reviewed_acceptance(pin)
+        reviews = require_reviewed_acceptance(pin) if options.publish_preflight else None
         inputs = validate_archive(options.archive, pin)
         bundles = read_regular(options.bundles, MAX_JSON)
         verifier = verified_cli(options.gh)
         if sha256(bundles).hexdigest() != pin["bundles_sha256"]:
             raise Rejected("signed_bundle_digest")
         identity = public_get("")
-        if (identity["id"], identity["owner"]["id"], identity["full_name"]) != (
+        if (identity["id"], field(identity, "owner", "id"), identity["full_name"]) != (
             REPOSITORY_ID,
             OWNER_ID,
             REPO,
         ):
             raise Rejected("current_repository_identity")
+        if reviews is None:
+            reviews = verify_review_history()
         with tempfile.TemporaryDirectory(prefix="tuc-release-preflight-") as temp:
             checks = verify_signatures(verifier, inputs, bundles, pin, Path(temp))
         target = options.output
@@ -480,6 +495,7 @@ def main():
             "verifier_version": VERIFIER_VERSION,
             "verifier_sha256": GH[os.name],
             "repository_id": REPOSITORY_ID,
+            "reviewed_merges": reviews,
             "publication_preflight": options.publish_preflight,
             "operator_scope": "project_controlled",
             "external_origin_verified": False,

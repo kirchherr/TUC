@@ -10,10 +10,12 @@ The [workflow proposal](publish-research-release.yml) is stored under
 `docs/release` for review with no Actions trigger. The
 [candidate pin](tuc-0.2.0-pin.json) leaves `acceptance` unset.
 
-[PR #152](https://github.com/kirchherr/TUC/pull/152) recorded this
-procedure before the [December 16 host recheck](../evidence/RELEASE_HOST_9FB35EF.md).
-Do not use #152 as the host decision. Before activation verify the actual
-decision, exact approved head, merged tree and the two original package hashes.
+[PR #152](https://github.com/kirchherr/TUC/pull/152) recorded the original
+procedure. [PR #153](https://github.com/kirchherr/TUC/pull/153) merged the
+[December 16 host recheck](../evidence/RELEASE_HOST_9FB35EF.md) as
+[`ae0b5e5`](https://github.com/kirchherr/TUC/commit/ae0b5e5c5af5c3f718e79a38cf44341335178103).
+It covers the bounded model run on the assessed host. Worker deployment
+and conversion of untrusted source remain outside the recommendation.
 
 ## Review the inputs
 
@@ -55,11 +57,33 @@ python3.12 -I -S scripts/preflight_research_release.py \
 ```
 
 Check the output receipt, the eight verification results and both
-distribution hashes. The local preflight only stages files. A separate
-Linux rehearsal used the proposed shell checks with local copies. It
-verified the same packages and rejected eleven invalid inputs or contexts.
-See the [local rehearsal record](linux-rehearsal.json). It records no
-trusted-publisher decision and no hosted transfer.
+distribution hashes. The local preflight only stages files. An error
+reading or matching review metadata stops the run before staging.
+
+## What the current rehearsal checks
+
+Both modes read the merged GitHub pull requests for the candidate (#150),
+project validation (#151) and host assessment (#153). For each one the
+verifier checks the repository, target branch, reviewed head, merge commit
+and Git tree. The receipt records the three identities in `reviewed_merges`.
+The fixed set of Git object lookups avoids downloading file patches.
+A procedure review such as #152 cannot stand in for the host assessment.
+
+The [December 16 local rehearsal](review-rehearsal-153.json) ran after #153
+merged. Windows and Ubuntu verified the same eight signed results and both
+original distributions. The package bytes matched the earlier transfer.
+The signature reports used different UTC offsets for equivalent instants.
+The comparison normalized only the timestamps in the verification results.
+The Linux transfer checks rejected eleven invalid inputs or contexts.
+The original [verifier snapshot](preflight-152.py.txt) preserves the bytes
+referenced by the [earlier local](linux-rehearsal.json) and
+[hosted](hosted-rehearsal.json) records.
+
+The rehearsal works with `acceptance` unset and without a release tag.
+It leaves `publication_preflight` and `acceptance_record_checked` false.
+Publication still needs a reviewed decision for this exact source and
+host review, the protected workflow context and a tag at the candidate
+source. A successful local run grants no authority to publish.
 
 ## What the hosted rehearsal tested
 
@@ -93,9 +117,9 @@ remain untested. See the [security assessment](SECURITY-REVIEW.md) and
 1. Confirm the M1 evidence review merged with the expected head and tree.
    The project controls the run. Both independent-acceptance fields remain
    false. Check any change to the expected source or process before reuse.
-2. Review the host filter and image findings for the declared scope.
-   Inspect the actual decision, its evidence, the reviewed head and the
-   main-branch merge. A PR link alone cannot prove that a risk was resolved.
+2. Recheck the intended host and current advisories against the scope in
+   #153. Inspect the decision and the two original package hashes.
+   The merge identity checks cannot assess a different host.
 3. Review the workflow proposal, pinned actions and caller permissions.
    Verify the PyPI Trusted Publisher entry for owner `kirchherr`, repository
    `TUC`, workflow `publish-research-release.yml` and environment `pypi`.
