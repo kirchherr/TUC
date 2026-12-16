@@ -61,13 +61,25 @@ def test_current_sbom_binds_context_policy_and_keeps_historical_profile_distinct
     assert first["components"][0]["hashes"][0]["content"] == IMAGE.split("sha256:")[1]
     lock = json.loads((ROOT / GENERATOR._FILES["security_package_lock"]).read_bytes())
     packages = first["components"][1:]
-    assert len(packages) == 16
+    assert len(packages) == 18
     assert {item["name"]: (item["version"], item["hashes"][0]["content"]) for item in packages} == {
         item["name"]: (item["version"], item["sha256"]) for item in lock["packages"]
     }
     assert first["dependencies"][0]["dependsOn"] == [
         component["bom-ref"] for component in first["components"]
     ]
+
+
+def test_worker_applies_the_shadow_update_before_account_creation():
+    recipe = (ROOT / GENERATOR._FILES["dockerfile"]).read_text()
+    lock = json.loads((ROOT / GENERATOR._FILES["security_package_lock"]).read_bytes())
+    packages = {p["name"]: p for p in lock["packages"]}
+    for name in ("login", "passwd"):
+        assert packages[name]["version"] == "1:4.13.1+dfsg1-0+deb12u1"
+        assert packages[name]["filename"] == f"{name}_4.13.1+dfsg1-0+deb12u1_amd64.deb"
+    install = "&& dpkg --install /run/tuc-updates/login.deb /run/tuc-updates/passwd.deb"
+    assert recipe.index("libpam-runtime.deb \\") < recipe.index(install)
+    assert recipe.index(install) < recipe.index("&& groupadd ") < recipe.index("&& useradd ")
 
 
 @pytest.fixture

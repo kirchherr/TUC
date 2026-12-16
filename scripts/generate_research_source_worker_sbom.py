@@ -15,7 +15,7 @@ _PACKAGE_STAGE = "FROM scratch AS bookworm-security"
 _PACKAGE_NAMES = (
     "libpam0g", "libpam-modules-bin", "libpam-modules", "libpam-runtime", "libzstd1", "zlib1g",
     "libc6", "libc-bin", "bsdutils", "libblkid1", "libmount1", "libsmartcols1", "libuuid1",
-    "mount", "util-linux", "util-linux-extra",
+    "mount", "util-linux", "util-linux-extra", "login", "passwd",
 )
 _SECURITY_POOL = "https://security.debian.org/debian-security/pool/updates/main/"
 _FILES = {
