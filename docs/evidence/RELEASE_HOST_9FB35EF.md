@@ -3,7 +3,7 @@
 16 December 2026 · [M1 validation](PROJECT_REPRODUCTION_9FB35EF.md) ·
 [Release procedure](../release/README.md)
 
-## Decision proposed for Codeowner review
+## Scope of the technical review
 
 Use the original wheel and source distribution from
 [protected build 48736079581](https://github.com/kirchherr/TUC/actions/runs/48736079581)
@@ -14,7 +14,7 @@ deployment recommendation. A different host needs its own assessment.
 
 The [release procedure review](https://github.com/kirchherr/TUC/pull/152)
 merged as `6ddcbca` with the reviewed tree. It left the host question open.
-This proposed disposition covers the new evidence only. The release owner
+This assessment covers the new evidence only. The release owner
 still needs to verify the PyPI binding, review activation, run the protected
 dry run and authorize publication. The release pin keeps acceptance unset.
 

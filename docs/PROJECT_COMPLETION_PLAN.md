@@ -140,10 +140,12 @@ M5 is required for performance claims or pilot performance acceptance criteria.
 1. Resolve the review findings and keep the accepted numerical corpus, old
    receipts, goldens and proof-bound legacy CI intact. Keep actual current
    observations publicly replayable after CI artifact expiry.
-2. Preserve the verified `main`, tag and environment controls. Required
-   `python`, `CodeQL` and `Dependency Review` checks, linear history and an
-   eligible Codeowner were exercised by #143's normal merge. Future PRs use
-   this path; past exceptions are not standing authorization.
+2. Preserve the [current branch rules](BRANCH_PROTECTION.md), tag and
+   environment controls. The 16 December 2026 change for one maintainer
+   retained pull requests, technical review, strict `python`, `CodeQL` and
+   `Dependency Review` checks, linear history and conversation resolution.
+   The Codeowner approval recorded for #143 reflects the earlier policy.
+   Publication still requires a separate release decision.
 3. Review the open dependency/action/image update queue against current
    authoritative security information and compatibility requirements. Resolve
    applicable security findings and validate any lock/pin change separately.

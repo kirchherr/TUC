@@ -1,26 +1,15 @@
 # Branch Protection Policy
 
-This policy defines the required protection settings for TUC's default branch.
-It is intentionally strict because TUC is a compiler project and every merge can
-change the trust boundary for source parsing, IR validation, backend selection,
-runtime planning, or supply-chain automation.
+The [default branch ruleset](https://github.com/kirchherr/TUC/rules/17319611)
+keeps every change to `main` on a pull request with strict CI checks.
+On 16 December 2026 the maintainer set required approvals to zero and
+turned off mandatory Code Owner approval. The project has one maintainer.
+An approval from another account controlled by the same person cannot
+demonstrate independent review.
 
-## Observed configuration and open reconciliation
-
-The 2026-11-12 [completion review](PROJECT_COMPLETION_PLAN.md) read effective
-`main` rules from GitHub. Active ruleset `17319611` enforces deletion/non-fast-forward
-protection and PR/codeowner review. That response contains no
-`required_status_checks` or linear-history rule; merge, squash and rebase are
-allowed. At that review, the only listed codeowner was also author of the recent
-PRs.
-Reviewer onboarding and the required normal-PR verification are tracked in the
-[completion plan](PROJECT_COMPLETION_PLAN.md).
-
-The policy below is therefore a required configuration target, not evidence
-that every setting is already active. M0 requires the repository owner to
-reconcile the status-check/history policy, configure an eligible normal review
-path and verify actual settings. Per-PR owner exceptions remain scoped to the
-explicitly approved merge. The roadmap update does not alter repository rules.
+The [review policy](REVIEW_POLICY.md) covers technical review and
+evidence. The [release controls](RELEASE_GOVERNANCE.md) still require an
+explicit release decision and approval in the protected `pypi` environment.
 
 ## Protected Branch
 
@@ -38,12 +27,12 @@ default branch before deleting or unprotecting `main`.
 Enable:
 
 - Require a pull request before merging.
-- Require at least 1 approving review.
+- Set required approvals to zero and leave required Code Owner review off.
 - Dismiss stale pull request approvals when new commits are pushed.
-- Require review from Code Owners.
 - Require conversation resolution before merging.
 - Require linear history.
-- Include administrators or prevent bypassing the ruleset.
+- Allow squash and rebase merges only.
+- Keep the bypass list empty, including for administrators.
 
 Do not enable direct pushes to `main`.
 
@@ -94,8 +83,8 @@ Recommended setup through GitHub rulesets:
 
 1. Open repository settings.
 2. Open `Rules` and then `Rulesets`.
-3. Create a branch ruleset.
-4. Target branch name pattern: `main`.
+3. Open the existing `main` branch ruleset.
+4. Target the default branch.
 5. Enable pull request, status check, linear history, force-push, and deletion
    rules as listed above.
 6. Add required checks only after the checks have appeared at least once on a
@@ -105,15 +94,8 @@ Recommended setup through GitHub rulesets:
 Branch protection rules can also be used when rulesets are unavailable. The
 settings should match this document.
 
-## API Automation Note
-
-This repository currently does not store a GitHub API token, and the local
-environment does not include the GitHub CLI. Once an admin token or GitHub CLI
-session is available, this policy can be applied through GitHub's branch
-protection or repository ruleset API.
-
-Do not commit repository admin tokens, personal access tokens, or deploy keys to
-automate this.
+After saving, verify the active ruleset, including the GitHub Actions source
+for each required check. Do not commit credentials to automate this check.
 
 ## Review Cadence
 
@@ -122,5 +104,5 @@ Review this policy whenever:
 - A workflow name or job name changes.
 - Native compiler code is added.
 - Release automation is added.
-- CODEOWNERS or maintainer teams are introduced.
+- Ownership changes or an independent maintainer joins.
 - The default branch is renamed.
