@@ -10,8 +10,11 @@ The next deliverable is a reviewed **bounded CPU model research release**.
 source `9fb35ef`. [PR #151](https://github.com/kirchherr/TUC/pull/151)
 completed [project-controlled Linux validation](docs/evidence/PROJECT_REPRODUCTION_9FB35EF.md).
 [PR #152](https://github.com/kirchherr/TUC/pull/152) recorded the release
-procedure. M2 still requires the [host and image decision](docs/evidence/RELEASE_HOST_9FB35EF.md),
-actual PyPI binding, reviewed activation, protected dry run and publication.
+procedure. [PR #153](https://github.com/kirchherr/TUC/pull/153) restricted the
+[host and image scope](docs/evidence/RELEASE_HOST_9FB35EF.md) to the tested
+CPU model path. M2 can [verify the transfer](docs/release/README.md#check-the-transfer-on-protected-main)
+on protected `main` without publishing rights. The PyPI binding, publisher
+review and dry run, and explicit release approvals remain separate steps.
 An external tester is optional for this delivery. There is no independent
 reproduction claim. The [completion plan](docs/PROJECT_COMPLETION_PLAN.md)
 applies [RFC0343](rfcs/0343-acceptance-led-roadmap.md) with the 0.2.0

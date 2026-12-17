@@ -40,7 +40,8 @@ and synthetic calibration rollback passed. The project verified the twelve
 client records offline. [Run identity and limits](https://github.com/kirchherr/TUC/blob/dcf0da10f3d31c765676a0adb5c80212f68145e0/docs/evidence/PROJECT_REPRODUCTION_9FB35EF.md)
 
 The [M1 review](https://github.com/kirchherr/TUC/pull/151) merged on
-December 15. The [December 16 host recheck](../evidence/RELEASE_HOST_9FB35EF.md)
+December 15. [PR #153](https://github.com/kirchherr/TUC/pull/153) recorded
+the [December 16 host recheck](../evidence/RELEASE_HOST_9FB35EF.md). The project
 repeated the original wheel tests and synthetic pilot on a temporary runner
 with libseccomp 2.6.2. This observation is specific to that runner. The
 proposed PyPI payload contains the wheel and source distribution only.
@@ -49,8 +50,9 @@ has its own digest and falls outside this candidate.
 
 ## Decisions for the final notes
 
-- Confirm disposition of [host and image findings](../evidence/RELEASE_HOST_9FB35EF.md)
-  for the declared model scope.
+- Recheck current advisories and the intended deployment host. The
+  [assessment](../evidence/RELEASE_HOST_9FB35EF.md) excludes worker deployment
+  and conversion of untrusted source.
 - The release tag, final distribution links, actual publisher binding and
   protected deployment remain pending.
 
