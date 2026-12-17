@@ -109,8 +109,44 @@ ran on a separate branch with read permissions. It required a negative
 publication decision for transfer and had no publishing step, environment
 or OIDC permission. Keep it off main. In the proposed workflow a dry run
 stops before transfer. A protected dispatch, the PyPI binding and upload
-remain untested. See the [security assessment](SECURITY-REVIEW.md) and
+remain separate checks. See the [security assessment](SECURITY-REVIEW.md) and
 [release notes for review](release-notes-draft.md).
+
+## Check the transfer on protected main
+
+The [verification workflow](../../.github/workflows/verify-research-release.yml)
+has a different filename from the proposed PyPI publisher. It accepts a
+manual dispatch without inputs and checks the repository, owner, protected
+`main` ref and workflow commit before checkout. It has read access to
+repository data, no environment and no OIDC permission. Keep the candidate
+pin unchanged. The workflow never requests a release tag.
+
+After review and merge, select **Verify the TUC 0.2.0 release transfer** in
+Actions and run it on `main`. Record the commit, run, attempt and both job
+IDs. Check both jobs for success. A skipped job leaves the check open.
+
+1. The first job downloads artifact `16498177920` from build `48736079581`.
+   It checks the signed inputs and three merged reviews. It compares the
+   complete preflight file with the canonical `release_input` from the
+   [reviewed Linux rehearsal](review-rehearsal-153.json). The digest covers
+   the expected count of eight signature checks, the package and verifier
+   identities and the negative publication decision. The log lists the
+   hash of each signature report.
+2. The transfer contains only the wheel and source distribution. The
+   recipient requires a single artifact ID from the verification job,
+   rejects extra or linked files and checks both digests against fixed
+   values from the original pin. Compare the printed digests in both jobs
+   with the [release notes](release-notes-draft.md). The transfer artifact
+   has one-day retention. It cannot replace the original candidate archive.
+3. If the archive is unavailable or a check fails, stop and investigate.
+   The workflow has no fallback build. Retain the logs and artifact digest
+   before expiry. This test exercises the protected transfer only. A
+   replacement publisher still needs its own review and dry run.
+
+The [offline tests](../../tests/test_release_transfer_rehearsal.py) compare
+the action pins and verification commands with the inactive proposal. On
+Linux they exercise the receipt, artifact ID and receiving checks with
+valid and invalid fixtures. No account credentials are needed.
 
 ## Decisions before activation
 
