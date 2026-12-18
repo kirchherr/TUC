@@ -215,9 +215,11 @@ def test_security_refresh_reconciles_with_original_worker_and_lock() -> None:
         assert len(per_package) == 17 and per_package["pip"] == 6
 
 
-def test_proposal_has_no_active_trigger_and_keeps_permissions_separate() -> None:
+def test_archived_proposal_keeps_its_original_permissions_and_bytes() -> None:
     path = BASE / "publish-research-release.yml"
-    assert not (ROOT / ".github/workflows" / path.name).exists()
+    assert sha256(path.read_bytes()).hexdigest() == (
+        "8a054e73fc39e6c335ac259a119824123f19a771dd18eee8d6d464a6fb589f13"
+    )
     source = path.read_text(encoding="utf-8")
     assert re.findall(r"^  (\w+):", source.split("permissions:", 1)[0], re.M) == [
         "workflow_dispatch"
