@@ -32,9 +32,10 @@ and offline checks under [RFC0344](../rfcs/0344-project-controlled-release-valid
 The result carries no independent verification or host certification.
 M2 requires a separate assessment of residual image and host findings,
 publication governance and protected approvals.
-The [M2 proposal](release/README.md) records the package transfer rehearsal
-and [updated risk assessment](release/SECURITY-REVIEW.md). The proposed
-publisher is inactive. The [candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
+The [M2 procedure](release/README.md) records the protected transfer and
+[updated risk assessment](release/SECURITY-REVIEW.md). The replacement
+publisher defaults to verification, and the checked-in candidate pin
+withholds release acceptance. The [candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 remains bound to the December 11 build.
 
 The 0.2.0 preparation adds a separate
@@ -51,8 +52,9 @@ the scoped assessment of its scanned image.
 The owner separately approved disabling historical workflow `289849327`.
 Its `disabled_manually` state was read back on 2026-11-13; both legacy tag
 publication and its manual builds are stopped. CI and the candidate workflow
-remain active. M2 requires a reviewed replacement publisher, verified actual
-PyPI binding and separate publication approval before any 0.2.0 release tag.
+remain active. Test the [replacement publisher](release/README.md#test-the-publisher),
+recheck the PyPI binding and obtain separate publication approval before
+creating the 0.2.0 release tag.
 
 The current research worker uses a separate
 [Dockerfile](../docker/research-source-worker/Dockerfile), closed context

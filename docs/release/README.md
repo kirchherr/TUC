@@ -6,9 +6,10 @@ in [PR #150](https://github.com/kirchherr/TUC/pull/150). The
 covers the supplied wheel on a fresh Linux runner. Its M1 review is
 [PR #151](https://github.com/kirchherr/TUC/pull/151). This review concerns
 transport and publishing controls. It grants no permission to publish.
-The [workflow proposal](publish-research-release.yml) is stored under
-`docs/release` for review with no Actions trigger. The
-[candidate pin](tuc-0.2.0-pin.json) leaves `acceptance` unset.
+The [original proposal](publish-research-release.yml) is preserved for
+the earlier receipts. The [Actions workflow](../../.github/workflows/publish-research-release.yml)
+defaults to a [dry run](#test-the-publisher). The [candidate pin](tuc-0.2.0-pin.json)
+leaves `acceptance` unset. A request to publish fails before staging.
 
 [PR #152](https://github.com/kirchherr/TUC/pull/152) recorded the original
 procedure. [PR #153](https://github.com/kirchherr/TUC/pull/153) merged the
@@ -40,7 +41,7 @@ archive, the verified GitHub CLI 2.106.1 executable and an unused output
 directory with an existing parent. Use the reviewed Linux preparation tool
 to extract the executable from the official archive. The preflight contacts
 public GitHub endpoints for repository identity and trust material.
-Local requests use anonymous access. In Actions the proposed verification
+Local requests use anonymous access. In Actions the verification
 step uses the [job token](https://docs.github.com/en/actions/how-tos/security-for-github-actions/security-guides/use-github_token-in-workflows)
 for read access to repository metadata, reviews, commits and the release
 tag. Only a fixed set of GET paths is permitted. The verifier never follows
@@ -107,9 +108,8 @@ retained inputs and results. The actual jobs require review on GitHub.
 The [test workflow](https://github.com/kirchherr/TUC/blob/a183f3df0b20b48c3c036155c701cfa9083ce81d/.github/workflows/rehearse-release-transfer.yml)
 ran on a separate branch with read permissions. It required a negative
 publication decision for transfer and had no publishing step, environment
-or OIDC permission. Keep it off main. In the proposed workflow a dry run
-stops before transfer. A protected dispatch, the PyPI binding and upload
-remain separate checks. See the [security assessment](SECURITY-REVIEW.md) and
+or OIDC permission. Keep it off main. A protected dispatch, the PyPI
+binding and upload remain separate checks. See the [security assessment](SECURITY-REVIEW.md) and
 [release notes for review](release-notes-draft.md).
 
 ## Check the transfer on protected main
@@ -121,9 +121,15 @@ manual dispatch without inputs and checks the repository, owner, protected
 repository data, no environment and no OIDC permission. Keep the candidate
 pin unchanged. The workflow never requests a release tag.
 
-After review and merge, select **Verify the TUC 0.2.0 release transfer** in
-Actions and run it on `main`. Record the commit, run, attempt and both job
-IDs. Check both jobs for success. A skipped job leaves the check open.
+[PR #154](https://github.com/kirchherr/TUC/pull/154) merged as
+[`6fd847a`](https://github.com/kirchherr/TUC/commit/6fd847a5c6bc1fad6b6b60d671e9be0dbcc5a293).
+On December 17 [verify](https://github.com/kirchherr/TUC/actions/runs/50071408123/job/154367606979)
+and [receive](https://github.com/kirchherr/TUC/actions/runs/50071408123/job/154367911242)
+passed in attempt 1. Downloading artifact `17124238266` separately confirmed
+SHA-256 `d1b946102880d9e7b7beb881fbea52740910d2d2c2ef3c2b00af184b3a7ac76b`.
+The wheel and source distribution matched the originals byte for byte.
+The eight signature report hashes matched the earlier hosted run.
+Use these checks for any repeat of **Verify the TUC 0.2.0 release transfer**.
 
 1. The first job downloads artifact `16498177920` from build `48736079581`.
    It checks the signed inputs and three merged reviews. It compares the
@@ -141,14 +147,53 @@ IDs. Check both jobs for success. A skipped job leaves the check open.
 3. If the archive is unavailable or a check fails, stop and investigate.
    The workflow has no fallback build. Retain the logs and artifact digest
    before expiry. This test exercises the protected transfer only. A
-   replacement publisher still needs its own review and dry run.
+   publisher dry run is a separate check.
 
 The [offline tests](../../tests/test_release_transfer_rehearsal.py) compare
-the action pins and verification commands with the inactive proposal. On
+the action pins and verification commands with the original proposal. On
 Linux they exercise the receipt, artifact ID and receiving checks with
 valid and invalid fixtures. No account credentials are needed.
 
-## Decisions before activation
+## Test the publisher
+
+Select **Publish TUC 0.2.0 research release** in Actions after the reviewed
+workflow reaches protected `main`. Select `main`, leave **Publish to PyPI**
+unchecked and run once. The only input is the Boolean `publish`, which
+defaults to `false`. A successful dry run has all of these properties.
+
+1. The run uses the reviewed main commit. The `verify` job succeeds.
+   It downloads archive `16498177920` from build `48736079581`, checks
+   the three merged reviews and verifies all eight signed results.
+2. The complete canonical receipt matches the [reviewed Linux input](review-rehearsal-153.json).
+   Its SHA-256 is `e86f97e4ea1e1577a0c0067fea68b64010560f7da6543f062ab2a308908953e1`.
+   Both distribution hashes match the [release notes](release-notes-draft.md).
+   The [image check](#publisher-image) succeeds without starting the image.
+3. **Record a successful dry run** runs. **Transfer the two verified
+   distributions** and the entire `publish` job are skipped. There is
+   no transfer artifact, deployment, OIDC grant or PyPI upload. Record
+   the run, attempt, commit and job IDs. A skipped verifier is a failure.
+
+The [offline publisher tests](../../tests/test_research_publisher.py) also
+exercise the refusal of an unaccepted publication, mismatched receipts,
+changed package bytes and a changed registry digest. Run them with
+`python -m pytest -q tests/test_research_publisher.py` on Linux.
+
+## Publisher image
+
+The [v1.14.3 action](https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.14.3)
+includes the [certificate update](https://github.com/pypa/gh-action-pypi-publish/security/advisories/GHSA-5xjx-3w67-w9x9).
+Its [container selector](https://github.com/pypa/gh-action-pypi-publish/blob/7245906fb61fa33a13554f9d5fb856fe61758086/create-docker-action.py)
+uses the action ref as the GHCR tag. On December 18 the commit tag
+`7245906fb61fa33a13554f9d5fb856fe61758086` matched the
+[upstream build](https://github.com/pypa/gh-action-pypi-publish/actions/runs/39474053036/job/118806081598)
+at `sha256:411241df99067c98b6d08fd8e26d14e86740a22460599c2af571e6dc26e27ffc`.
+The [version tag build](https://github.com/pypa/gh-action-pypi-publish/actions/runs/39473695668/job/118804722541)
+has a different digest. Keep the commit reference. The workflow checks
+the pulled image during verification and again after deployment approval.
+These checks detect observed drift. The upstream action can still resolve
+the tag again. Stop and review any digest change.
+
+## Decisions before publication
 
 1. Confirm the M1 evidence review merged with the expected head and tree.
    The project controls the run. Both independent-acceptance fields remain
@@ -156,13 +201,15 @@ valid and invalid fixtures. No account credentials are needed.
 2. Recheck the intended host and current advisories against the scope in
    #153. Inspect the decision and the two original package hashes.
    The merge identity checks cannot assess a different host.
-3. Review the workflow proposal, pinned actions and caller permissions.
+3. Review the active workflow, pinned actions and caller permissions.
    Verify the PyPI Trusted Publisher entry for owner `kirchherr`, repository
    `TUC`, workflow `publish-research-release.yml` and environment `pypi`.
-   Confirm branch, immutable tag and deployment protections. The current
-   proposal leaves the historical publisher disabled.
-4. Any activation requires a separate reviewed change. Perform the hosted
-   dry run before publication. Verify all transferred bytes and the original
+   Confirm branch, immutable tag and deployment protections. Keep the
+   historical publisher disabled.
+4. Review the hosted dry run. Preserve the historical pin and record any
+   release acceptance in a separately reviewed change. Only the two
+   publication flags may change in a successful publication preflight.
+   Verify all transferred bytes and the original
    archive availability. Review the release notes, checksums and signed
    evidence with the release owner. Keep the two package files as the only
    input to the publishing job.

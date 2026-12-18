@@ -53,8 +53,11 @@ has its own digest and falls outside this candidate.
 - Recheck current advisories and the intended deployment host. The
   [assessment](../evidence/RELEASE_HOST_9FB35EF.md) excludes worker deployment
   and conversion of untrusted source.
-- The release tag, final distribution links, actual publisher binding and
-  protected deployment remain pending.
+- The [protected transfer](https://github.com/kirchherr/TUC/actions/runs/50071408123)
+  matched both original distributions. Check the [publisher dry run](README.md#test-the-publisher)
+  and recheck the configured PyPI binding before authorizing a release.
+- Add the release decision, original source tag, protected deployment and
+  final distribution links when available.
 
 Keep the bounded model scope explicit. Other hardware targets, performance
 gains, unrestricted plugin or source execution and organizational deployment

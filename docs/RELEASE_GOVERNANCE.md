@@ -18,6 +18,12 @@ reproduction. All publication and deployment approvals still apply.
 
 The active research build accepts manual `workflow_dispatch` on protected
 `main`. It builds, attests and uploads artifacts without publication.
+The [0.2.0 publisher](../.github/workflows/publish-research-release.yml)
+also accepts only a manual dispatch from protected `main` in this repository.
+The default verifies the original build and stops before transfer. Publication
+requires the reviewed acceptance record, the exact source tag and a separate
+deployment approval. The [procedure](release/README.md#test-the-publisher)
+explains how to check both jobs.
 The disabled historical workflow definition retains these original triggers:
 
 - Manual `workflow_dispatch` dry-runs that build, attest, and upload artifacts.
@@ -46,8 +52,9 @@ v0.1.1
 v1.0.0
 ```
 
-The release workflow intentionally accepts `v*` so pre-release tags can be
-tested later, but maintainers should keep the naming convention narrow.
+The 0.2.0 verifier requires a direct `v0.2.0` tag on candidate source
+`9fb35efc442d75cb0df73beb5025ee89258df978`. A tag push cannot trigger
+the replacement workflow.
 
 ## GitHub Environment For Publishing
 
@@ -81,9 +88,10 @@ account-side configuration:
 - Workflow: `.github/workflows/release-artifacts.yml`
 - Environment: `pypi`
 
-Before M2, review the replacement publisher and verify its actual PyPI
-repository/workflow/environment binding. The candidate build is not a
-publisher and must not be granted publishing authority implicitly.
+On December 17 the project verified the new PyPI entry for `kirchherr/TUC`,
+`publish-research-release.yml`, environment `pypi`. Recheck the binding
+before publication. Keep the candidate build and transfer check read-only
+with respect to PyPI.
 
 Do not add a PyPI token or password as a repository secret.
 
@@ -100,6 +108,11 @@ High-risk release actions are pinned to reviewed commit SHAs:
 | `actions/upload-artifact` | `v7.0.1` | `043fb46d1a93c77aae656e7c1c64a875d1fc6a0a` |
 | `actions/download-artifact` | `v8.0.1` | `3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c` |
 | `pypa/gh-action-pypi-publish` | `v1.14.0` | `cef221092ed1bacb1cc03d23a2d87d1d172e277b` |
+| `pypa/gh-action-pypi-publish` (0.2.0) | [`v1.14.3`](https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.14.3) | `7245906fb61fa33a13554f9d5fb856fe61758086` |
+
+Version 1.14.0 belongs only to the disabled historical workflow.
+The 0.2.0 publisher checks the [container selected by the action](release/README.md#publisher-image)
+during verification and after environment approval.
 
 The historical OCI builder toolchain is retained independently of the setup action:
 
