@@ -60,7 +60,7 @@ identities and original observations are available for the freeze review.
 | M0 candidate freeze | Reviewed in #150. Source `9fb35ef`, protected build 48736079581. |
 | M1 project validation | Completed in #151 with the [Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
 | M2: accepted research release | Completed. [Release notes and verification commands](release/release-notes.md) · [Publication record](release/0.2.0/publication.json). |
-| M3: independent backend author | Open human integration milestone; installed Gamma/Delta contracts are available. |
+| M3: independent backend author | Open. The [author kit](../integration/backend_author/README.md) passed a [project rehearsal](evidence/BACKEND_AUTHOR_020.md) with the released wheel. An outside author's package and review are outstanding. |
 | M4: distinct physical vendor/ISA | Future bounded proof; current same-project CPU/GPU evidence retains its original scope. |
 | M5: performance | Future separate protocol; existing performance claim gates remain in force. |
 | M6: organizational pilot | Open long-term adoption goal; requires a real outside workload and attributable acceptance of declared integration/operation criteria. |
