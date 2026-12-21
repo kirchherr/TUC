@@ -4,7 +4,10 @@
 
 The [TUC Master Plan](TUC_MASTER_PLAN.md) leads this roadmap.
 
-The next deliverable is a reviewed **bounded CPU model research release**.
+**M0–M2 are complete for [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/).**
+The next milestone, M3, asks an independent author to integrate a data-only
+backend through the installed package without changing TUC core.
+
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
 source `9fb35ef`. [PR #151](https://github.com/kirchherr/TUC/pull/151)
@@ -16,11 +19,12 @@ CPU model path. [PR #154](https://github.com/kirchherr/TUC/pull/154) enabled
 the [verified transfer on protected main](https://github.com/kirchherr/TUC/actions/runs/50071408123).
 The [publisher dry run](https://github.com/kirchherr/TUC/actions/runs/50260684585)
 passed after [PR #155](https://github.com/kirchherr/TUC/pull/155). The owner
-accepted the [original distributions](docs/release/release-notes.md).
-M2 still requires the source tag, protected deployment and verification
-of both files and their provenance on PyPI.
-An external tester is optional for this delivery. There is no independent
-reproduction claim. The [completion plan](docs/PROJECT_COMPLETION_PLAN.md)
+accepted the [original distributions](docs/release/release-notes.md) in
+[PR #156](https://github.com/kirchherr/TUC/pull/156). The
+[protected deployment](https://github.com/kirchherr/TUC/actions/runs/50807286787)
+published the two files from [v0.2.0](https://github.com/kirchherr/TUC/tree/v0.2.0).
+TUC [verified both PyPI downloads and their signatures](docs/release/release-notes.md#publication-and-verification).
+No independent reproduction is claimed. The [completion plan](docs/PROJECT_COMPLETION_PLAN.md)
 applies [RFC0343](rfcs/0343-acceptance-led-roadmap.md) with the 0.2.0
 amendment in [RFC0344](rfcs/0344-project-controlled-release-validation.md).
 
@@ -34,16 +38,13 @@ amendment in [RFC0344](rfcs/0344-project-controlled-release-validation.md).
 | M5 | Performance evidence | Existing performance gates accept methodology, overhead, native comparison and interpreted measurements. |
 | M6 | Organizational pilot | An outside organization accepts a real declared workload, supported interfaces, operation/admission criteria and recorded integration effort. |
 
-M0-M2 close the bounded CPU delivery. M3-M6 continue the larger TUC mission.
-During closure, implementation work resolves findings, reproduction obstacles
-or release requirements. New feature proposals must identify their separate
-hardware-independence proof value. M3 still needs an independent author.
+M3–M6 continue the larger TUC mission. New feature proposals must identify
+what evidence of hardware independence they will supply.
 
 ## Implemented model path and evidence
 
 The following increments record implementation and their original claim
-boundaries. Current closure priorities are M0-M6 above; older "next" steps in
-the historical evidence narrative are not a competing work queue.
+boundaries. The milestone table above sets current priorities.
 
 Merged implementation: [portable model application CLI](docs/BOUNDED_MODEL_APPLICATION_CLI.md),
 RFC0342, exposes capability declarations, portable bundle/request creation and
@@ -60,7 +61,7 @@ failure cleanup remain explicit. [PR #139](https://github.com/kirchherr/TUC/pull
 and the retained session observation establish project-controlled validation;
 independent acceptance remains open.
 
-Current closing work: [bounded model application acceptance handoff](docs/BOUNDED_MODEL_APPLICATION_HANDOFF.md)
+The [bounded model application acceptance handoff](docs/BOUNDED_MODEL_APPLICATION_HANDOFF.md)
 records the merged model-to-CPU path and provides a deterministic offline
 audit distribution with CI verification. For 0.2.0, M1 uses the exact
 supplied package and records the project as the operator.
@@ -1765,14 +1766,11 @@ Go/No-Go:
 
 ## Current Priority Order
 
-1. **M0** preserves the candidate identities selected in #150. Keep accepted
-   proofs and scope gates passing.
-2. **M1** requires project review of the post-freeze Linux execution and
-   separate offline audits. Record that no external reproduction was obtained.
-3. **M2:** publish the accepted bounded research release through existing
-   protected release and publishing approvals, with durable evidence and
-   verifiable artifact identities.
-4. **M3:** have an independent author add and test a data-only backend through
+1. **M0** preserved the candidate identities selected in #150.
+2. **M1** completed project-controlled Linux validation and offline audits
+   in #151. No external reproduction was obtained.
+3. **M2** closed with the [verified PyPI release](docs/release/0.2.0/publication.json).
+4. **M3** needs an independent author to add and test a data-only backend through
    the installed contract without TUC core modification. Measure onboarding
    effort and record obstacles against the master plan's integration goal.
 5. **M4:** select one distinct physical vendor/ISA experiment under a dedicated

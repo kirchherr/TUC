@@ -2,14 +2,14 @@
 
 This document defines TUC's release artifact and publishing controls.
 
-## Prepared Research Candidate
+## Published research release
 
-The next package version is **0.2.0**, prepared for the bounded CPU model
-research release in the [completion plan](PROJECT_COMPLETION_PLAN.md). It adds
+The [0.2.0 release on PyPI](https://pypi.org/project/tuc/0.2.0/) covers the
+bounded CPU model path in the [completion plan](PROJECT_COMPLETION_PLAN.md). It adds
 the existing model Python APIs, reusable sessions and installed `tuc-model-app`
 single/batch interface to the package version previously published as 0.1.0.
-The package remains pre-alpha. Preparing this version does not freeze a source
-revision, authorize publication or establish independent acceptance.
+The package remains pre-alpha. The [release notes](release/release-notes.md)
+document the source, checksums, signatures and tested scope.
 
 The model execution evidence covers Linux x86-64, CPython 3.12, local Docker
 and the existing all-C11 path, with its static FP32, graph, shape, request and
@@ -30,8 +30,8 @@ in [PR #150](https://github.com/kirchherr/TUC/pull/150). M1 for 0.2.0 uses
 [fresh project-controlled observations](evidence/PROJECT_REPRODUCTION_9FB35EF.md)
 and offline checks under [RFC0344](../rfcs/0344-project-controlled-release-validation.md).
 The result carries no independent verification or host certification.
-M2 requires a separate assessment of residual image and host findings,
-publication governance and protected approvals.
+The [host assessment](evidence/RELEASE_HOST_9FB35EF.md) excludes worker
+deployment and untrusted source conversion from the release scope.
 The [M2 procedure](release/README.md) records the protected transfer and
 [updated risk assessment](release/SECURITY-REVIEW.md). The replacement
 publisher defaults to verification and uses a separate [owner decision](release/tuc-0.2.0-accepted.json).
@@ -54,8 +54,11 @@ The owner separately approved disabling historical workflow `289849327`.
 Its `disabled_manually` state was read back on 2026-11-13; both legacy tag
 publication and its manual builds are stopped. CI and the candidate workflow
 remain active. The [publisher test](https://github.com/kirchherr/TUC/actions/runs/50260684585)
-passed. Recheck the PyPI binding before tagging the [accepted source](release/release-notes.md).
-The deployment still requires eligible approval.
+passed. The project confirmed the PyPI binding and tagged the
+[accepted source](https://github.com/kirchherr/TUC/tree/v0.2.0).
+After separate environment approval, the [publisher](https://github.com/kirchherr/TUC/actions/runs/50807286787)
+uploaded the original files. The [verification record](release/0.2.0/publication.json)
+documents their hashes and the signature checks.
 
 The current research worker uses a separate
 [Dockerfile](../docker/research-source-worker/Dockerfile), closed context

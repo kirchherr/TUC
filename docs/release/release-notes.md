@@ -1,11 +1,11 @@
 # TUC 0.2.0 research release
 
-**Accepted for protected publication.** The release owner approved the
-original wheel and source distribution from [PR #150](https://github.com/kirchherr/TUC/pull/150).
-The [decision](tuc-0.2.0-accepted.json) binds these files to the
-[project-run validation](../evidence/PROJECT_REPRODUCTION_9FB35EF.md).
-No independent reproduction is claimed. A successful deployment and
-verification of both PyPI files are still required to close M2.
+**[Published on PyPI](https://pypi.org/project/tuc/0.2.0/)** from
+[package source v0.2.0](https://github.com/kirchherr/TUC/tree/v0.2.0).
+Both downloads match the original files from [PR #150](https://github.com/kirchherr/TUC/pull/150)
+byte for byte. The [release decision](tuc-0.2.0-accepted.json) binds them
+to the [project-run validation](../evidence/PROJECT_REPRODUCTION_9FB35EF.md).
+No independent reproduction is claimed.
 
 TUC 0.2.0 packages portable FP32 model bundles, model-bound requests, reusable
 CPU build sessions and the installed `tuc-model-app` single and batch interface.
@@ -13,6 +13,15 @@ The reviewed execution scope is Linux x86-64, CPython 3.12, local Docker and
 the bounded all-C11 path. The current model, shape, request and cumulative
 session limits apply. The model path validates identities and public output
 data. Runtime planning for other targets has separate execution requirements.
+
+In a fresh Python 3.12 environment on Linux x86-64, install the wheel and
+check the CLI. The [model example](../BOUNDED_MODEL_APPLICATION_CLI.md)
+shows which commands require Docker.
+
+```bash
+python -m pip install --only-binary=:all: "tuc==0.2.0"
+tuc-model-app --help
+```
 
 ## Accepted build
 
@@ -65,10 +74,34 @@ matched the original files. The [CycloneDX package SBOM](0.2.0/tuc.cdx.json),
 and [replay receipt](0.2.0/tuc-objective-delta-reproduction-receipt.v0.json)
 are preserved here with their [signed statements](tuc-0.2.0-bundles.jsonl).
 
+## Publication and verification
+
+[PR #156](https://github.com/kirchherr/TUC/pull/156) recorded release acceptance.
+The [final dry run](https://github.com/kirchherr/TUC/actions/runs/50806908118)
+and [publication](https://github.com/kirchherr/TUC/actions/runs/50807286787)
+used publisher commit `2d75ca0eb0bd56ebea3fbe834fd6a8bc23bb3484` on protected
+`main`. After the [verification job](https://github.com/kirchherr/TUC/actions/runs/50807286787/job/156796184696)
+checked the accepted source tag and signatures, a separate project account
+approved the `pypi` environment. The [publish job](https://github.com/kirchherr/TUC/actions/runs/50807286787/job/156796511507)
+rechecked both files and uploaded them through Trusted Publishing.
+
+| Distribution | Bytes | PyPI publication signature |
+| --- | ---: | --- |
+| [Wheel](https://files.pythonhosted.org/packages/8a/0d/b5d3a03f4df1d10306727cb8a18bbb462b92c047e5a695356797c4471524/tuc-0.2.0-py3-none-any.whl) | 737,996 | [PyPI](https://pypi.org/integrity/tuc/0.2.0/tuc-0.2.0-py3-none-any.whl/provenance) · [Retained copy](0.2.0/tuc-0.2.0-py3-none-any.whl.provenance.json) |
+| [Source archive](https://files.pythonhosted.org/packages/e6/ef/02815feeb165c52f3d7e72ef0aeaa8d71684ea4542bbe79d0a67f70f84bb/tuc-0.2.0.tar.gz) | 1,117,180 | [PyPI](https://pypi.org/integrity/tuc/0.2.0/tuc-0.2.0.tar.gz/provenance) · [Retained copy](0.2.0/tuc-0.2.0.tar.gz.provenance.json) |
+
+The [verification record](0.2.0/publication.json) links the package build
+and upload. TUC verified both PyPI signatures, including the repository
+identity, workflow, commit and run. On Linux x86-64 with CPython 3.12.3,
+a clean offline install of the downloaded wheel reproduced the original
+`plan`, `inspect`, `request` and Objective Delta outputs byte for byte.
+This installation check did not rerun native Docker execution.
+
 ## Verify the distributions
 
-Place the two downloaded distributions in `dist/`. From the repository
-root, check the [file hashes](0.2.0/distributions.sha256) and original
+Download both [PyPI files](https://pypi.org/project/tuc/0.2.0/#files)
+into `dist/`. From the repository root, check the
+[file hashes](0.2.0/distributions.sha256) and original
 build signatures with GitHub CLI 2.106.1. The source tag `v0.2.0`
 identifies the package commit. The publishing workflow has a later commit.
 
@@ -86,5 +119,17 @@ for file in dist/tuc-0.2.0-py3-none-any.whl dist/tuc-0.2.0.tar.gz; do
       --cert-oidc-issuer https://token.actions.githubusercontent.com \
       --predicate-type "$predicate"
   done
+done
+```
+
+For the [PyPI publication signatures](https://docs.pypi.org/attestations/consuming-attestations/),
+use `pypi-attestations` 0.0.32 with the retained provenance in this checkout.
+The publisher workflow is `publish-research-release.yml` in `kirchherr/TUC`.
+
+```bash
+set -euo pipefail
+for name in tuc-0.2.0-py3-none-any.whl tuc-0.2.0.tar.gz; do
+  pypi-attestations verify pypi --repository https://github.com/kirchherr/TUC \
+    --provenance-file "docs/release/0.2.0/$name.provenance.json" "dist/$name"
 done
 ```

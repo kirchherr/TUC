@@ -2,6 +2,10 @@
 
 ## Current delivery assessment
 
+**M2 is complete.** [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/)
+delivers the bounded CPU model path. M3 needs an independent backend
+author to test the installed integration contract.
+
 Reviewed engineering baseline: `3324f72390c3e5711f1be519fa400dfe906df621`,
 merged through PR #140. The bounded model-to-CPU path is implemented, including
 sessions and the installed CLI. [PR #150](https://github.com/kirchherr/TUC/pull/150)
@@ -19,8 +23,14 @@ merged, [both transfer jobs](https://github.com/kirchherr/TUC/actions/runs/50071
 passed on protected `main`. The two files matched the original packages
 byte for byte. The [publisher dry run](https://github.com/kirchherr/TUC/actions/runs/50260684585)
 passed on protected main after [#155](https://github.com/kirchherr/TUC/pull/155).
-The [owner decision](release/tuc-0.2.0-accepted.json) covers the original
+The [owner decision](release/tuc-0.2.0-accepted.json) in
+[#156](https://github.com/kirchherr/TUC/pull/156) covers the original
 wheel and source distribution within the assessed CPU model scope.
+The [publisher](https://github.com/kirchherr/TUC/actions/runs/50807286787)
+ran on `2d75ca0` after the [final dry run](https://github.com/kirchherr/TUC/actions/runs/50806908118).
+Both PyPI downloads matched the build at [v0.2.0](https://github.com/kirchherr/TUC/tree/v0.2.0)
+byte for byte. The project verified the build and publication signatures
+and tested the downloaded wheel in a fresh Linux environment.
 
 ### Candidate history
 
@@ -49,7 +59,7 @@ identities and original observations are available for the freeze review.
 | --- | --- |
 | M0 candidate freeze | Reviewed in #150. Source `9fb35ef`, protected build 48736079581. |
 | M1 project validation | Completed in #151 with the [Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
-| M2: accepted research release | Open. The owner accepted the [two distributions](release/release-notes.md). Complete [protected publication](release/README.md#protected-publication) and verify the downloads and provenance. |
+| M2: accepted research release | Completed. [Release notes and verification commands](release/release-notes.md) · [Publication record](release/0.2.0/publication.json). |
 | M3: independent backend author | Open human integration milestone; installed Gamma/Delta contracts are available. |
 | M4: distinct physical vendor/ISA | Future bounded proof; current same-project CPU/GPU evidence retains its original scope. |
 | M5: performance | Future separate protocol; existing performance claim gates remain in force. |
@@ -2066,8 +2076,8 @@ Current slice:
   maintainer self-reproduction and future independent evidence.
 - Release governance policy with SHA-pinned release actions, release-action pin
   tests, and required GitHub/PyPI publishing controls.
-- PyPI Trusted Publishing job gated by protected `v*` tags, artifact-build
-  success, and the `pypi` environment.
+- PyPI Trusted Publishing for 0.2.0 through protected `main`, the verified
+  source tag, the original signed build and a separate `pypi` approval.
 - CODEOWNERS-backed review policy for compiler, runtime, backend, governance,
   and release trust boundaries.
 - Explicit backend capability registry for manifest-loaded planning

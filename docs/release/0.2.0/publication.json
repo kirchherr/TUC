@@ -1,0 +1,74 @@
+{
+  "acceptance_sha256": "67b6b23225d05893c9bb7c07e36bf858110c9eee7c5f3a8b02f0bb3236bc4132",
+  "attempt": 1,
+  "build_attestation_checks": 8,
+  "distributions": {
+    "tuc-0.2.0-py3-none-any.whl": {
+      "bytes": 737996,
+      "integrity_url": "https://pypi.org/integrity/tuc/0.2.0/tuc-0.2.0-py3-none-any.whl/provenance",
+      "provenance_sha256": "6447c2a1e2a4ba2279f14c98c1f3b4f30b9676f76df6dda255b1e6c4f0f003ea",
+      "sha256": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6",
+      "uploaded": "2026-12-21T13:14:10.544521Z",
+      "url": "https://files.pythonhosted.org/packages/8a/0d/b5d3a03f4df1d10306727cb8a18bbb462b92c047e5a695356797c4471524/tuc-0.2.0-py3-none-any.whl",
+      "verified_attestations": [
+        {
+          "certificate_sha256": "2ffb8c74cf8b02e1a260220868c3620728c9e39a8655ffd3919788c81c07249b",
+          "transparency_entries": 1,
+          "type": "https://docs.pypi.org/attestations/publish/v1"
+        }
+      ]
+    },
+    "tuc-0.2.0.tar.gz": {
+      "bytes": 1117180,
+      "integrity_url": "https://pypi.org/integrity/tuc/0.2.0/tuc-0.2.0.tar.gz/provenance",
+      "provenance_sha256": "a0d4514d56916582bd51039860a86f02ce31e9178d229391bf20b7794fe7276c",
+      "sha256": "013c1ff8a86d8467af7735960e0144e33eeccba9953d3c72bdabdc699c9a0941",
+      "uploaded": "2026-12-21T13:14:12.118675Z",
+      "url": "https://files.pythonhosted.org/packages/e6/ef/02815feeb165c52f3d7e72ef0aeaa8d71684ea4542bbe79d0a67f70f84bb/tuc-0.2.0.tar.gz",
+      "verified_attestations": [
+        {
+          "certificate_sha256": "2ffb8c74cf8b02e1a260220868c3620728c9e39a8655ffd3919788c81c07249b",
+          "transparency_entries": 1,
+          "type": "https://docs.pypi.org/attestations/publish/v1"
+        }
+      ]
+    }
+  },
+  "dry_run": 50806908118,
+  "environment": "pypi",
+  "external_origin_verified": false,
+  "independent_operator_acceptance": false,
+  "linux_consumer": {
+    "cli_attestations": 4,
+    "delta_replay_sha256": "f52f416fc2b894e833a051f7408b4157afefc4ce64f274f2552980e8eff2ec78",
+    "host": "Linux x86_64",
+    "model_cli_sha256": {
+      "inspect": "1d43874cc81716e02d5e10001857520740bb0de73a1f29c3abbe7dc518a4ebb9",
+      "plan": "eba3ebba74357c33c2c9dc0c194e97c1151bbeac4c253a53e85e0dd2dfa2861d",
+      "request": "ea52ead5a72386aacd66291f75df2e042669e13bff7d38404f4e090b28afffa0"
+    },
+    "native_docker_execution": false,
+    "original_distributions_byte_equal": true,
+    "publication_files_downloaded": true,
+    "python": "3.12.3",
+    "status": "PASS",
+    "version": "0.2.0"
+  },
+  "operator_scope": "project_controlled",
+  "original_artifact": 16498177920,
+  "original_build": 48736079581,
+  "preflight_sha256": "9dc72457db20bd689576883134a00a46b8c1344acee454b2b945c21a7154da23",
+  "project": "tuc",
+  "publication_job": 156796511507,
+  "publication_run": 50807286787,
+  "publisher_main": "2d75ca0eb0bd56ebea3fbe834fd6a8bc23bb3484",
+  "publisher_workflow": ".github/workflows/publish-research-release.yml",
+  "pypi_verifier": "pypi-attestations 0.0.32",
+  "release_tag": "v0.2.0",
+  "separate_account_approval": true,
+  "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "transfer_artifact": 17440791815,
+  "transfer_sha256": "1ee2fcf28dedcc08bfab7c77c1280250efcade67a68f87f26fce93176eb56f2f",
+  "verification_job": 156796184696,
+  "version": "0.2.0"
+}

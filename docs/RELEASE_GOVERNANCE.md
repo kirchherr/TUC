@@ -6,8 +6,9 @@ public package publication.
 TUC builds research artifacts and attestations. On 2026-11-13 the owner
 approved disabling the historical tag publisher; workflow `289849327` was
 verified as `disabled_manually`. The active manual research-candidate workflow
-has no publisher. M2 requires a reviewed replacement, actual PyPI binding and
-protected release approval. The [candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
+has no publisher. The [0.2.0 release](release/release-notes.md#publication-and-verification)
+used a separate reviewed publisher with a verified PyPI binding and protected
+approval. The [candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 pins the original protected build. Review the [project run](evidence/PROJECT_REPRODUCTION_9FB35EF.md)
 under [RFC0344](../rfcs/0344-project-controlled-release-validation.md) for
 0.2.0. Its acceptance records project validation only. Release notes must

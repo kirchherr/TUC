@@ -1,5 +1,9 @@
 # TUC 0.2.0 release procedure
 
+**M2 is complete.** The [release notes](release-notes.md#publication-and-verification)
+link the two PyPI files and their signatures. The checks below document
+the completed release. Keep the existing tag and publication intact.
+
 The project selected [protected build 48736079581](https://github.com/kirchherr/TUC/actions/runs/48736079581)
 in [PR #150](https://github.com/kirchherr/TUC/pull/150). The
 [project validation report](../evidence/PROJECT_REPRODUCTION_9FB35EF.md)
@@ -11,7 +15,7 @@ The [original proposal](publish-research-release.yml) is preserved for
 the earlier receipts. The [Actions workflow](../../.github/workflows/publish-research-release.yml)
 defaults to a [dry run](#test-the-publisher). The [candidate pin](tuc-0.2.0-pin.json)
 keeps its original null decision. The publisher uses a [separate pin](tuc-0.2.0-accepted.json)
-that changes only `acceptance`. Publication still requires the source tag
+that changes only `acceptance`. The release used the protected source tag
 and a separate GitHub environment approval.
 
 [PR #152](https://github.com/kirchherr/TUC/pull/152) recorded the original
@@ -204,8 +208,13 @@ tested `abf77b4f7b26933054f6db29309ea3e5a5f6fefd` with `publish=false`.
 [Verification](https://github.com/kirchherr/TUC/actions/runs/50260684585/job/155018311148)
 matched the protected transfer for the receipt, eight signature reports
 and both packages. Transfer and [publication](https://github.com/kirchherr/TUC/actions/runs/50260684585/job/155018527269)
-skipped. No deployment or artifact was created. Repeat the dry run for
-the accepted pin on the reviewed merge commit.
+skipped. No deployment or artifact was created. The
+[second dry run](https://github.com/kirchherr/TUC/actions/runs/50806908118)
+passed with the accepted pin on the reviewed merge commit.
+
+The [live run](https://github.com/kirchherr/TUC/actions/runs/50807286787)
+completed this checklist once. The [retained record](0.2.0/publication.json)
+includes the publishing identities, package checks and Linux results.
 
 1. Confirm the M1 evidence review merged with the expected head and tree.
    The project controls the run. Both independent-acceptance fields remain
@@ -219,10 +228,10 @@ the accepted pin on the reviewed merge commit.
    Confirm branch, immutable tag and deployment protections. Keep the
    historical publisher disabled.
 4. Check the original archive is available. Verify the release decision,
-   dry run, checksums and signed evidence. Create the direct tag `v0.2.0`
+   dry run, checksums and signed evidence. Verify the direct tag `v0.2.0`
    on package source `9fb35efc442d75cb0df73beb5025ee89258df978`.
    The publisher runs on a later commit of protected `main`.
-5. Dispatch the reviewed publisher once with **Publish to PyPI** checked.
+5. Confirm the publisher ran once with **Publish to PyPI** checked.
    Only `publication_preflight` and `acceptance_record_checked` change
    to true. Require SHA-256 `9dc72457db20bd689576883134a00a46b8c1344acee454b2b945c21a7154da23`
    for that receipt. Check the transfer contains exactly the original wheel
