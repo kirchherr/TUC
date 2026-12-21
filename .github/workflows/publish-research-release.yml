@@ -74,7 +74,7 @@ jobs:
             *) exit 1 ;;
           esac
           python -I -S scripts/preflight_research_release.py \
-            --pin docs/release/tuc-0.2.0-pin.json --archive "${archives[0]}" \
+            --pin docs/release/tuc-0.2.0-accepted.json --archive "${archives[0]}" \
             --bundles docs/release/tuc-0.2.0-bundles.jsonl \
             --gh "$RUNNER_TEMP/tuc-verifier/gh" --output "$RUNNER_TEMP/tuc-staged" \
             "${options[@]}"

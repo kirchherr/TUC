@@ -14,9 +14,11 @@ procedure. [PR #153](https://github.com/kirchherr/TUC/pull/153) restricted the
 [host and image scope](docs/evidence/RELEASE_HOST_9FB35EF.md) to the tested
 CPU model path. [PR #154](https://github.com/kirchherr/TUC/pull/154) enabled
 the [verified transfer on protected main](https://github.com/kirchherr/TUC/actions/runs/50071408123).
-The project configured the replacement PyPI binding. M2 still requires a
-[publisher dry run](docs/release/README.md#test-the-publisher), a release
-decision for the original packages, the source tag and protected deployment.
+The [publisher dry run](https://github.com/kirchherr/TUC/actions/runs/50260684585)
+passed after [PR #155](https://github.com/kirchherr/TUC/pull/155). The owner
+accepted the [original distributions](docs/release/release-notes.md).
+M2 still requires the source tag, protected deployment and verification
+of both files and their provenance on PyPI.
 An external tester is optional for this delivery. There is no independent
 reproduction claim. The [completion plan](docs/PROJECT_COMPLETION_PLAN.md)
 applies [RFC0343](rfcs/0343-acceptance-led-roadmap.md) with the 0.2.0

@@ -17,7 +17,10 @@ December 16. [PR #153](https://github.com/kirchherr/TUC/pull/153) merged the
 merges and package identities. After [#154](https://github.com/kirchherr/TUC/pull/154)
 merged, [both transfer jobs](https://github.com/kirchherr/TUC/actions/runs/50071408123)
 passed on protected `main`. The two files matched the original packages
-byte for byte. The publisher defaults to verification only.
+byte for byte. The [publisher dry run](https://github.com/kirchherr/TUC/actions/runs/50260684585)
+passed on protected main after [#155](https://github.com/kirchherr/TUC/pull/155).
+The [owner decision](release/tuc-0.2.0-accepted.json) covers the original
+wheel and source distribution within the assessed CPU model scope.
 
 ### Candidate history
 
@@ -46,7 +49,7 @@ identities and original observations are available for the freeze review.
 | --- | --- |
 | M0 candidate freeze | Reviewed in #150. Source `9fb35ef`, protected build 48736079581. |
 | M1 project validation | Completed in #151 with the [Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
-| M2: accepted research release | Open. Transfer verified and PyPI binding configured. [Test the publisher](release/README.md#test-the-publisher) on protected main before the release decision, source tag and approved deployment. |
+| M2: accepted research release | Open. The owner accepted the [two distributions](release/release-notes.md). Complete [protected publication](release/README.md#protected-publication) and verify the downloads and provenance. |
 | M3: independent backend author | Open human integration milestone; installed Gamma/Delta contracts are available. |
 | M4: distinct physical vendor/ISA | Future bounded proof; current same-project CPU/GPU evidence retains its original scope. |
 | M5: performance | Future separate protocol; existing performance claim gates remain in force. |

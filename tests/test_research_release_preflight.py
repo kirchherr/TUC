@@ -381,7 +381,7 @@ class MockedAuthority(unittest.TestCase):
     def check(self, **edits):
         gate.require_reviewed_acceptance({**PIN, "acceptance": {**self.decision, **edits}})
 
-    def test_current_pin_refuses_publication(self):
+    def test_historical_pin_refuses_publication(self):
         with self.assertRaisesRegex(gate.Rejected, "reviewed_acceptance_missing"):
             gate.require_reviewed_acceptance(PIN)
         self.api.assert_not_called()
@@ -521,6 +521,21 @@ class MockedAuthority(unittest.TestCase):
         self.responses["git/ref/tags/v0.2.0"]["object"]["sha"] = gate.M1_HEAD
         with self.assertRaisesRegex(gate.Rejected, "release_tag_identity"):
             self.check()
+
+    def test_release_decision_requires_a_direct_tag_on_the_package_source(self):
+        pin = gate.read_pin(BASE / "tuc-0.2.0-accepted.json")
+        self.assertEqual(pin["acceptance"], self.decision)
+        tag = self.responses["git/ref/tags/v0.2.0"]
+        for invalid in (
+            {},
+            {"type": "tag", "sha": gate.SOURCE},
+            {"type": "commit", "sha": "abf77b4f7b26933054f6db29309ea3e5a5f6fefd"},
+        ):
+            with patch.dict(tag, {"object": invalid}), self.assertRaisesRegex(
+                gate.Rejected, "release_tag_identity"
+            ):
+                gate.require_reviewed_acceptance(pin)
+        self.assertEqual(gate.require_reviewed_acceptance(pin), gate.verify_review_history())
 
     def test_synthetic_path_checks_all_links(self):
         self.check()
