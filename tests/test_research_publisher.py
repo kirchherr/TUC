@@ -1,5 +1,6 @@
 """Check the real publisher offline. No credentials, native execution or deployment."""
 
+import base64
 import json
 import re
 import subprocess
@@ -20,6 +21,8 @@ TRANSFER = (ROOT / ".github/workflows/verify-research-release.yml").read_text(en
 ORIGINAL = (DOCS / NAME).read_text(encoding="utf-8")
 PIN = gate.read_pin(DOCS / "tuc-0.2.0-pin.json")
 ACCEPTED = DOCS / "tuc-0.2.0-accepted.json"
+RELEASE = DOCS / "0.2.0"
+PUBLICATION = json.loads((RELEASE / "publication.json").read_bytes())
 REHEARSAL = json.loads((DOCS / "review-rehearsal-153.json").read_bytes())["release_input"]
 HEADER, JOBS = FLOW.split("\njobs:\n")
 VERIFY, PUBLISH = JOBS.split("\n  publish:\n")
@@ -126,12 +129,65 @@ def test_publisher_changes_only_the_decision_on_the_reviewed_build():
 
 
 def test_release_material_matches_the_original_archive_checksums():
-    evidence = DOCS / "0.2.0"
     for name in (gate.PACKAGE_SBOM, gate.KIT, gate.DELTA):
-        assert sha256((evidence / name).read_bytes()).hexdigest() == PIN["checksums"][name]
-    assert (evidence / "distributions.sha256").read_text(encoding="ascii").splitlines() == [
+        assert sha256((RELEASE / name).read_bytes()).hexdigest() == PIN["checksums"][name]
+    assert (RELEASE / "distributions.sha256").read_text(encoding="ascii").splitlines() == [
         f"{PIN['checksums'][name]}  {name}" for name in (gate.WHEEL, gate.SDIST)
     ]
+
+
+def test_publication_matches_the_accepted_build_and_project_validation():
+    record = PUBLICATION
+    assert (record["project"], record["version"]) == ("tuc", "0.2.0")
+    assert record["release_tag"] == "v0.2.0" and record["environment"] == "pypi"
+    assert record["source"] == PIN["source"]
+    assert record["original_build"] == PIN["run"]
+    assert record["original_artifact"] == PIN["artifact"]
+    assert record["acceptance_sha256"] == sha256(ACCEPTED.read_bytes()).hexdigest()
+    assert record["publisher_main"] == "2d75ca0eb0bd56ebea3fbe834fd6a8bc23bb3484"
+    assert record["publisher_workflow"] == f".github/workflows/{NAME}"
+    assert (record["publication_run"], record["attempt"]) == (50807286787, 1)
+    assert record["separate_account_approval"] is True
+    assert record["build_attestation_checks"] == REHEARSAL["signature_checks"] == 8
+    live = dict(REHEARSAL, publication_preflight=True, acceptance_record_checked=True)
+    assert record["preflight_sha256"] == sha256(gate.encoded(live)).hexdigest()
+    assert record["operator_scope"] == "project_controlled"
+    assert record["external_origin_verified"] is record["independent_operator_acceptance"] is False
+    consumer = record["linux_consumer"]
+    assert consumer["status"] == "PASS" and consumer["original_distributions_byte_equal"] is True
+    assert consumer["delta_replay_sha256"] == PIN["checksums"][gate.DELTA]
+    assert set(consumer["model_cli_sha256"]) == {"plan", "inspect", "request"}
+    assert consumer["native_docker_execution"] is False
+
+
+def test_retained_pypi_statements_bind_the_publisher_and_both_distributions():
+    # Check the retained data offline. The release procedure verifies the signatures.
+    files = PUBLICATION["distributions"]
+    assert set(files) == {gate.WHEEL, gate.SDIST}
+    for name, file in files.items():
+        assert file["sha256"] == PIN["checksums"][name]
+        assert file["integrity_url"] == f"https://pypi.org/integrity/tuc/0.2.0/{name}/provenance"
+        data = (RELEASE / f"{name}.provenance.json").read_bytes()
+        assert sha256(data).hexdigest() == file["provenance_sha256"]
+        (bundle,) = json.loads(data)["attestation_bundles"]
+        assert bundle["publisher"] == {
+            "kind": "GitHub",
+            "repository": gate.REPO,
+            "workflow": NAME,
+            "environment": PUBLICATION["environment"],
+        }
+        (attestation,) = bundle["attestations"]
+        (check,) = file["verified_attestations"]
+        material = attestation["verification_material"]
+        cert = base64.b64decode(material["certificate"], validate=True)
+        assert sha256(cert).hexdigest() == check["certificate_sha256"]
+        assert len(material["transparency_entries"]) == check["transparency_entries"] > 0
+        payload = attestation["envelope"]["statement"]
+        statement = json.loads(base64.b64decode(payload, validate=True))
+        assert statement["predicateType"] == check["type"] == (
+            "https://docs.pypi.org/attestations/publish/v1"
+        )
+        assert statement["subject"] == [{"name": name, "digest": {"sha256": file["sha256"]}}]
 
 
 def test_complete_receipts_are_bound_to_the_mode_and_original_distributions():

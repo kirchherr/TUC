@@ -15,7 +15,9 @@ No independent reproduction is claimed. On December 16,
 merged the [host and image review](evidence/RELEASE_HOST_9FB35EF.md).
 The [local rehearsal](release/review-rehearsal-153.json) checked the three
 evidence merges and the two original distributions. The worker update
-remains outside the proposed deployment scope.
+remains outside the release scope. [PR #156](https://github.com/kirchherr/TUC/pull/156)
+recorded the release decision. [Publication and verification](release/release-notes.md#publication-and-verification)
+completed M2 for the original distributions.
 
 ## Candidate history
 
@@ -36,7 +38,8 @@ candidate review in #150.
 
 ## What completion means
 
-The next deliverable is a reviewed **bounded CPU model research release**:
+[TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/) delivers the reviewed
+**bounded CPU model research release**.
 
 ```text
 model + explicit capabilities -> portable bundle -> exact request
@@ -49,7 +52,7 @@ request and cumulative budgets define its scope. C11/CUDA/mixed source planning
 remains available; this runtime admits only the existing all-C11 Linux x86-64
 boundary. The capability and planning contracts stay hardware-neutral.
 
-This deliverable is accepted when M0, M1 and M2 below are complete. The larger
+M0, M1 and M2 are complete for this deliverable. The larger
 TUC mission remains active through independent backend integration, distinct
 physical portability evidence, separately governed performance work and an
 accepted organizational pilot. A
@@ -125,13 +128,13 @@ operator for 0.2.0. M3 still needs an independent backend author.
 | --- | --- | --- | --- |
 | M0 | Freeze the candidate. Maintainer and owner. | Resolve blocking findings, verify controls and required checks, record scope and exact source, lock, package, image and verifier identities. | Reviewed in #150. Use the original build 48736079581. |
 | M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | Completed in #151 at `abc9402` for the [original wheel](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
-| M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | The [publisher dry run](https://github.com/kirchherr/TUC/actions/runs/50260684585) passed after #155. The owner accepted the [original packages](release/release-notes.md). The source tag, protected deployment and PyPI verification remain open. |
+| M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | Completed. [Protected publication](https://github.com/kirchherr/TUC/actions/runs/50807286787) and [verification of the two PyPI downloads](release/0.2.0/publication.json) passed. |
 | M3 | Have another developer integrate a data-only backend through the installed contract. Independent backend author. | Author-owned package, negative conformance and inspectable plan, installed reproduction, no TUC core modification. | Open external author milestone; existing Gamma/Delta CI provides the starting contract. |
 | M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | Future; existing same-vendor GPU and C11 observations remain their original bounded proofs. |
 | M5 | Evaluate performance under a separate accepted protocol. Benchmark/review owners. | Planner overhead, native reference provenance, methodology, repeated measurements and interpretation accepted by the existing performance gates. | Future; performance claims remain gated. |
 | M6 | Obtain scoped organizational adoption. Pilot organization, maintainer and applicable security reviewers. | Attributable acceptance for a declared real workload, support/compatibility and operational criteria, reviewed admission boundaries and documented integration effort/risk. | Open long-term goal; an organization and pilot workload have not been assigned. |
 
-M3 author coordination and M6 pilot design can proceed alongside M0-M2. M4/M5 need their own
+M3 author coordination and M6 pilot design can proceed in parallel. M4/M5 need their own
 concrete RFC, hardware availability and source-bound execution authorization.
 They do not reopen arbitrary source, plugin or device authority by default.
 M6 uses the validated integration/portability results applicable to its pilot;
@@ -167,17 +170,15 @@ M5 is required for performance claims or pilot performance acceptance criteria.
    distribution builds and the isolated wheel check on a separate reviewed
    research-candidate hash lock. Historical workflow/lock/Dockerfile/SBOM
    materials and their proof remain unchanged. The old publisher has been
-   disabled with owner approval. Keep publishing fail-closed until M2's
-   replacement and actual PyPI binding are reviewed; create no 0.2.0 tag now.
+   disabled with owner approval. The reviewed replacement used the verified
+   PyPI binding and the immutable [source tag](https://github.com/kirchherr/TUC/tree/v0.2.0).
 5. Preserve the reviewed `9fb35ef` candidate and its single exact source
    and artifact identities for M1. Build input, lock, consumer or verifier
    changes require explicit review and applicable repeat validation. The
    candidate evidence preserves the original 0.2.0 build and rehearsal.
 
-During this closure work, accept changes that resolve a review finding,
-operator reproduction obstacle or release exit requirement. Put additional
-input surfaces, operations, runtime targets and optimization work through the
-milestone/RFC that supplies their distinct hardware-independence evidence.
+Evaluate additional input formats, operations, runtime targets and optimizations
+under the milestone or RFC that specifies their hardware-independence tests.
 
 ## M1 project validation for 0.2.0
 
@@ -214,9 +215,9 @@ identity review; an old receipt is not automatically evidence for a new source.
 
 ## Release and larger goal
 
-M2 requires a reviewed replacement for the disabled historical publisher and
-its verified PyPI Trusted Publisher binding. It then uses the exact accepted
-candidate after M0/M1 and normal environment approval. Release notes
+M2 used the reviewed publisher and its verified PyPI Trusted Publisher
+binding. The protected environment approval covered the accepted candidate
+after M0 and M1. The [release notes](release/release-notes.md)
 identify the project as the operator, disclose the lack of independent
 validation and link the exact M1 evidence. They keep
 broader source support, executable plugin admission, physical cross-vendor
