@@ -1,0 +1,32 @@
+{
+  "schema": "tuc.research_release_pin.v0",
+  "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "run": 48736079581,
+  "artifact": 16498177920,
+  "archive_bytes": 56367126,
+  "archive_sha256": "fe0a0782b4683486a68a0b67636fd6bdfe89a87740fc24e508d0968ed6cda36f",
+  "bundles_sha256": "8cde9a7240bb7097dc759b8c7c0f43f83c646da650d332b58deb6b3496ed637d",
+  "checksums": {
+    "tuc-0.2.0-py3-none-any.whl": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6",
+    "tuc-0.2.0.tar.gz": "013c1ff8a86d8467af7735960e0144e33eeccba9953d3c72bdabdc699c9a0941",
+    "tuc-objective-delta-reproduction-kit-v0.zip": "ddbe9d7e347ef03aa047a27df0272b8991380f20426c1e8be38205421c8ab42e",
+    "tuc-objective-delta-reproduction-receipt.v0.json": "f52f416fc2b894e833a051f7408b4157afefc4ce64f274f2552980e8eff2ec78",
+    "tuc-source-ingestion-worker.cdx.json": "273a6e9aea9b873655e6da58e9d60e2cf1743f2624d3fdb90ab8224cdd699ce6",
+    "tuc-source-ingestion-worker.oci-verification.json": "ea0485717a2414aadfc4437dac6c5248a30cc22569470b2340f356280f6e8c7b",
+    "tuc-source-ingestion-worker.oci.tar": "84dc4d9c0d5efd7e4120503fabfbbd8afe9cb90d584b206ff7ae4b587927cca7",
+    "tuc-source-ingestion-worker.research-attestation-verification.json": "be12a9a269b6060f0ebc04675373b36dc48ea20dfce75833dd687b38aa759e94",
+    "tuc.cdx.json": "2de3635d3021b7799665d4a093abe6c80fe5537236a17b847bee2ecfb9fd3d2d"
+  },
+  "acceptance": {
+    "source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+    "wheel_sha256": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6",
+    "m0_review": "https://github.com/kirchherr/TUC/pull/150",
+    "m1_review": "https://github.com/kirchherr/TUC/pull/151",
+    "host_filter_review": "https://github.com/kirchherr/TUC/pull/153",
+    "host_filter_review_head": "baecc15fe0575923283cac56fa719de84edee264",
+    "operator_scope": "project_controlled",
+    "project_run_artifact_sha256": "8b00f74b0b627e9d25d45a774c3c3221b40e25ff811ffac3c0e6537bb9edd04a",
+    "independent_operator_acceptance": false,
+    "external_origin_verified": false
+  }
+}

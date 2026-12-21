@@ -1,9 +1,11 @@
-# TUC 0.2.0 release notes for review
+# TUC 0.2.0 research release
 
-**Draft for the release owner.** [PR #150](https://github.com/kirchherr/TUC/pull/150)
-records the reviewed candidate. TUC tested the supplied wheel on a fresh
-GitHub-hosted runner. No independent reproduction is claimed. The regular
-evidence review and the publishing controls are separate decisions.
+**Accepted for protected publication.** The release owner approved the
+original wheel and source distribution from [PR #150](https://github.com/kirchherr/TUC/pull/150).
+The [decision](tuc-0.2.0-accepted.json) binds these files to the
+[project-run validation](../evidence/PROJECT_REPRODUCTION_9FB35EF.md).
+No independent reproduction is claimed. A successful deployment and
+verification of both PyPI files are still required to close M2.
 
 TUC 0.2.0 packages portable FP32 model bundles, model-bound requests, reusable
 CPU build sessions and the installed `tuc-model-app` single and batch interface.
@@ -12,9 +14,9 @@ the bounded all-C11 path. The current model, shape, request and cumulative
 session limits apply. The model path validates identities and public output
 data. Runtime planning for other targets has separate execution requirements.
 
-## Candidate identities
+## Accepted build
 
-| Record | Candidate value |
+| Record | Value |
 | --- | --- |
 | Source | `9fb35efc442d75cb0df73beb5025ee89258df978` |
 | Build | [48736079581, attempt 1](https://github.com/kirchherr/TUC/actions/runs/48736079581) |
@@ -44,21 +46,45 @@ December 15. [PR #153](https://github.com/kirchherr/TUC/pull/153) recorded
 the [December 16 host recheck](../evidence/RELEASE_HOST_9FB35EF.md). The project
 repeated the original wheel tests and synthetic pilot on a temporary runner
 with libseccomp 2.6.2. This observation is specific to that runner. The
-proposed PyPI payload contains the wheel and source distribution only.
+PyPI payload contains the wheel and source distribution only.
 Keep the original worker archive as evidence. The separate worker refresh
 has its own digest and falls outside this candidate.
 
-## Decisions for the final notes
+## Release scope and evidence
 
-- Recheck current advisories and the intended deployment host. The
-  [assessment](../evidence/RELEASE_HOST_9FB35EF.md) excludes worker deployment
-  and conversion of untrusted source.
-- The [protected transfer](https://github.com/kirchherr/TUC/actions/runs/50071408123)
-  matched both original distributions. Check the [publisher dry run](README.md#test-the-publisher)
-  and recheck the configured PyPI binding before authorizing a release.
-- Add the release decision, original source tag, protected deployment and
-  final distribution links when available.
+The [host assessment](../evidence/RELEASE_HOST_9FB35EF.md) excludes worker
+deployment and conversion of untrusted source. The experiments used synthetic
+calibration data. Evaluate other hosts separately. Other hardware targets,
+performance gains, unrestricted plugin or source execution and organizational
+deployment have separate acceptance requirements.
 
-Keep the bounded model scope explicit. Other hardware targets, performance
-gains, unrestricted plugin or source execution and organizational deployment
-have separate acceptance requirements.
+The [protected transfer](https://github.com/kirchherr/TUC/actions/runs/50071408123)
+and [publisher dry run](https://github.com/kirchherr/TUC/actions/runs/50260684585)
+matched the original files. The [CycloneDX package SBOM](0.2.0/tuc.cdx.json),
+[Objective Delta data-only kit](0.2.0/tuc-objective-delta-reproduction-kit-v0.zip)
+and [replay receipt](0.2.0/tuc-objective-delta-reproduction-receipt.v0.json)
+are preserved here with their [signed statements](tuc-0.2.0-bundles.jsonl).
+
+## Verify the distributions
+
+Place the two downloaded distributions in `dist/`. From the repository
+root, check the [file hashes](0.2.0/distributions.sha256) and original
+build signatures with GitHub CLI 2.106.1. The source tag `v0.2.0`
+identifies the package commit. The publishing workflow has a later commit.
+
+```bash
+set -euo pipefail
+(cd dist && sha256sum --strict --check ../docs/release/0.2.0/distributions.sha256)
+for file in dist/tuc-0.2.0-py3-none-any.whl dist/tuc-0.2.0.tar.gz; do
+  for predicate in https://slsa.dev/provenance/v1 https://cyclonedx.org/bom; do
+    gh attestation verify "$file" --repo kirchherr/TUC \
+      --bundle docs/release/tuc-0.2.0-bundles.jsonl \
+      --signer-workflow kirchherr/TUC/.github/workflows/research-release-candidate.yml \
+      --signer-digest 9fb35efc442d75cb0df73beb5025ee89258df978 \
+      --source-digest 9fb35efc442d75cb0df73beb5025ee89258df978 \
+      --source-ref refs/heads/main --deny-self-hosted-runners \
+      --cert-oidc-issuer https://token.actions.githubusercontent.com \
+      --predicate-type "$predicate"
+  done
+done
+```

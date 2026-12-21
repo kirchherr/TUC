@@ -34,8 +34,9 @@ M2 requires a separate assessment of residual image and host findings,
 publication governance and protected approvals.
 The [M2 procedure](release/README.md) records the protected transfer and
 [updated risk assessment](release/SECURITY-REVIEW.md). The replacement
-publisher defaults to verification, and the checked-in candidate pin
-withholds release acceptance. The [candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
+publisher defaults to verification and uses a separate [owner decision](release/tuc-0.2.0-accepted.json).
+The [historical pin](release/tuc-0.2.0-pin.json) retains the original null decision.
+The [candidate evidence](evidence/RESEARCH_CANDIDATE_9FB35EF.md)
 remains bound to the December 11 build.
 
 The 0.2.0 preparation adds a separate
@@ -52,9 +53,9 @@ the scoped assessment of its scanned image.
 The owner separately approved disabling historical workflow `289849327`.
 Its `disabled_manually` state was read back on 2026-11-13; both legacy tag
 publication and its manual builds are stopped. CI and the candidate workflow
-remain active. Test the [replacement publisher](release/README.md#test-the-publisher),
-recheck the PyPI binding and obtain separate publication approval before
-creating the 0.2.0 release tag.
+remain active. The [publisher test](https://github.com/kirchherr/TUC/actions/runs/50260684585)
+passed. Recheck the PyPI binding before tagging the [accepted source](release/release-notes.md).
+The deployment still requires eligible approval.
 
 The current research worker uses a separate
 [Dockerfile](../docker/research-source-worker/Dockerfile), closed context
@@ -169,7 +170,9 @@ Current controls:
   validates it without extraction, replays it through the installed release
   wheel, and compares the receipt byte for byte with reviewed evidence before
   attestation.
-- Manual workflow runs are dry-runs. Publishing is restricted to `v*` tag pushes.
+- The disabled historical workflow restricted publishing to `v*` tag pushes.
+  The [0.2.0 publisher](release/README.md#protected-publication) requires a manual
+  run on protected main and verifies the exact source tag before transfer.
 
 ## Required For Publishing
 

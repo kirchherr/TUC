@@ -19,6 +19,7 @@ FLOW = (ROOT / ".github/workflows" / NAME).read_text(encoding="utf-8")
 TRANSFER = (ROOT / ".github/workflows/verify-research-release.yml").read_text(encoding="utf-8")
 ORIGINAL = (DOCS / NAME).read_text(encoding="utf-8")
 PIN = gate.read_pin(DOCS / "tuc-0.2.0-pin.json")
+ACCEPTED = DOCS / "tuc-0.2.0-accepted.json"
 REHEARSAL = json.loads((DOCS / "review-rehearsal-153.json").read_bytes())["release_input"]
 HEADER, JOBS = FLOW.split("\njobs:\n")
 VERIFY, PUBLISH = JOBS.split("\n  publish:\n")
@@ -113,6 +114,26 @@ def test_transfer_and_publisher_require_the_checked_decision():
     assert "run: &check_publisher_image |" in step(IMAGE)
 
 
+def test_publisher_changes_only_the_decision_on_the_reviewed_build():
+    pin = gate.read_pin(ACCEPTED)
+    assert {**pin, "acceptance": None} == PIN
+    assert pin["acceptance"]["operator_scope"] == "project_controlled"
+    assert pin["acceptance"]["external_origin_verified"] is False
+    assert pin["acceptance"]["independent_operator_acceptance"] is False
+    assert VERIFY.count("--pin ") == 1
+    assert f"--pin docs/release/{ACCEPTED.name} --archive " in VERIFY
+    assert "--pin docs/release/tuc-0.2.0-pin.json --archive " in TRANSFER
+
+
+def test_release_material_matches_the_original_archive_checksums():
+    evidence = DOCS / "0.2.0"
+    for name in (gate.PACKAGE_SBOM, gate.KIT, gate.DELTA):
+        assert sha256((evidence / name).read_bytes()).hexdigest() == PIN["checksums"][name]
+    assert (evidence / "distributions.sha256").read_text(encoding="ascii").splitlines() == [
+        f"{PIN['checksums'][name]}  {name}" for name in (gate.WHEEL, gate.SDIST)
+    ]
+
+
 def test_complete_receipts_are_bound_to_the_mode_and_original_distributions():
     for publish in (False, True):
         # The second value models a successful preflight, never a release authorization.
@@ -141,15 +162,16 @@ def run(folder, script, mode, **env):
 
 
 @LINUX
-def test_checked_in_pin_refuses_publication_before_archive_or_network_access(tmp_path):
+def test_unaccepted_pin_refuses_publication_before_archive_or_network_access(tmp_path):
     (tmp_path / "candidate-archive").mkdir()
     (tmp_path / "candidate-archive/unused.zip").touch()
     (tmp_path / "bin").mkdir()
     (tmp_path / "bin/python").symlink_to(sys.executable)
     (tmp_path / "scripts").mkdir()
     (tmp_path / "docs/release").mkdir(parents=True)
-    for name in ("scripts/preflight_research_release.py", "docs/release/tuc-0.2.0-pin.json"):
-        (tmp_path / name).write_bytes((ROOT / name).read_bytes())
+    script_path = Path("scripts/preflight_research_release.py")
+    (tmp_path / script_path).write_bytes((ROOT / script_path).read_bytes())
+    (tmp_path / ACCEPTED.relative_to(ROOT)).write_bytes((DOCS / "tuc-0.2.0-pin.json").read_bytes())
     context = {
         "GITHUB_REPOSITORY": gate.REPO,
         "GITHUB_REPOSITORY_ID": str(gate.REPOSITORY_ID),
