@@ -9,7 +9,7 @@ inputs and check the new plans without invoking a compiler or container.
 ```bash
 python -m examples.cpu_isa_reference --check
 python -m examples.cpu_isa_plans --check
-python -m pytest -q tests/test_cpu_isa_reference.py tests/test_cpu_isa_plans.py
+python -m pytest -q tests/test_cpu_isa_reference.py tests/test_cpu_isa_plans.py tests/test_cpu_isa_image.py
 ```
 
 [Proposed RFC 0347](../rfcs/0347-cpu-isa-comparison.md) requires separate
@@ -78,6 +78,35 @@ process results. The [tests](../tests/test_cpu_isa_plans.py) use synthetic
 records. A fabricated matching message can pass the consistency check.
 The checker cannot establish that a process ran, identify its hardware,
 measure transfers or authorize another operation.
+
+## Inspect an image without running the binary
+
+The [static image check](../examples/cpu_isa_image.py) is an offline
+review step for output from a future authorized build. Call
+`inspect_worker_image` with the exact target CPU, raw OCI config bytes,
+the one uncompressed layer, the config digest from the descriptor
+and the final worker SHA-256 from the separate build record. Check
+the recorded job and source provenance independently. Reject inputs
+over 64 KiB for the config or 8 MiB for the uncompressed layer during
+collection. The helper accepts bytes in memory and performs no archive
+extraction, decompression or execution.
+
+The review recomputes the [OCI layer DiffID](https://github.com/opencontainers/image-spec/blob/main/config.md#layer-diffid)
+and accepts only the proposed scratch layout, one root-owned regular file
+named `worker` with mode 0555 and no other entries. It checks the
+unprivileged user, default preflight, platform and worker identity.
+The [ELF segment checks](https://gabi.xinuos.com/elf/07-pheader.html)
+require a matching little-endian ELF64 executable with a file-backed
+executable entry point, a non-executable stack and a RELRO segment.
+The checker rejects interpreter and dynamic segments, overlapping load
+ranges and writable executable loads.
+
+The [test corpus](../tests/test_cpu_isa_image.py) uses synthetic headers.
+The review checks layout and agreement with supplied identities. It cannot
+prove that a program is safe, that the reviewed source produced the
+program or that the host executes it natively. Preserve the separate
+authorization and provenance checks. An unexpected image format requires
+review before any change to the checker.
 
 ## Evidence still required
 
