@@ -1101,6 +1101,11 @@ the source tree. See
 and [RFC 0291](rfcs/0291-objective-gamma-external-integration.md). This extends
 capability-and-planning portability only; executable plugins remain blocked.
 
+To try your own package with the published 0.2.0 wheel, use the
+[backend author kit](integration/backend_author/README.md). It checks
+negative cases, records a compiler assignment for each supported row-major
+operation family and lets a reviewer reproduce the receipt from JSON alone.
+
 Objective Delta extends the installed product boundary through one complete
 bounded semantic proof. The public `tuc.portable_compute` API and
 `tuc-prove-portable-compute` CLI accept fixed Source Intent plus both external

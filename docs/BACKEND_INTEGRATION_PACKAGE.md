@@ -58,6 +58,11 @@ contract does not grant execution permission.
 
 ## Run
 
+The [backend author kit](../integration/backend_author/README.md) checks
+your own data-only package against TUC 0.2.0 and produces a reproducible
+receipt. See the [planning limits](evidence/BACKEND_AUTHOR_020.md) for
+softmax and non-row-major inputs.
+
 Installed public contract:
 
 ```bash

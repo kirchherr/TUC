@@ -7,6 +7,9 @@ The [TUC Master Plan](TUC_MASTER_PLAN.md) leads this roadmap.
 **M0–M2 are complete for [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/).**
 The next milestone, M3, asks an independent author to integrate a data-only
 backend through the installed package without changing TUC core.
+The [author kit](integration/backend_author/README.md) provides the package
+example and reviewer commands. [Project tests](docs/evidence/BACKEND_AUTHOR_020.md)
+cover the tooling. Independent authorship remains open.
 
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
