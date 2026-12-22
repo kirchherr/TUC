@@ -4,16 +4,17 @@
 
 The [TUC Master Plan](TUC_MASTER_PLAN.md) leads this roadmap.
 
-**M0–M2 are complete for [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/).**
-M3 tests whether the project can describe a new backend and reproduce
-its compiler assignments using the installed wheel without changing TUC
-core. [RFC 0346](rfcs/0346-project-controlled-backend-validation.md) sets
+**M0–M3 are complete for [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/).**
+In [#159](https://github.com/kirchherr/TUC/pull/159), the project
+validated a new backend package and reproduced its compiler assignments
+using the installed wheel without changing TUC core.
+[RFC 0346](rfcs/0346-project-controlled-backend-validation.md) sets
 the acceptance criteria. The [author kit](integration/backend_author/README.md)
 from [#158](https://github.com/kirchherr/TUC/pull/158) records
 [two planning limits](docs/evidence/BACKEND_AUTHOR_020.md).
-The [project review](docs/evidence/PROJECT_BACKEND_020.md) reproduces the
-measurement package in two clean installations. Its protected merge closes
-M3 for this scope. Independent authorship remains a separate optional result.
+The [project review](docs/evidence/PROJECT_BACKEND_020.md) records two
+clean installations. Independent authorship remains unverified and optional.
+
 The [next experiment](rfcs/0347-cpu-isa-comparison.md) proposes
 an x86-64 and AArch64 comparison for M4. The [source plans](docs/CPU_ISA_COMPARISON.md)
 can be checked offline. Both physical runs remain pending.
@@ -1782,8 +1783,8 @@ Go/No-Go:
 2. **M1** completed project-controlled Linux validation and offline audits
    in #151. No external reproduction was obtained.
 3. **M2** closed with the [verified PyPI release](docs/release/0.2.0/publication.json).
-4. **M3** has [project evidence](docs/evidence/PROJECT_BACKEND_020.md) for
-   the original release. The evidence review records the package design,
+4. **M3** closed in #159 with [project evidence](docs/evidence/PROJECT_BACKEND_020.md)
+   for the original release. The review records the package design,
    effort, negative cases and reproduced assignments without core changes.
 5. **M4** needs review and source-bound authorization for the proposed
    CPU comparison. Preserve RFCs 0302-0304 and all
