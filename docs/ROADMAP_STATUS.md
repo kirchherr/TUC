@@ -3,8 +3,9 @@
 ## Current delivery assessment
 
 **M2 is complete.** [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/)
-delivers the bounded CPU model path. M3 needs an independent backend
-author to test the installed integration contract.
+delivers the bounded CPU model path. M3 uses project validation of the
+installed integration contract under [RFC 0346](../rfcs/0346-project-controlled-backend-validation.md).
+Independent backend authorship remains unverified and optional.
 
 Reviewed engineering baseline: `3324f72390c3e5711f1be519fa400dfe906df621`,
 merged through PR #140. The bounded model-to-CPU path is implemented, including
@@ -60,7 +61,7 @@ identities and original observations are available for the freeze review.
 | M0 candidate freeze | Reviewed in #150. Source `9fb35ef`, protected build 48736079581. |
 | M1 project validation | Completed in #151 with the [Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
 | M2: accepted research release | Completed. [Release notes and verification commands](release/release-notes.md) · [Publication record](release/0.2.0/publication.json). |
-| M3: independent backend author | Open. The [author kit](../integration/backend_author/README.md) passed a [project rehearsal](evidence/BACKEND_AUTHOR_020.md) with the released wheel. An outside author's package and review are outstanding. |
+| M3 project backend validation | Open for project review. The [author kit](../integration/backend_author/README.md) passed a [project rehearsal](evidence/BACKEND_AUTHOR_020.md) with the released wheel. |
 | M4: distinct physical vendor/ISA | Future bounded proof; current same-project CPU/GPU evidence retains its original scope. |
 | M5: performance | Future separate protocol; existing performance claim gates remain in force. |
 | M6: organizational pilot | Open long-term adoption goal; requires a real outside workload and attributable acceptance of declared integration/operation criteria. |

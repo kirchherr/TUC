@@ -5,11 +5,13 @@
 The [TUC Master Plan](TUC_MASTER_PLAN.md) leads this roadmap.
 
 **M0–M2 are complete for [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/).**
-The next milestone, M3, asks an independent author to integrate a data-only
-backend through the installed package without changing TUC core.
-The [author kit](integration/backend_author/README.md) provides the package
-example and reviewer commands. [Project tests](docs/evidence/BACKEND_AUTHOR_020.md)
-cover the tooling. Independent authorship remains open.
+M3 tests whether the project can describe a new backend and reproduce
+its compiler assignments using the installed wheel without changing TUC
+core. [RFC 0346](rfcs/0346-project-controlled-backend-validation.md) sets
+the acceptance criteria. The [author kit](integration/backend_author/README.md)
+from [#158](https://github.com/kirchherr/TUC/pull/158) records
+[two planning limits](docs/evidence/BACKEND_AUTHOR_020.md).
+Independent authorship remains a separate optional result.
 
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
@@ -36,7 +38,7 @@ amendment in [RFC0344](rfcs/0344-project-controlled-release-validation.md).
 | M0 | Prepare and freeze the candidate | Resolve findings, verify actual CI/review/publishing controls, record exact candidate/artifact identities and passing required checks. |
 | M1 | Project validation for 0.2.0 | Review a fresh project run of the supplied wheel, host observations, core/session/CLI results, offline audits and limitations. |
 | M2 | Reviewed research release | Publish the accepted candidate with protected release approval, checksums, SBOM, verified provenance and explicit scope. |
-| M3 | Independent backend author | An outside developer integrates a data-only package through installed contracts without a TUC core change. |
+| M3 | Project backend integration for 0.2.0 | Review a new data-only package, its negative cases, compiler assignments, effort and byte-identical replay in a second clean installation. No core changes. |
 | M4 | Distinct physical portability | A dedicated reviewed experiment proves one bounded neutral workload on another vendor or ISA. |
 | M5 | Performance evidence | Existing performance gates accept methodology, overhead, native comparison and interpreted measurements. |
 | M6 | Organizational pilot | An outside organization accepts a real declared workload, supported interfaces, operation/admission criteria and recorded integration effort. |
@@ -306,13 +308,14 @@ Each phase maps to the proof ladder from the master plan.
 | 1 | Prototype | In-repository Python implementation |
 | 2 | Proof | Working example with correct result |
 | 3 | Validation | Reproducible tests and separately attributable reproduction results |
-| 4 | Integration | Installed extension contract; independent authorship tracked in M3 |
+| 4 | Integration | Installed extension contract and project validation in M3. Independent authorship requires its own evidence. |
 | 5 | Adoption | Attributable organizational use within an accepted scope |
 
 Evidence levels apply to a named boundary. Existing golden tests and installed
 same-project consumers establish their engineering contracts. Independent
 validation still needs a separately controlled run. Project M1 alone cannot
-grant it. Authorship and organizational acceptance have M3 and M6 criteria.
+grant it. M3 records who designed the package. M6 still requires an
+outside organization to accept a real workload.
 
 ## Phase Alpha: Smallest Unarguable Proof
 
@@ -1759,8 +1762,9 @@ Deliverables:
 
 Go/No-Go:
 
-- An external developer can add and test a toy backend without modifying TUC
-  core. **PASS for data-only capability and planning integration.**
+- A separately installed consumer can add and test a toy backend without
+  modifying TUC core. **PASS for data-only capability and planning integration.**
+  This leaves the external developer experience unverified.
 - An installed external consumer can drive one bounded intent through two
   external capability packages and trusted heterogeneous execution.
   **PASS for Objective Delta v0 semantic integration.**
@@ -1773,9 +1777,9 @@ Go/No-Go:
 2. **M1** completed project-controlled Linux validation and offline audits
    in #151. No external reproduction was obtained.
 3. **M2** closed with the [verified PyPI release](docs/release/0.2.0/publication.json).
-4. **M3** needs an independent author to add and test a data-only backend through
-   the installed contract without TUC core modification. Measure onboarding
-   effort and record obstacles against the master plan's integration goal.
+4. **M3** requires project review of a new backend package on the original
+   release. Record decisions, effort, obstacles, negative diagnostics,
+   actual assignments and reproduction without any TUC core change.
 5. **M4:** select one distinct physical vendor/ISA experiment under a dedicated
    RFC and source-bound hardware authorization. Preserve RFCs 0302-0304 and all
    later accepted CPU/GPU observations with their original claim boundaries.

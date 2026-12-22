@@ -3,6 +3,8 @@
 Proposed for normal review on 2026-12-15. This changes the M1 exit criterion
 and the M2 description of the result in
 [RFC 0343](0343-acceptance-led-roadmap.md) for the bounded 0.2.0 delivery.
+The subsequent [RFC 0346](0346-project-controlled-backend-validation.md)
+changes M3 separately. The original scope of this decision is preserved below.
 
 ## Decision
 

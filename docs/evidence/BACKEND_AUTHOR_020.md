@@ -1,8 +1,8 @@
 # M3 project rehearsal with the published TUC 0.2.0 wheel
 
-**Status** — The project reproduced the [example receipt](../../integration/backend_author/expected_receipt.json)
-outside the checkout. M3 remains open for an independent developer's
-package and an attributable review under [RFC 0343](../../rfcs/0343-acceptance-led-roadmap.md).
+The project reproduced the [example receipt](../../integration/backend_author/expected_receipt.json)
+outside the checkout in [#158](https://github.com/kirchherr/TUC/pull/158).
+This rehearsal predates the [M3 amendment](../../rfcs/0346-project-controlled-backend-validation.md).
 
 ## Installed test
 
@@ -61,6 +61,5 @@ and added TUC source file.
 
 [Regression tests](../../tests/test_backend_author_kit.py) cover these
 limits. The kit does not change the compiler, execute a backend, authorize
-plugins or establish hardware behavior. The remaining M3 evidence is an
-independently authored integration, its development history, effort and
-obstacles, and a fresh review using the [author record](../../integration/backend_author/AUTHOR.md).
+plugins or establish hardware behavior. The [author record](../../integration/backend_author/AUTHOR.md)
+distinguishes project validation from optional independent authorship.
