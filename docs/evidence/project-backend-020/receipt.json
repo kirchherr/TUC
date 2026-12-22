@@ -1,0 +1,274 @@
+{
+  "api_and_cli_sha256": "aa507c93dbc98e287f680ca470cc8a37f228bd1045850186769e53cb9c6da5b2",
+  "independent_authorship_verified": false,
+  "installed_modules_sha256": "7ce7896ea37aa8e501e11881122e8c70bbb311111eeca2a1636bd3957da9bfb9",
+  "original_report": {
+    "artifact_execution": false,
+    "backend_code_executed": false,
+    "backend_code_included": false,
+    "backend_name": "measurement-affine",
+    "blocked_execution_surfaces": [
+      "backend_code_execution",
+      "plugin_discovery",
+      "dynamic_import",
+      "dynamic_library_loading",
+      "subprocess_execution",
+      "network_access",
+      "device_access",
+      "generated_artifact_execution",
+      "runtime_execution"
+    ],
+    "capability_manifest_digest": "sha256:a8e3a83b976deb14c9a6f71d26b9c7b80c1a0a9bb78b2f8211d1da6942133829",
+    "case_count": 8,
+    "case_results": [
+      {
+        "case_id": "project",
+        "expected_reason": "accepted",
+        "expected_supported": true,
+        "layout": "row_major",
+        "matched": true,
+        "observed_reason": "accepted",
+        "observed_supported": true,
+        "operation_kind": "matmul"
+      },
+      {
+        "case_id": "add_bias",
+        "expected_reason": "accepted",
+        "expected_supported": true,
+        "layout": "row_major",
+        "matched": true,
+        "observed_reason": "accepted",
+        "observed_supported": true,
+        "operation_kind": "elementwise"
+      },
+      {
+        "case_id": "transposed_samples",
+        "expected_reason": "unsupported_layout",
+        "expected_supported": false,
+        "layout": "column_major",
+        "matched": true,
+        "observed_reason": "unsupported_layout",
+        "observed_supported": false,
+        "operation_kind": "matmul"
+      },
+      {
+        "case_id": "tiled_weights",
+        "expected_reason": "unsupported_layout",
+        "expected_supported": false,
+        "layout": "blocked",
+        "matched": true,
+        "observed_reason": "unsupported_layout",
+        "observed_supported": false,
+        "operation_kind": "matmul"
+      },
+      {
+        "case_id": "unspecified_input",
+        "expected_reason": "unsupported_layout",
+        "expected_supported": false,
+        "layout": "unknown",
+        "matched": true,
+        "observed_reason": "unsupported_layout",
+        "observed_supported": false,
+        "operation_kind": "matmul"
+      },
+      {
+        "case_id": "vector_bias",
+        "expected_reason": "unsupported_layout",
+        "expected_supported": false,
+        "layout": "vector",
+        "matched": true,
+        "observed_reason": "unsupported_layout",
+        "observed_supported": false,
+        "operation_kind": "elementwise"
+      },
+      {
+        "case_id": "sum_samples",
+        "expected_reason": "unsupported_operation_kind",
+        "expected_supported": false,
+        "layout": "row_major",
+        "matched": true,
+        "observed_reason": "unsupported_operation_kind",
+        "observed_supported": false,
+        "operation_kind": "reduction"
+      },
+      {
+        "case_id": "normalize_block",
+        "expected_reason": "unsupported_operation_kind",
+        "expected_supported": false,
+        "layout": "blocked",
+        "matched": true,
+        "observed_reason": "unsupported_operation_kind",
+        "observed_supported": false,
+        "operation_kind": "softmax"
+      }
+    ],
+    "conformance_passed": true,
+    "declared_operation_families": [
+      "elementwise",
+      "matmul"
+    ],
+    "device_access": false,
+    "execution_permission": false,
+    "import_policy": "no_import_or_plugin_discovery",
+    "integration_contract": "backend_integration.data_only.v0",
+    "integration_status": "PASS",
+    "issues": [],
+    "memory_domain": "host_ram",
+    "network_access": false,
+    "package_digest": "sha256:5a4a8ae4862f3bad7d055e65a6a78cbc6bcf2502975aa3532ca4fc848395eb46",
+    "package_id": "tuc-measurement-affine",
+    "package_policy": "capability_and_planning_conformance_only",
+    "package_version": "1.0.0",
+    "planning_probe": {
+      "assigned_backend": "measurement-affine",
+      "assignment_matched": true,
+      "graph_name": "backend_integration_package_probe",
+      "operation_kind": "matmul",
+      "operation_name": "project"
+    },
+    "plugin_discovery": false,
+    "produced_layouts": [
+      "row_major"
+    ],
+    "runtime_execution": false,
+    "schema_version": "tuc.backend_integration_package_report.v0",
+    "subprocess_execution": false,
+    "supported_layouts": [
+      "row_major"
+    ]
+  },
+  "package_file_sha256": "78c7dacc8c4a636c39ae1ce67138c977242dca1e4489f5e51f93aaa61f364d52",
+  "planning_probes": [
+    {
+      "assigned_backend": "measurement-affine",
+      "assignment_matched": true,
+      "graph_name": "backend_integration_package_probe",
+      "layout": "row_major",
+      "operation_kind": "elementwise",
+      "operation_name": "probe_elementwise_row_major",
+      "probe_package_digest": "sha256:290f0d6f1f267735cc3d587495583b0f74302083e1bdddc3d0cbe190fe03b25d"
+    },
+    {
+      "assigned_backend": "measurement-affine",
+      "assignment_matched": true,
+      "graph_name": "backend_integration_package_probe",
+      "layout": "row_major",
+      "operation_kind": "matmul",
+      "operation_name": "probe_matmul_row_major",
+      "probe_package_digest": "sha256:d249cf3bf9e04cfe92b2197ac604dbf97c69779ffaf131b2686e061eb2a6c8d0"
+    }
+  ],
+  "public_api": "tuc.backend_integration_public_api.v0",
+  "rejected_controls": [
+    "execution_permission",
+    "backend_code",
+    "plugin_field",
+    "unknown_schema",
+    "wrong_diagnostic",
+    "duplicate_key"
+  ],
+  "schema_version": "tuc.backend_author_receipt.v0",
+  "support_diagnostics": [
+    {
+      "layout": "row_major",
+      "operation_kind": "elementwise",
+      "reason": "accepted"
+    },
+    {
+      "layout": "blocked",
+      "operation_kind": "elementwise",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "column_major",
+      "operation_kind": "elementwise",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "unknown",
+      "operation_kind": "elementwise",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "vector",
+      "operation_kind": "elementwise",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "blocked",
+      "operation_kind": "matmul",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "column_major",
+      "operation_kind": "matmul",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "row_major",
+      "operation_kind": "matmul",
+      "reason": "accepted"
+    },
+    {
+      "layout": "unknown",
+      "operation_kind": "matmul",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "vector",
+      "operation_kind": "matmul",
+      "reason": "unsupported_layout"
+    },
+    {
+      "layout": "blocked",
+      "operation_kind": "reduction",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "column_major",
+      "operation_kind": "reduction",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "row_major",
+      "operation_kind": "reduction",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "unknown",
+      "operation_kind": "reduction",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "vector",
+      "operation_kind": "reduction",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "blocked",
+      "operation_kind": "softmax",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "column_major",
+      "operation_kind": "softmax",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "row_major",
+      "operation_kind": "softmax",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "unknown",
+      "operation_kind": "softmax",
+      "reason": "unsupported_operation_kind"
+    },
+    {
+      "layout": "vector",
+      "operation_kind": "softmax",
+      "reason": "unsupported_operation_kind"
+    }
+  ],
+  "tuc_version": "0.2.0"
+}

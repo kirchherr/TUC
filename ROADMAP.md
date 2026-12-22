@@ -11,7 +11,10 @@ core. [RFC 0346](rfcs/0346-project-controlled-backend-validation.md) sets
 the acceptance criteria. The [author kit](integration/backend_author/README.md)
 from [#158](https://github.com/kirchherr/TUC/pull/158) records
 [two planning limits](docs/evidence/BACKEND_AUTHOR_020.md).
-Independent authorship remains a separate optional result.
+The [project review](docs/evidence/PROJECT_BACKEND_020.md) reproduces the
+measurement package in two clean installations. Its protected merge closes
+M3 for this scope. Independent authorship remains a separate optional result.
+The next experiment is M4 on a distinct physical vendor or ISA.
 
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
@@ -1777,9 +1780,9 @@ Go/No-Go:
 2. **M1** completed project-controlled Linux validation and offline audits
    in #151. No external reproduction was obtained.
 3. **M2** closed with the [verified PyPI release](docs/release/0.2.0/publication.json).
-4. **M3** requires project review of a new backend package on the original
-   release. Record decisions, effort, obstacles, negative diagnostics,
-   actual assignments and reproduction without any TUC core change.
+4. **M3** has [project evidence](docs/evidence/PROJECT_BACKEND_020.md) for
+   the original release. The evidence review records the package design,
+   effort, negative cases and reproduced assignments without core changes.
 5. **M4:** select one distinct physical vendor/ISA experiment under a dedicated
    RFC and source-bound hardware authorization. Preserve RFCs 0302-0304 and all
    later accepted CPU/GPU observations with their original claim boundaries.

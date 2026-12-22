@@ -80,6 +80,14 @@ def test_author_example_matches_released_wheel_receipt(public_contract, tmp_path
     }
 
 
+def test_project_package_reproduces_the_installed_receipt(public_contract, tmp_path):
+    # A source regression only. The two clean installations are recorded separately.
+    directory = Path("docs/evidence/project-backend-020")
+    raw = (directory / "backend.json").read_bytes()
+    receipt = verify.reproduce(raw, tmp_path, dump_verified_backend_package, CLI)
+    assert receipt == (directory / "receipt.json").read_bytes()
+
+
 def test_new_package_with_only_two_cases_still_probes_every_family(public_contract, tmp_path):
     package = json.loads(PACKAGE.read_bytes())
     package.update(package_id="paper", package_version="1.2")

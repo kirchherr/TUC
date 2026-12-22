@@ -1105,6 +1105,9 @@ To try your own package with the published 0.2.0 wheel, use the
 [backend author kit](integration/backend_author/README.md). It checks
 negative cases, records a compiler assignment for each supported row-major
 operation family and lets a reviewer reproduce the receipt from JSON alone.
+The [M3 project review](docs/evidence/PROJECT_BACKEND_020.md) applies it
+to the measurement pilot's operation families in two clean installations.
+TUC controlled both runs. Independent authorship remains unverified.
 
 Objective Delta extends the installed product boundary through one complete
 bounded semantic proof. The public `tuc.portable_compute` API and

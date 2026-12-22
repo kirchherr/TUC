@@ -108,3 +108,5 @@ design and review its own new package. Record the design history, effort,
 obstacles, results of both installations and any required core changes.
 The receipt always leaves `independent_authorship_verified` false. Independent
 authorship is optional and requires separate evidence of origin and control.
+For a complete example, see the [measurement package review](../../docs/evidence/PROJECT_BACKEND_020.md)
+with the original package, receipt and both installation records.
