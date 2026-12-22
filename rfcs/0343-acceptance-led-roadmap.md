@@ -1,8 +1,9 @@
 # RFC 0343: Acceptance-led delivery roadmap
 
 For TUC 0.2.0, [RFC 0344](0344-project-controlled-release-validation.md)
-amends M1 and how the M2 release notes describe its evidence. The original
-decision below records the earlier independent reproduction requirement.
+amends M1 and how the M2 release notes describe its evidence.
+[RFC 0346](0346-project-controlled-backend-validation.md) amends M3.
+The decisions below preserve the original requirements.
 
 - Status: Proposed for review; documentation and retained observed data only
 - Date: 2026-11-12

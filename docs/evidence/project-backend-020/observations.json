@@ -1,0 +1,73 @@
+{
+  "scope": "tuc_project_controlled",
+  "independent_authorship_verified": false,
+  "core_changes_required": false,
+  "workload": "measurement_score",
+  "model_sha256": "9795cf8f569e683f75b96f25c185cfd6aefcc63eb8f7aa35a0ca7a8150efd0eb",
+  "design_sha256": "8d45af8484eff5c6c326428704a737d0ca12fe357cf214226f14e300a0a52038",
+  "release_source": "9fb35efc442d75cb0df73beb5025ee89258df978",
+  "kit_source": "5c6d5176d880fd0e2e8acf1ee53b46097f339f17",
+  "author_environment": "Ubuntu WSL",
+  "review_environment": "Docker, read-only root, no network",
+  "runs": [
+    {
+      "api_and_cli_sha256": "aa507c93dbc98e287f680ca470cc8a37f228bd1045850186769e53cb9c6da5b2",
+      "elapsed_ms": {
+        "additional_controls": 0,
+        "receipt_check": 3348,
+        "setup": 4512,
+        "verification": 5106
+      },
+      "environment": "Ubuntu 24.04.1 LTS",
+      "extra_rejections": [],
+      "installed_modules_sha256": "7ce7896ea37aa8e501e11881122e8c70bbb311111eeca2a1636bd3957da9bfb9",
+      "numpy_sha256": "81f4a14bee47aec54f883e0cad2d73986640c1590eb9bfaaba7ad17394481e6e",
+      "package_sha256": "78c7dacc8c4a636c39ae1ce67138c977242dca1e4489f5e51f93aaa61f364d52",
+      "pip_sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "project_controlled": true,
+      "python": "3.12.3",
+      "python_modules_compared": 169,
+      "receipt_reproduced": true,
+      "receipt_sha256": "295d66ced7137559ad8c9aa37811b24f74187031f2067db754ea9872342964a8",
+      "requirements_sha256": "2564a96fdab8250b3f5eb7df7b711c4f8c11f4fdb43acab1be76e7211f28ad6c",
+      "role": "author",
+      "system": "Linux x86_64",
+      "verifier_sha256": "488146d77bfd30076bb1c68ef0d78fcf41353a1cda4dfa01c1edcdd9f3ba539b",
+      "wheel_sha256": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6"
+    },
+    {
+      "api_and_cli_sha256": "aa507c93dbc98e287f680ca470cc8a37f228bd1045850186769e53cb9c6da5b2",
+      "elapsed_ms": {
+        "additional_controls": 20726,
+        "receipt_check": 3805,
+        "setup": 4689,
+        "verification": 4823
+      },
+      "environment": "Ubuntu 24.04.4 LTS",
+      "extra_rejections": [
+        "package_bytes",
+        "independent_authorship_verified",
+        "assigned_backend",
+        "operation_kind",
+        "execution_permission",
+        "unsupported_operation_kind",
+        "softmax",
+        "missing_row_major"
+      ],
+      "installed_modules_sha256": "7ce7896ea37aa8e501e11881122e8c70bbb311111eeca2a1636bd3957da9bfb9",
+      "numpy_sha256": "81f4a14bee47aec54f883e0cad2d73986640c1590eb9bfaaba7ad17394481e6e",
+      "package_sha256": "78c7dacc8c4a636c39ae1ce67138c977242dca1e4489f5e51f93aaa61f364d52",
+      "pip_sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb",
+      "project_controlled": true,
+      "python": "3.12.3",
+      "python_modules_compared": 169,
+      "receipt_reproduced": true,
+      "receipt_sha256": "295d66ced7137559ad8c9aa37811b24f74187031f2067db754ea9872342964a8",
+      "requirements_sha256": "2564a96fdab8250b3f5eb7df7b711c4f8c11f4fdb43acab1be76e7211f28ad6c",
+      "role": "review",
+      "system": "Linux x86_64",
+      "verifier_sha256": "488146d77bfd30076bb1c68ef0d78fcf41353a1cda4dfa01c1edcdd9f3ba539b",
+      "wheel_sha256": "ee28960379611e1c20ccef9b08fbf298119accf388005c9045956e680a1ce2a6"
+    }
+  ]
+}

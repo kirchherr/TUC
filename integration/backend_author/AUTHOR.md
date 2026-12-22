@@ -25,6 +25,8 @@ Keep sensitive data and local machine paths out of the submission.
 
 The reviewer records the source of the submitted files, their own clean
 installation, the result of `--check`, the negative cases and the observed
-assignments. Review independent authorship and absence of TUC core changes
-against the supplied history. Note unresolved questions and give a reason
-for accepting or deferring M3. Retain the package and receipt unchanged.
+assignments. Identify who controls both runs. Check the history for original
+design and absence of TUC core changes. Note unresolved questions and give
+a reason for accepting or deferring [M3](../../rfcs/0346-project-controlled-backend-validation.md).
+Retain the package and receipt unchanged. Project review can close M3 for
+0.2.0. Review any later claim of independent authorship separately.

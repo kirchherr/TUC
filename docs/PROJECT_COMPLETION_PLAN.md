@@ -2,8 +2,9 @@
 
 Reviewed on 2026-11-12 against merged engineering baseline
 `3324f72390c3e5711f1be519fa400dfe906df621` (RFC0342, PR #140).
-The original [RFC0343](../rfcs/0343-acceptance-led-roadmap.md) now has a
-[0.2.0 amendment](../rfcs/0344-project-controlled-release-validation.md).
+The original [RFC0343](../rfcs/0343-acceptance-led-roadmap.md) has amendments
+for [M1 and M2](../rfcs/0344-project-controlled-release-validation.md)
+and [M3](../rfcs/0346-project-controlled-backend-validation.md) for 0.2.0.
 
 On December 15, [PR #150](https://github.com/kirchherr/TUC/pull/150) merged
 the candidate review as `d8f40b8`. The package source remains `9fb35ef`.
@@ -53,7 +54,7 @@ remains available; this runtime admits only the existing all-C11 Linux x86-64
 boundary. The capability and planning contracts stay hardware-neutral.
 
 M0, M1 and M2 are complete for this deliverable. The larger
-TUC mission remains active through independent backend integration, distinct
+TUC mission remains active through installed backend integration, distinct
 physical portability evidence, separately governed performance work and an
 accepted organizational pilot. A
 bounded release does not grant production source, plugin or general native
@@ -121,20 +122,21 @@ The observed effective-rule endpoint was
 
 ## Milestones
 
-The ordering below governs the next work. M1 uses the project team as
-operator for 0.2.0. M3 still needs an independent backend author.
+The ordering below governs the next work. TUC controls the M1 and M3
+checks for 0.2.0. Independent reproduction and independent authorship
+are separate optional results.
 
 | ID | Outcome and owner | Required exit artifact | Current state |
 | --- | --- | --- | --- |
 | M0 | Freeze the candidate. Maintainer and owner. | Resolve blocking findings, verify controls and required checks, record scope and exact source, lock, package, image and verifier identities. | Reviewed in #150. Use the original build 48736079581. |
 | M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | Completed in #151 at `abc9402` for the [original wheel](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
 | M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | Completed. [Protected publication](https://github.com/kirchherr/TUC/actions/runs/50807286787) and [verification of the two PyPI downloads](release/0.2.0/publication.json) passed. |
-| M3 | Have another developer integrate a data-only backend through the installed contract. Independent backend author. | Author-owned package, negative conformance and inspectable plan, installed reproduction, no TUC core modification. | Open. The [installed kit](../integration/backend_author/README.md) and [review record](../integration/backend_author/AUTHOR.md) are ready. The [project rehearsal](evidence/BACKEND_AUTHOR_020.md) covers the verification procedure. |
+| M3 | Validate the installed backend contract. Project author and maintainer. | New data-only package, design and effort record, negative cases, assignments and byte-identical reproduction on the unchanged release. | [Project evidence](evidence/PROJECT_BACKEND_020.md) passed. The protected merge of that review closes M3 under [RFC 0346](../rfcs/0346-project-controlled-backend-validation.md). |
 | M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | Future; existing same-vendor GPU and C11 observations remain their original bounded proofs. |
 | M5 | Evaluate performance under a separate accepted protocol. Benchmark/review owners. | Planner overhead, native reference provenance, methodology, repeated measurements and interpretation accepted by the existing performance gates. | Future; performance claims remain gated. |
 | M6 | Obtain scoped organizational adoption. Pilot organization, maintainer and applicable security reviewers. | Attributable acceptance for a declared real workload, support/compatibility and operational criteria, reviewed admission boundaries and documented integration effort/risk. | Open long-term goal; an organization and pilot workload have not been assigned. |
 
-M3 author coordination and M6 pilot design can proceed in parallel. M4/M5 need their own
+M3 validation and M6 pilot design can proceed in parallel. M4/M5 need their own
 concrete RFC, hardware availability and source-bound execution authorization.
 They do not reopen arbitrary source, plugin or device authority by default.
 M6 uses the validated integration/portability results applicable to its pilot;
@@ -207,11 +209,30 @@ Acceptance requires all of the following in one review:
 
 A future claim of independent reproduction requires a separately controlled
 host, operator identity and attributable fresh observations. That claim
-remains optional for 0.2.0. M3 through M6 keep their original criteria.
+remains optional for 0.2.0. M4 through M6 keep their original criteria.
 
 Record discrepancies as reproducible findings. A pass covers the named source,
 environment and corpus. A changed release candidate needs explicit scope and
 identity review; an old receipt is not automatically evidence for a new source.
+
+## M3 project review
+
+Use the [installed kit](../integration/backend_author/README.md) on a
+new project package motivated by a named workload. Follow the
+[author record](../integration/backend_author/AUTHOR.md) to track design,
+effort, help, limitations and failed attempts. Preserve the exact input,
+receipt, verifier revision and environment identities. Require the original
+wheel and no changes to TUC core.
+
+Check the API and CLI, both negative diagnostic classes, all operation
+and layout decisions, actual row-major assignments and rejection controls.
+A second fresh installation outside the checkout must reproduce the exact
+receipt and reject changed files. Resolve discrepancies before accepting
+the normal evidence PR. Its merge records the project decision.
+
+Keep `independent_authorship_verified` false. A future independent result
+requires evidence of separate control, original design, attributable
+history and review. M3 does not establish hardware execution or adoption.
 
 ## Release and larger goal
 
@@ -225,9 +246,9 @@ portability and performance tied to their separate evidence requirements.
 
 The [master plan](../TUC_MASTER_PLAN.md) succeeds when an outside hardware
 organization can integrate with less effort and risk than maintaining its own
-stack. M3 supplies the next direct integration test of that thesis. Record
-onboarding effort, core changes required, capability/plan conformance and
-reproduction obstacles. M4/M5 then test physical portability and performance
+stack. M3 tests the technical integration contract. Outside onboarding
+cost and organizational acceptance remain unmeasured by a project run.
+M4/M5 then test physical portability and performance
 with their own falsifiable acceptance protocols. M6 records an outside
 organization's actual workload, supported interface/platform agreement,
 operation/recovery expectations, relevant security/admission review and

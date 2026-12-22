@@ -1,0 +1,88 @@
+{
+  "schema_version": "tuc.backend_integration_package.v0",
+  "package_id": "tuc-measurement-affine",
+  "package_version": "1.0.0",
+  "interface_contract": "backend_integration.data_only.v0",
+  "package_policy": "capability_and_planning_conformance_only",
+  "import_policy": "no_import_or_plugin_discovery",
+  "backend_code_included": false,
+  "execution_permission": false,
+  "capability_manifest": {
+    "schema_version": "tuc.backend_capability.v0",
+    "name": "measurement-affine",
+    "supported_ops": [
+      "matmul",
+      "elementwise"
+    ],
+    "preferred_for": [
+      "matmul"
+    ],
+    "memory_domain": "host_ram",
+    "supported_layouts": [
+      "row_major"
+    ],
+    "produced_layouts": [
+      "row_major"
+    ],
+    "supports_calibration": false,
+    "supports_noise_model": false
+  },
+  "conformance_cases": [
+    {
+      "case_id": "project",
+      "operation_kind": "matmul",
+      "layout": "row_major",
+      "expected_supported": true,
+      "expected_reason": "accepted"
+    },
+    {
+      "case_id": "add_bias",
+      "operation_kind": "elementwise",
+      "layout": "row_major",
+      "expected_supported": true,
+      "expected_reason": "accepted"
+    },
+    {
+      "case_id": "transposed_samples",
+      "operation_kind": "matmul",
+      "layout": "column_major",
+      "expected_supported": false,
+      "expected_reason": "unsupported_layout"
+    },
+    {
+      "case_id": "tiled_weights",
+      "operation_kind": "matmul",
+      "layout": "blocked",
+      "expected_supported": false,
+      "expected_reason": "unsupported_layout"
+    },
+    {
+      "case_id": "unspecified_input",
+      "operation_kind": "matmul",
+      "layout": "unknown",
+      "expected_supported": false,
+      "expected_reason": "unsupported_layout"
+    },
+    {
+      "case_id": "vector_bias",
+      "operation_kind": "elementwise",
+      "layout": "vector",
+      "expected_supported": false,
+      "expected_reason": "unsupported_layout"
+    },
+    {
+      "case_id": "sum_samples",
+      "operation_kind": "reduction",
+      "layout": "row_major",
+      "expected_supported": false,
+      "expected_reason": "unsupported_operation_kind"
+    },
+    {
+      "case_id": "normalize_block",
+      "operation_kind": "softmax",
+      "layout": "blocked",
+      "expected_supported": false,
+      "expected_reason": "unsupported_operation_kind"
+    }
+  ]
+}

@@ -103,8 +103,10 @@ or wheel. Run the second command above. It recomputes the receipt and compares
 every byte. The verifier never imports an author module or executes a
 submitted script.
 
-For M3, review the package's authorship and history separately. Record the
-author's decisions, effort, obstacles, the result of the fresh installation
-and any required core changes. A successful replay confirms reproducibility.
-The receipt always leaves `independent_authorship_verified` false. A renamed
-project example cannot establish independent authorship.
+For [M3](../../rfcs/0346-project-controlled-backend-validation.md), TUC can
+design and review its own new package. Record the design history, effort,
+obstacles, results of both installations and any required core changes.
+The receipt always leaves `independent_authorship_verified` false. Independent
+authorship is optional and requires separate evidence of origin and control.
+For a complete example, see the [measurement package review](../../docs/evidence/PROJECT_BACKEND_020.md)
+with the original package, receipt and both installation records.
