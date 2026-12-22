@@ -1,0 +1,63 @@
+{
+  "baseline": {
+    "architecture": "x86_64",
+    "generated_c11_digest": "sha256:bfa557a3d3af2e9f3131f94bfd702baf194d3efb03603d385a21a3c5c6d68ac3",
+    "report_digest": "sha256:aa2088500581e38bbb5e5b9c60246110e49ae919fc049932a2e682fc2d066fbf",
+    "source_intent_digest": "sha256:79f0fbd3fad9baf3a77df0eea5a1250234c24cdb7d5d6dd703e595816550daaa",
+    "workload_digest": "sha256:7aec3a02cdfe8fa687b6531d2a37849418bc056989b1cbdc397730b6dfebaadd"
+  },
+  "build_authorized": false,
+  "builder": "gcc:14.3.0-bookworm",
+  "builder_index": "sha256:5e927c284bf55a7dc796262e311a0703344f62f41f5621eb56843111b1d37e15",
+  "cross_isa_portability_verified": false,
+  "execution_authorized": false,
+  "expected": {
+    "activation_sha256": "ca8a88b5b1b9592c4b60a8111c0d2cc91ca0130c7315db13f587177c518aa0ef",
+    "encoding": "row_major_little_endian_binary32",
+    "output_shape": [
+      4,
+      2
+    ],
+    "projection_sha256": "4cdbc9db510c8358b74eac64f9e886eb0141dc2acc0c2bc11aea66e5b7a7c7b7"
+  },
+  "physical_target_observed": false,
+  "schema": "tuc.cpu_isa_plans.v0",
+  "targets": [
+    {
+      "binding_sha256": "3d173ac608939c1ad1d77e3bae44dd86852bb46fe204ee0b6732865448dc3287",
+      "builder_manifest": "sha256:a689e29bc3adf4663ef9a141d23081252764d1319c63f591a027bd6fd676f4c1",
+      "checksums_sha256": "1d23a051ab0c4cfbaf68ae5cd8f9e7b7108f3fe6fc2e8ae66399f5c6e0b9b5ac",
+      "cpu": "x86_64",
+      "elf_machine": "Advanced Micro Devices X86-64",
+      "plan": "sha256:781fec1ffe74eab719b5dc044cee0d999374308a8fc8bc5bc02265486eb3cb2a",
+      "platform": "linux/amd64",
+      "reference_digest": "sha256:77f695fc0dc1fe3d62aab4652386632e73c8f1faeefbb2e70a18a24d6e629f64",
+      "source_sha256": {
+        "Dockerfile": "38a0df4af4339a3b573d65d826078bf75613c0e9a4d8984d2563ba698de0682e",
+        "compiler_emitted_c11_workload.h": "c40bc61ea0ff0c91d2bd0b764770730abe13ffbdae2070f6d625941d35d2b757",
+        "generated_compiler_emitted_c11_functions.c": "bfa557a3d3af2e9f3131f94bfd702baf194d3efb03603d385a21a3c5c6d68ac3",
+        "generated_compiler_emitted_c11_functions.h": "df659c2e44804170786c7fbd5e86cc15eb1bb2a17340b45f64dbb71eeaafe3d6",
+        "review.h": "f49f6bfc9c07d553420ddf9e753145ea56a01e195b44b1397857237e83014815",
+        "worker.c": "e9b987143c044ae44a2965ff62e2d135d5105be67f61390144b0667d8cacbb31"
+      }
+    },
+    {
+      "binding_sha256": "94566a66a7797a0f6e2292184e6c06d6a6c5d356039cef2c97ad5080453d439c",
+      "builder_manifest": "sha256:66035d353338cb93b64f621393dc6fecde85258651ca454f0cf36ff2639b1352",
+      "checksums_sha256": "a904962f8cd4b5dab4fe818bfe40d75937cb346dfd55bad73c0163cedd9dfcef",
+      "cpu": "aarch64",
+      "elf_machine": "AArch64",
+      "plan": "sha256:d2402d757caca7a53a584ebb25e9ae1f60171eb5a1d054a9a575a568e0afb961",
+      "platform": "linux/arm64",
+      "reference_digest": "sha256:77f695fc0dc1fe3d62aab4652386632e73c8f1faeefbb2e70a18a24d6e629f64",
+      "source_sha256": {
+        "Dockerfile": "7a899d1f73e82663b4b407f759439df0aa4b8a81eeb3fdf731e21af9a15f4af4",
+        "compiler_emitted_c11_workload.h": "c40bc61ea0ff0c91d2bd0b764770730abe13ffbdae2070f6d625941d35d2b757",
+        "generated_compiler_emitted_c11_functions.c": "bfa557a3d3af2e9f3131f94bfd702baf194d3efb03603d385a21a3c5c6d68ac3",
+        "generated_compiler_emitted_c11_functions.h": "df659c2e44804170786c7fbd5e86cc15eb1bb2a17340b45f64dbb71eeaafe3d6",
+        "review.h": "3af751d403f3369e6d2f6a01596cb4a6005a98b4cff045f029c4170e04eb41a8",
+        "worker.c": "e9b987143c044ae44a2965ff62e2d135d5105be67f61390144b0667d8cacbb31"
+      }
+    }
+  ]
+}

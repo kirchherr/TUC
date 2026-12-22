@@ -65,7 +65,7 @@ identities and original observations are available for the freeze review.
 | M1 project validation | Completed in #151 with the [Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
 | M2: accepted research release | Completed. [Release notes and verification commands](release/release-notes.md) · [Publication record](release/0.2.0/publication.json). |
 | M3 project backend validation | [Project review](evidence/PROJECT_BACKEND_020.md) of the measurement package with the unchanged 0.2.0 wheel. Both assignments reproduced. Acceptance takes effect on merge. |
-| M4 distinct physical vendor or ISA | [CPU comparison proposed](../rfcs/0347-cpu-isa-comparison.md). The reference covers projection and ReLU. Neither native run has been authorized or observed for this protocol. |
+| M4 distinct physical vendor or ISA | [CPU comparison proposed](../rfcs/0347-cpu-isa-comparison.md). [Offline checks](CPU_ISA_COMPARISON.md) cover the reference, two source plans and transcript format. Both physical observations remain pending. |
 | M5: performance | Future separate protocol; existing performance claim gates remain in force. |
 | M6: organizational pilot | Open long-term adoption goal; requires a real outside workload and attributable acceptance of declared integration/operation criteria. |
 

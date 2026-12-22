@@ -15,7 +15,8 @@ The [project review](docs/evidence/PROJECT_BACKEND_020.md) reproduces the
 measurement package in two clean installations. Its protected merge closes
 M3 for this scope. Independent authorship remains a separate optional result.
 The [next experiment](rfcs/0347-cpu-isa-comparison.md) proposes
-an x86-64 and AArch64 comparison for M4. Physical runs remain pending.
+an x86-64 and AArch64 comparison for M4. The [source plans](docs/CPU_ISA_COMPARISON.md)
+can be checked offline. Both physical runs remain pending.
 
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected

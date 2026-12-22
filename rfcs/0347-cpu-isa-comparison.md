@@ -1,7 +1,8 @@
 # RFC 0347 — Compare one fixed C11 workload across CPU instruction sets
 
-**Proposed.** The offline reference is implemented. Both new physical
-observations, the target-specific build review and authorization are open.
+**Proposed.** The reference and two [source plans](../docs/CPU_ISA_COMPARISON.md)
+can be checked offline. Both new physical observations, the target-specific
+build review and authorization are open.
 This proposal grants no permission to build or execute native artifacts.
 
 ## Experiment
@@ -43,6 +44,14 @@ retains SHA-256 values for both buffers. It contains expected data only.
 The command neither compiles C nor runs a worker. It accepts no input
 path, target override or execution switch. A successful check leaves M4 open.
 
+The [source preparation](../examples/cpu_isa_plans.py) keeps the shared
+functions fixed and binds each target to its own builder manifest and
+compiler guards. The [new worker](../docker/cpu-isa/worker.c) compares
+both complete buffers with the reference before reporting success.
+The [transcript checks](../examples/cpu_isa_transcript.py) cover exact
+metadata bytes using synthetic examples. Actual host and image provenance
+must come from separately reviewed records.
+
 ## Required physical evidence
 
 1. **Review the build.** Record the exact source revision, target-specific
@@ -64,7 +73,8 @@ path, target override or execution switch. A successful check leaves M4 open.
    read-only static worker without network, devices, host mounts or a
    runtime compiler. Review effective limits and filters for each ISA.
 4. **Compare results.** Require exactly one projection call and one ReLU
-   call on each host. Check the two expected buffer digests in each run
+   call on each host. Bind both expected buffer digests to the exact
+   comparison bytes. Require both direct byte comparisons in each run
    and compare the two observations. Reject non-finite results, changed
    order, mismatched provenance or a fallback. Retain the report, operator,
    job, reviewed inputs and image bindings for both runs.
