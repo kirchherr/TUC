@@ -14,7 +14,8 @@ from [#158](https://github.com/kirchherr/TUC/pull/158) records
 The [project review](docs/evidence/PROJECT_BACKEND_020.md) reproduces the
 measurement package in two clean installations. Its protected merge closes
 M3 for this scope. Independent authorship remains a separate optional result.
-The next experiment is M4 on a distinct physical vendor or ISA.
+The [next experiment](rfcs/0347-cpu-isa-comparison.md) proposes
+an x86-64 and AArch64 comparison for M4. Physical runs remain pending.
 
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
@@ -1783,8 +1784,8 @@ Go/No-Go:
 4. **M3** has [project evidence](docs/evidence/PROJECT_BACKEND_020.md) for
    the original release. The evidence review records the package design,
    effort, negative cases and reproduced assignments without core changes.
-5. **M4:** select one distinct physical vendor/ISA experiment under a dedicated
-   RFC and source-bound hardware authorization. Preserve RFCs 0302-0304 and all
+5. **M4** needs review and source-bound authorization for the proposed
+   CPU comparison. Preserve RFCs 0302-0304 and all
    later accepted CPU/GPU observations with their original claim boundaries.
 6. **M5:** evaluate planner overhead and native performance only after the
    existing methodology, provenance, security and interpretation gates are met.
