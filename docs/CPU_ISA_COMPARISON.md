@@ -110,6 +110,9 @@ review before any change to the checker.
 
 ## Evidence still required
 
+Use the [Linux host survey](CPU_ISA_HOSTS.md) to screen candidates
+before committing to a build. Repeat the checks on the actual hosts.
+
 1. Obtain a reviewed source revision and hashes of the exported contexts.
    Check the builder manifests, compile and link settings, native machine
    provenance, isolation policy and exact invocations before a build.

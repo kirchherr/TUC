@@ -1,0 +1,44 @@
+name: CPU ISA host survey
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  survey:
+    if: >-
+      github.repository_id == '1260144654' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.actor_id == '159765997' && github.triggering_actor == 'kirchherr'
+    name: CPU host signals (${{ matrix.cpu }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            cpu: x86_64
+          - runner: ubuntu-24.04-arm
+            cpu: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/survey_cpu_isa.py
+          sparse-checkout-cone-mode: false
+      - name: Compare runner, kernel, interpreter and local Docker architecture
+        shell: bash
+        env:
+          TUC_CPU: ${{ matrix.cpu }}
+        run: |
+          set -euo pipefail
+          TUC_CHECKOUT="$(git rev-parse --verify HEAD)"
+          test "$TUC_CHECKOUT" = "$GITHUB_SHA"
+          test "$GITHUB_SHA" = "$GITHUB_WORKFLOW_SHA"
+          TUC_SERVER="$(docker --host unix:///var/run/docker.sock version --format '{{.Server.Os}}/{{.Server.Arch}}')"
+          export TUC_CHECKOUT TUC_SERVER
+          python3 -I -S -B scripts/survey_cpu_isa.py --hosted "$TUC_CPU"
