@@ -1,0 +1,31 @@
+{
+  "baseline": {
+    "architecture": "x86_64",
+    "generated_c11_digest": "sha256:bfa557a3d3af2e9f3131f94bfd702baf194d3efb03603d385a21a3c5c6d68ac3",
+    "report_digest": "sha256:aa2088500581e38bbb5e5b9c60246110e49ae919fc049932a2e682fc2d066fbf",
+    "source_intent_digest": "sha256:79f0fbd3fad9baf3a77df0eea5a1250234c24cdb7d5d6dd703e595816550daaa",
+    "workload_digest": "sha256:7aec3a02cdfe8fa687b6531d2a37849418bc056989b1cbdc397730b6dfebaadd"
+  },
+  "cross_isa_portability_verified": false,
+  "execution_authorized": false,
+  "expected": {
+    "activation_sha256": "ca8a88b5b1b9592c4b60a8111c0d2cc91ca0130c7315db13f587177c518aa0ef",
+    "encoding": "row_major_little_endian_binary32",
+    "output_shape": [
+      4,
+      2
+    ],
+    "projection_sha256": "4cdbc9db510c8358b74eac64f9e886eb0141dc2acc0c2bc11aea66e5b7a7c7b7"
+  },
+  "logical_bytes": {
+    "inputs": 192,
+    "intermediate": 32,
+    "output": 32,
+    "working_set": 256
+  },
+  "physical_target_observed": false,
+  "proposed_architecture": "aarch64",
+  "schema_version": "tuc.cpu_isa_reference.v0",
+  "scope": "offline_reference_only",
+  "transfer_observed": false
+}

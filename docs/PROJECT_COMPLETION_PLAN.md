@@ -53,12 +53,10 @@ request and cumulative budgets define its scope. C11/CUDA/mixed source planning
 remains available; this runtime admits only the existing all-C11 Linux x86-64
 boundary. The capability and planning contracts stay hardware-neutral.
 
-M0, M1 and M2 are complete for this deliverable. The larger
-TUC mission remains active through installed backend integration, distinct
-physical portability evidence, separately governed performance work and an
-accepted organizational pilot. A
-bounded release does not grant production source, plugin or general native
-backend admission.
+M0 through M3 are complete for this scope. M4 now requires a distinct
+physical target. Performance evidence and an accepted organizational
+pilot remain separate milestones. The bounded release grants no
+production source, plugin or general native backend admission.
 
 ## Review findings
 
@@ -131,12 +129,12 @@ are separate optional results.
 | M0 | Freeze the candidate. Maintainer and owner. | Resolve blocking findings, verify controls and required checks, record scope and exact source, lock, package, image and verifier identities. | Reviewed in #150. Use the original build 48736079581. |
 | M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | Completed in #151 at `abc9402` for the [original wheel](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
 | M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | Completed. [Protected publication](https://github.com/kirchherr/TUC/actions/runs/50807286787) and [verification of the two PyPI downloads](release/0.2.0/publication.json) passed. |
-| M3 | Validate the installed backend contract. Project author and maintainer. | New data-only package, design and effort record, negative cases, assignments and byte-identical reproduction on the unchanged release. | [Project evidence](evidence/PROJECT_BACKEND_020.md) passed. The protected merge of that review closes M3 under [RFC 0346](../rfcs/0346-project-controlled-backend-validation.md). |
-| M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | Future; existing same-vendor GPU and C11 observations remain their original bounded proofs. |
+| M3 | Validate the installed backend contract. Project author and maintainer. | New data-only package, design and effort record, negative cases, assignments and byte-identical reproduction on the unchanged release. | Completed in [#159](https://github.com/kirchherr/TUC/pull/159) at [`e5eeb0a`](https://github.com/kirchherr/TUC/commit/e5eeb0a7f5244ca427fbe6b68051c3d6582fa079). [Project evidence](evidence/PROJECT_BACKEND_020.md) met [RFC 0346](../rfcs/0346-project-controlled-backend-validation.md). |
+| M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | [CPU comparison proposed](../rfcs/0347-cpu-isa-comparison.md). [Source plans and offline review](CPU_ISA_COMPARISON.md) prepared. New x86-64 and AArch64 runs are pending. |
 | M5 | Evaluate performance under a separate accepted protocol. Benchmark/review owners. | Planner overhead, native reference provenance, methodology, repeated measurements and interpretation accepted by the existing performance gates. | Future; performance claims remain gated. |
 | M6 | Obtain scoped organizational adoption. Pilot organization, maintainer and applicable security reviewers. | Attributable acceptance for a declared real workload, support/compatibility and operational criteria, reviewed admission boundaries and documented integration effort/risk. | Open long-term goal; an organization and pilot workload have not been assigned. |
 
-M3 validation and M6 pilot design can proceed in parallel. M4/M5 need their own
+M4 preparation and M6 pilot design can proceed in parallel. M4/M5 need their own
 concrete RFC, hardware availability and source-bound execution authorization.
 They do not reopen arbitrary source, plugin or device authority by default.
 M6 uses the validated integration/portability results applicable to its pilot;
