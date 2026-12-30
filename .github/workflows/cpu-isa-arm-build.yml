@@ -1,0 +1,100 @@
+name: ARM64 CPU image review
+
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Reviewed full main commit SHA for this build
+        required: true
+        type: string
+      retain_image:
+        description: Retain the executable layer and config as a public artifact for three days
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: >-
+      github.repository_id == '1260144654' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.actor_id == '159765997' && github.triggering_actor == 'kirchherr' &&
+      github.run_attempt == 1 && inputs.reviewed_commit == github.sha
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    env:
+      TUC_REVIEWED: ${{ inputs.reviewed_commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Confirm the source and local ARM64 daemon
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$TUC_REVIEWED" = "$GITHUB_SHA"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          TUC_CHECKOUT="$(git rev-parse --verify HEAD)"
+          test "$TUC_CHECKOUT" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test -z "${DOCKER_HOST-}${DOCKER_CONTEXT-}${BUILDX_BUILDER-}${BUILDKIT_HOST-}"
+          test "$(docker context inspect default --format '{{.Endpoints.docker.Host}}')" = unix:///var/run/docker.sock
+          TUC_SERVER="$(docker --context default version --format '{{.Server.Os}}/{{.Server.Arch}}')"
+          test "$TUC_SERVER" = linux/arm64
+          export TUC_CHECKOUT TUC_SERVER
+          python3.12 -I -S -B scripts/survey_cpu_isa.py --hosted aarch64
+          driver="$(docker --context default buildx inspect default)"
+          grep -Eq '^Driver: +docker$' <<<"$driver"
+          grep -Eq '^Endpoint: +default$' <<<"$driver"
+          grep -Eq '^Status: +running$' <<<"$driver"
+          grep -E '^BuildKit version:' <<<"$driver"
+          docker --context default version --format '{{.Server.Version}} {{.Server.GitCommit}}'
+          docker --context default buildx version
+          printf 'TUC_CHECKOUT=%s\nTUC_SERVER=%s\n' "$TUC_CHECKOUT" "$TUC_SERVER" >> "$GITHUB_ENV"
+      - name: Recompute and verify the eight source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 -I -m pip --isolated --disable-pip-version-check install \
+            --index-url https://pypi.org/simple --no-cache-dir --no-deps --only-binary=:all: \
+            --require-hashes -r requirements/cpu-isa-arm.txt --target "$RUNNER_TEMP/arm-deps"
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/src:$RUNNER_TEMP/arm-deps"
+          python3.12 -P -S -B -m scripts.prepare_cpu_isa_arm --prepare
+      - name: Build locally without starting the worker
+        shell: bash
+        working-directory: ${{ runner.temp }}/tuc-arm-build
+        run: |
+          set -euo pipefail
+          echo 'e6be91070ade7540317b4074506fa5ca5e3987570f282231495254954ce4710b  aarch64.tar' | sha256sum --check --strict
+          (
+            ulimit -f 2048
+            docker --context default buildx build --builder default --platform=linux/arm64 \
+              --network=none --no-cache --pull --load --progress=plain \
+              --iidfile=aarch64.iid --metadata-file=aarch64.metadata.json - \
+              < aarch64.tar > build.log 2>&1
+          )
+          image="$(cat aarch64.iid)"
+          [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]]
+          docker --context default image inspect --format \
+            '{{.Id}} {{.Os}}/{{.Architecture}} {{index .RootFS.Layers 0}}' "$image" > engine.txt
+          (ulimit -f 16384; docker --context default image save --output image.tar "$image")
+      - name: Inspect immutable image bytes and build provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/src:$RUNNER_TEMP/arm-deps"
+          python3.12 -P -S -B -m scripts.prepare_cpu_isa_arm --review
+      - name: Retain reviewed bytes only when explicitly selected
+        if: inputs.retain_image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arm64-image-review-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/tuc-arm-build/review/config.json
+            ${{ runner.temp }}/tuc-arm-build/review/layer.tar
+            ${{ runner.temp }}/tuc-arm-build/review/review.json
+          if-no-files-found: error
+          retention-days: 3
