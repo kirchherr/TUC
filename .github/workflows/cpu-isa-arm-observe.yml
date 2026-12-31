@@ -1,0 +1,120 @@
+name: ARM64 CPU observation
+run-name: ARM64 ${{ inputs.operation }} ${{ inputs.proof }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Reviewed full protected main SHA
+        type: string
+        required: true
+      operation:
+        description: Start the preflight or confirm an observed receipt on that same VM
+        type: choice
+        required: true
+        options:
+          - preflight
+          - authorize
+      proof:
+        description: SHA-256 of the reviewed build ZIP for preflight or preflight.json for authorization
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  confirm:
+    name: Confirm preflight
+    if: >-
+      github.repository_id == '1260144654' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.actor_id == '159765997' && github.triggering_actor == 'kirchherr' &&
+      github.run_attempt == 1 && inputs.reviewed_commit == github.sha &&
+      inputs.operation == 'authorize'
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Record the reviewed receipt digest only
+        shell: bash
+        env:
+          TUC_REVIEWED: ${{ inputs.reviewed_commit }}
+          TUC_CONFIRM: ${{ inputs.proof }}
+        run: |
+          set -euo pipefail
+          test "$TUC_REVIEWED" = "$GITHUB_SHA"
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          [[ "$TUC_CONFIRM" =~ ^[0-9a-f]{64}$ ]]
+          echo "Owner confirmed $TUC_CONFIRM"
+
+  observe:
+    name: Observe fixed ARM64 worker
+    if: >-
+      github.repository_id == '1260144654' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.actor_id == '159765997' && github.triggering_actor == 'kirchherr' &&
+      github.run_attempt == 1 && inputs.reviewed_commit == github.sha &&
+      inputs.operation == 'preflight' &&
+      inputs.proof == '640e5e69c36abc0e60f60e6c1d7fd5092c3676bd9d0a90950fc56f035c8a3bb9'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 23
+    env:
+      TUC_REVIEWED: ${{ inputs.reviewed_commit }}
+      TUC_ARCHIVE: ${{ inputs.proof }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the native candidate and protected source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "$TUC_REVIEWED" = "$GITHUB_SHA"
+          TUC_CHECKOUT="$(git rev-parse --verify HEAD)"
+          test "$TUC_CHECKOUT" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          test -z "${DOCKER_HOST-}${DOCKER_CONTEXT-}${DOCKER_TLS_VERIFY-}${DOCKER_API_VERSION-}"
+          TUC_SERVER="$(docker --host unix:///var/run/docker.sock version --format '{{.Server.Os}}/{{.Server.Arch}}')"
+          test "$TUC_SERVER" = linux/arm64
+          [[ "$ImageVersion" =~ ^[0-9]{8}\.[0-9]+\.[0-9]+$ ]]
+          export TUC_CHECKOUT TUC_SERVER
+          python3.12 -I -S -B scripts/survey_cpu_isa.py --hosted aarch64
+          printf 'TUC_CHECKOUT=%s\nTUC_SERVER=%s\nTUC_VM_IMAGE=%s\n' "$TUC_CHECKOUT" "$TUC_SERVER" "$ImageVersion" >> "$GITHUB_ENV"
+      - name: Read the exact reviewed build artifact
+        env:
+          TUC_READ_TOKEN: ${{ github.token }}
+        run: python3.12 -I -S -B scripts/cpu_isa_arm_gate.py --fetch
+      - name: Check the fixed inputs and run the zero-call preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3.12 -I -m pip --isolated --disable-pip-version-check install \
+            --index-url https://pypi.org/simple --no-cache-dir --no-deps --only-binary=:all: \
+            --require-hashes -r requirements/cpu-isa-arm.txt --target "$RUNNER_TEMP/arm-deps"
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/src:$RUNNER_TEMP/arm-deps"
+          python3.12 -P -S -B -m scripts.observe_cpu_isa_arm --preflight
+      - name: Share the bounded preflight receipt for operator review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arm64-preflight-${{ github.run_id }}
+          path: ${{ runner.temp }}/tuc-arm-observe/preflight.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Wait for separate confirmation of this exact receipt
+        timeout-minutes: 16
+        env:
+          TUC_READ_TOKEN: ${{ github.token }}
+        run: python3.12 -I -S -B scripts/cpu_isa_arm_gate.py --wait
+      - name: Recheck the VM and image then record one computation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --verify HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          export PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/src:$RUNNER_TEMP/arm-deps"
+          python3.12 -P -S -B -m scripts.observe_cpu_isa_arm --execute

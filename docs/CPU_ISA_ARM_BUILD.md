@@ -67,6 +67,8 @@ fixtures. Run them with the existing development dependencies.
 python -m pytest -q tests/test_cpu_isa_arm_build.py tests/test_cpu_isa_host_survey.py
 ```
 
-Actual compilation on the target, host attribution, preflight, execution
-and transfer observations follow the [comparison procedure](CPU_ISA_COMPARISON.md).
-No admission or performance conclusion follows from this proposal.
+The [ARM64 observation procedure](CPU_ISA_ARM_OBSERVATION.md) covers the
+separate review of one retained build, preflight and conditional computation.
+Host attribution and transfer observations follow the
+[comparison procedure](CPU_ISA_COMPARISON.md). No admission or performance
+conclusion follows from the build.
