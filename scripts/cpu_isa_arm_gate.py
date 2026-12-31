@@ -63,9 +63,10 @@ def _download(location: str) -> bytes:
     # Never forward credentials to storage or follow another redirect.
     url = urlsplit(location)
     require(url.scheme == "https" and url.netloc == url.hostname and not url.fragment)
+    host = url.hostname
     require(
-        bool(url.hostname)
-        and url.hostname.endswith((".blob.core.windows.net", ".actions.githubusercontent.com"))
+        host is not None
+        and host.endswith((".blob.core.windows.net", ".actions.githubusercontent.com"))
     )
     require(url.path.startswith("/") and bool(url.query))
     conn = http.client.HTTPSConnection(url.netloc, timeout=30)
@@ -122,7 +123,8 @@ def confirmation(rev: str, current: int, proof: str) -> int | None:
     require(decision["workflow_id"] == start["workflow_id"])
     require(decision["run_number"] > start["run_number"] and decision["id"] != current)
     number = decision["id"]
-    require(type(number) is int and number > 0)
+    if type(number) is not int or number <= 0:
+        raise ValueError("invalid approval run identifier")
     # A workflow with all jobs skipped can be green. Require the exact owner job.
     jobs = _request(f"runs/{number}/attempts/1/jobs")["jobs"]
     (job,) = [j for j in jobs if j["conclusion"] == "success"]

@@ -184,6 +184,8 @@ def _image() -> None:
 
 def _inspect(cid: str, mode: str) -> dict[str, Any]:
     (row,) = build._json(_cli("inspect", "--type=container", cid))
+    if not isinstance(row, dict):
+        raise ValueError("invalid container metadata")
     require(row["Id"] == cid and row["Image"] == IMAGE)
     require(row["Path"] == "/worker" and row["Args"] == [mode])
     return row
@@ -256,7 +258,8 @@ def _controls(row: dict[str, Any], mode: str, *, finished: bool) -> None:
 
 
 def _capture(proc: subprocess.Popen[bytes], start: float) -> Capture:
-    require(proc.stdout is not None and proc.stderr is not None)
+    if proc.stdout is None or proc.stderr is None:
+        raise ValueError("missing worker output channel")
     streams = [proc.stdout, proc.stderr]
     stdout = bytearray()
     while streams:

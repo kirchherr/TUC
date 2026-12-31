@@ -652,3 +652,80 @@ def test_offline_review_rejects_changed_receipts(tmp_path, fake, key, value):
     receipt[key] = value
     with pytest.raises((TypeError, ValueError)):
         arm.check_observation(receipt, execute=False)
+
+
+@pytest.mark.parametrize("bad", [True, -1, 0, "102"])
+def test_decision_requires_a_positive_integer(api, bad):
+    api[1]["id"] = bad
+    with pytest.raises(ValueError):
+        gate.confirmation(COMMIT, 101, PROOF)
+
+
+@pytest.mark.parametrize("bad", [None, 0, "other", []])
+def test_container_inspection_requires_an_object(monkeypatch, bad):
+    monkeypatch.setattr(arm, "_cli", lambda *args: arm._encode([bad]))
+    with pytest.raises(ValueError):
+        arm._inspect("e" * 64, "--preflight")
+
+
+@pytest.mark.parametrize("missing", ["stdout", "stderr"])
+def test_missing_worker_pipe_rejected(missing):
+    proc = SimpleNamespace(stdout=object(), stderr=object())
+    setattr(proc, missing, None)
+    with pytest.raises(ValueError):
+        arm._capture(proc, 0)
+
+
+@pytest.mark.parametrize("bad", [None, "engine", "seccomp", "cpu", "version", "token", "socket"])
+def test_observation_host(monkeypatch, tmp_path, bad):
+    for key in (
+        "DOCKER_HOST",
+        "DOCKER_CONTEXT",
+        "DOCKER_TLS_VERIFY",
+        "DOCKER_API_VERSION",
+        "TUC_READ_TOKEN",
+    ):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("GITHUB_RUN_ID", "701")
+    monkeypatch.setenv("TUC_ARCHIVE", gate.ARCHIVE)
+    monkeypatch.setenv("TUC_VM_IMAGE", "20261213.212.1" if bad != "version" else "unexpected")
+    if bad == "token":
+        monkeypatch.setenv("TUC_READ_TOKEN", "fixture")
+    if bad == "socket":
+        monkeypatch.setenv("DOCKER_HOST", "unexpected")
+    boot = tmp_path / "boot"
+    boot.write_bytes(b"00000000-0000-0000-0000-000000000001\n")
+    cpu = tmp_path / "cpu"
+    cpu.write_bytes(
+        b"CPU implementer\t: 0x41\nCPU part\t: 0xd0c\n"
+        + (b"CPU part\t: 0xd00\n" if bad == "cpu" else b"")
+    )
+    monkeypatch.setattr(
+        arm,
+        "Path",
+        lambda name: {"/proc/sys/kernel/random/boot_id": boot, "/proc/cpuinfo": cpu}[name],
+    )
+    monkeypatch.setattr(arm.build, "_host", lambda: {"cpu": "aarch64"})
+    version = dict(
+        Version="28.0.4",
+        GitCommit="6430e49" if bad != "engine" else "unknown",
+        Components=[dict(Name="runc", Version="1.3.6")],
+    )
+    security = [] if bad == "seccomp" else ["name=seccomp,profile=builtin"]
+
+    def cli(*args):
+        return {
+            "{{.Server.Os}}/{{.Server.Arch}}": b"linux/arm64",
+            "{{json .Server}}": arm._encode(version),
+            "{{json .SecurityOptions}}": arm._encode(security),
+        }[args[-1]]
+
+    monkeypatch.setattr(arm, "_cli", cli)
+    if bad:
+        with pytest.raises(ValueError):
+            arm._host()
+    else:
+        observed = arm._host()
+        assert observed["cpu"] == dict(implementer="0x41", part="0xd0c")
+        assert observed["boot_commitment"] == arm._digest(b"701\0" + boot.read_bytes())
+        assert b"00000000-" not in arm._encode(observed)
