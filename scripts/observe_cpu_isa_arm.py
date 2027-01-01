@@ -224,11 +224,12 @@ def _controls(row: dict[str, Any], mode: str, *, finished: bool) -> None:
                 "ExtraHosts",
                 "Sysctls",
                 "CgroupParent",
-                "OomKillDisable",
                 "ContainerIDFile",
             )
         )
     )
+    disable = host.get("OomKillDisable", True)
+    require(disable is False or (finished and disable is None))
     require(all(host.get(k) in ("", "private", None) for k in ("PidMode", "UTSMode")))
     require(host.get("UsernsMode") != "host" and host["LogConfig"]["Type"] == "none")
     require(host["RestartPolicy"]["Name"] in ("", "no"))
@@ -309,8 +310,12 @@ def _observe(*, execute: bool) -> dict[str, Any]:
         print("ARM worker capture complete", flush=True)
         after = _inspect(cid, mode)
         _controls(after, mode, finished=True)
-        for key in ("Created", "Name", "HostConfig", "Config"):
+        for key in ("Created", "Name", "Config"):
             require(_encode(before[key]) == _encode(after[key]))
+        # Moby 28 defaults this pointer to false on create. At start it clears the
+        # pointer on hosts without the disable switch. Both ends were checked above.
+        original, final = before["HostConfig"], after["HostConfig"]
+        require(_encode({**original, "OomKillDisable": final["OomKillDisable"]}) == _encode(final))
         _check(captured, "aarch64", build.PLAN, executed=execute)
     finally:
         # Only the freshly created, image- and command-bound container may be stopped.
@@ -329,6 +334,7 @@ def _observe(*, execute: bool) -> dict[str, Any]:
         "devices": 0,
         "restarts": 0,
         "oom": False,
+        "oom_kill_disable": [original["OomKillDisable"], final["OomKillDisable"]],
         "exit": captured.exit_code,
         "stderr_bytes": len(captured.stderr),
         "stdout": captured.stdout.decode("ascii"),
@@ -351,6 +357,7 @@ def check_observation(record: dict[str, Any], *, execute: bool) -> Capture:
             "devices",
             "restarts",
             "oom",
+            "oom_kill_disable",
             "exit",
             "stderr_bytes",
             "stdout",
@@ -364,6 +371,7 @@ def check_observation(record: dict[str, Any], *, execute: bool) -> Capture:
     require(created.tzinfo is not None and created <= started)
     require(0 < (finished - started).total_seconds() <= 20)
     require(record["removed"] is True and record["oom"] is False)
+    require(_encode(record["oom_kill_disable"]) in (b"[false,false]", b"[false,null]"))
     for key in ("restarts", "host_mounts", "devices", "stderr_bytes"):
         require(type(record[key]) is int and record[key] == 0)
     require(_encode(record["controls"]) == _encode(SANDBOX))
