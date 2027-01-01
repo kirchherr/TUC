@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import tarfile
 import zipfile
 from copy import deepcopy
@@ -379,6 +380,38 @@ def fake(tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_RUN_ID", "101")
     (tmp_path / "review.zip").write_bytes(b"fixture")
     return state
+
+
+@pytest.mark.parametrize("stage", ["create", "start", "capture"])
+def test_failure_reports_only_the_collector_line_and_start_boundary(
+    tmp_path, fake, monkeypatch, capsys, stage
+):
+    root = tmp_path / "tuc-arm-observe"
+    root.mkdir()
+    (root / "review.zip").write_bytes(b"fixture")
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path.resolve()))
+
+    def rejected(*args, **kwargs):
+        raise ValueError("private data\n::error::unsafe")
+
+    if stage == "create":
+        monkeypatch.setattr(arm, "_image", rejected)
+    elif stage == "start":
+        monkeypatch.setattr(arm, "_start", rejected)
+    else:
+        fake.preflight = b"private bytes"
+    assert arm.main(["--preflight"]) == 2
+    log = capsys.readouterr()
+    assert re.fullmatch(r"ARM observation rejected at collector line [1-9][0-9]*\n", log.err)
+    expected = []
+    if stage != "create":
+        expected.append("ARM worker start requested")
+    if stage == "capture":
+        expected.append("ARM worker capture complete")
+    assert log.out.splitlines() == expected
+    assert (root / "preflight.intent").is_file()
+    assert not (root / "preflight.json").exists()
+    assert len(fake.removed) == int(stage != "create")
 
 
 def test_preflight_then_separate_confirmation(tmp_path, fake):

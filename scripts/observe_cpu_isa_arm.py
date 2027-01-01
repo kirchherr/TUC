@@ -303,7 +303,10 @@ def _observe(*, execute: bool) -> dict[str, Any]:
     try:
         before = _inspect(cid, mode)
         _controls(before, mode, finished=False)
+        # A failed job must distinguish a rejected setup from an attempted start.
+        print("ARM worker start requested", flush=True)
         captured = _start(cid)
+        print("ARM worker capture complete", flush=True)
         after = _inspect(cid, mode)
         _controls(after, mode, finished=True)
         for key in ("Created", "Name", "HostConfig", "Config"):
@@ -426,6 +429,17 @@ def _run(root: Path, *, execute: bool) -> bytes:
     return raw
 
 
+def _failure_site(error: Exception) -> int:
+    """Only expose the final line number in this reviewed collector."""
+    location = 0
+    trace = error.__traceback__
+    while trace is not None:
+        if trace.tb_frame.f_globals is globals():
+            location = trace.tb_lineno
+        trace = trace.tb_next
+    return location
+
+
 def main(args: list[str]) -> int:
     try:
         require(args in (["--preflight"], ["--execute"]))
@@ -447,8 +461,8 @@ def main(args: list[str]) -> int:
         tarfile.TarError,
         zipfile.BadZipFile,
         OverflowError,
-    ):
-        print("ARM observation rejected", file=sys.stderr)
+    ) as error:
+        print("ARM observation rejected at collector line", _failure_site(error), file=sys.stderr)
         return 2
 
 
