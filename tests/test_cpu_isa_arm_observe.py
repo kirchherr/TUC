@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import tarfile
 import zipfile
 from copy import deepcopy
@@ -278,6 +279,7 @@ def _container(execute, finished):
         ),
         HostConfig=dict(
             deepcopy(arm.SANDBOX),
+            OomKillDisable=False,
             LogConfig={"Type": "none"},
             RestartPolicy={"Name": "no"},
             Ulimits=[dict(Name="core", Soft=0, Hard=0), dict(Name="nofile", Soft=32, Hard=32)],
@@ -312,6 +314,8 @@ def _container(execute, finished):
         ("HostConfig.UTSMode", "host"),
         ("HostConfig.UsernsMode", "host"),
         ("HostConfig.OomKillDisable", True),
+        ("HostConfig.OomKillDisable", 0),
+        ("HostConfig.OomKillDisable", None),
         ("HostConfig.Ulimits", []),
         ("HostConfig.LogConfig", {"Type": "json-file"}),
         ("HostConfig.RestartPolicy", {"Name": "always"}),
@@ -381,19 +385,87 @@ def fake(tmp_path, monkeypatch):
     return state
 
 
-def test_preflight_then_separate_confirmation(tmp_path, fake):
+@pytest.mark.parametrize("stage", ["create", "start", "capture"])
+def test_failure_reports_only_the_collector_line_and_start_boundary(
+    tmp_path, fake, monkeypatch, capsys, stage
+):
+    root = tmp_path / "tuc-arm-observe"
+    root.mkdir()
+    (root / "review.zip").write_bytes(b"fixture")
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path.resolve()))
+
+    def rejected(*args, **kwargs):
+        raise ValueError("private data\n::error::unsafe")
+
+    if stage == "create":
+        monkeypatch.setattr(arm, "_image", rejected)
+    elif stage == "start":
+        monkeypatch.setattr(arm, "_start", rejected)
+    else:
+        fake.preflight = b"private bytes"
+    assert arm.main(["--preflight"]) == 2
+    log = capsys.readouterr()
+    assert re.fullmatch(r"ARM observation rejected at collector line [1-9][0-9]*\n", log.err)
+    expected = []
+    if stage != "create":
+        expected.append("ARM worker start requested")
+    if stage == "capture":
+        expected.append("ARM worker capture complete")
+    assert log.out.splitlines() == expected
+    assert (root / "preflight.intent").is_file()
+    assert not (root / "preflight.json").exists()
+    assert len(fake.removed) == int(stage != "create")
+
+
+@pytest.mark.parametrize("final", [False, None])
+def test_preflight_then_separate_confirmation(tmp_path, fake, monkeypatch, final):
+    start = arm._start
+
+    def observe(cid):
+        capture = start(cid)
+        fake.row["HostConfig"]["OomKillDisable"] = final
+        return capture
+
+    monkeypatch.setattr(arm, "_start", observe)
     raw = arm._run(tmp_path, execute=False)
     assert fake.starts == [False] and len(fake.removed) == 1
+    assert json.loads(raw)["preflight"]["oom_kill_disable"] == [False, final]
     assert json.loads(raw)["preflight"]["stdout"] == _wire(False).decode()
     proof = arm._digest(raw)
     (tmp_path / "confirmation").write_bytes(f"102 {proof}\n".encode())
     result = json.loads(arm._run(tmp_path, execute=True))
+    assert result["execute"]["oom_kill_disable"] == [False, final]
     assert result["preflight_sha256"] == proof and result["decision"] == "102"
     assert result["execute"]["stdout"] == _wire(True).decode()
     for flag in (True, False):
         with pytest.raises(FileExistsError):
             arm._run(tmp_path, execute=flag)
     assert fake.starts == [False, True] and fake.removed == ["c" * 64, "d" * 64]
+
+
+@pytest.mark.parametrize("change", ["missing", "true", "zero", "empty", "memory", "oom", "other"])
+def test_only_the_observed_docker_transition_is_allowed(tmp_path, fake, monkeypatch, change):
+    start = arm._start
+
+    def observe(cid):
+        capture = start(cid)
+        host = fake.row["HostConfig"]
+        host["OomKillDisable"] = {"true": True, "zero": 0, "empty": ""}.get(change)
+        if change == "missing":
+            del host["OomKillDisable"]
+        if change == "memory":
+            host["Memory"] *= 2
+        if change == "oom":
+            fake.row["State"]["OOMKilled"] = True
+        if change == "other":
+            host["Unexpected"] = None
+        return capture
+
+    monkeypatch.setattr(arm, "_start", observe)
+    with pytest.raises(ValueError):
+        arm._run(tmp_path, execute=False)
+    assert not (tmp_path / "preflight.json").exists()
+    assert fake.removed == ["c" * 64] and fake.starts == [False]
 
 
 @pytest.mark.parametrize(
@@ -643,6 +715,11 @@ def test_expired_review_stays_closed(env, monkeypatch):
         ("restarts", False),
         ("container_sha256", "invalid"),
         ("exit", False),
+        ("oom_kill_disable", [None, False]),
+        ("oom_kill_disable", [False, True]),
+        ("oom_kill_disable", [False, 0]),
+        ("oom_kill_disable", [False]),
+        ("oom_kill_disable", [0, None]),
         ("stderr_bytes", 1),
         ("devices", 1),
     ],

@@ -50,6 +50,33 @@ exit state. The [comparison procedure](CPU_ISA_COMPARISON.md) specifies
 the requirements. Each process runs in its own disposable container.
 The first container is removed before the workflow waits for a decision.
 
+### Docker inspection on the hosted ARM VM
+
+The [first attempt](https://github.com/kirchherr/TUC/actions/runs/53112941973/job/164470721551)
+ended without a receipt. The log does not establish whether the preflight
+process started. No confirmation or computation took place. Keep that
+attempt separate from any later authorized observation.
+
+A [text-only fixture](https://github.com/kirchherr/TUC/actions/runs/53113291733/job/164471813328)
+checked creation. A [second fixture](https://github.com/kirchherr/TUC/actions/runs/53113630596/job/164472835489)
+ran Ubuntu's `true` on the same runner image with the worker limits.
+The only change to the inspected configuration was `HostConfig.OomKillDisable`
+from `false` to `null`. The original exact comparison rejects this transition.
+Neither fixture used the TUC worker.
+
+Moby 28.0.4 [defaults the flag to false](https://github.com/moby/moby/blob/v28.0.4/daemon/daemon_unix.go#L349-L352).
+It [rechecks the configuration at start](https://github.com/moby/moby/blob/v28.0.4/daemon/start.go#L56-L60)
+and [clears the pointer](https://github.com/moby/moby/blob/v28.0.4/daemon/daemon_unix.go#L439-L446)
+when the host cannot disable the OOM killer. Require explicit `false` before
+start and either `false` or explicit `null` after exit. Preserve both values
+in `oom_kill_disable`. Reject missing fields, numeric lookalikes, any other
+configuration drift, a changed memory limit or an OOM kill.
+
+The collector logs a fixed marker before requesting a start and another
+after capture. A rejection includes its collector line number. No raw
+exception, inspection output or rejected process data is logged. A start
+request alone cannot establish successful execution.
+
 ## Separate confirmation on the same VM
 
 Review the running job and download its one-day artifact
