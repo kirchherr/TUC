@@ -12,10 +12,10 @@ python -m examples.cpu_isa_plans --check
 python -m pytest -q tests/test_cpu_isa_reference.py tests/test_cpu_isa_plans.py tests/test_cpu_isa_image.py
 ```
 
-[Proposed RFC 0347](../rfcs/0347-cpu-isa-comparison.md) requires separate
-review and authorization for each native configuration. This change
-contains no build trigger, launcher or new runtime admission. Neither
-target has an observation under this protocol.
+[RFC 0347](../rfcs/0347-cpu-isa-comparison.md) requires separate review and
+authorization for each native configuration. The [M4 decision](evidence/CPU_ISA_0347.md)
+records the two observed configurations and explains how to replay the
+four process outputs offline. The original approvals are spent.
 
 ## Inspect the sources
 
@@ -82,7 +82,7 @@ measure transfers or authorize another operation.
 ## Inspect an image without running the binary
 
 The [static image check](../examples/cpu_isa_image.py) is an offline
-review step for output from a future authorized build. Call
+review step for output from an authorized build. Call
 `inspect_worker_image` with the exact target CPU, raw OCI config bytes,
 the one uncompressed layer, the config digest from the descriptor
 and the final worker SHA-256 from the separate build record. Check
@@ -108,7 +108,7 @@ program or that the host executes it natively. Preserve the separate
 authorization and provenance checks. An unexpected image format requires
 review before any change to the checker.
 
-## Evidence still required
+## Review requirements for each new comparison
 
 Use the [Linux host survey](CPU_ISA_HOSTS.md) to screen candidates
 before committing to a build. Repeat the checks on the actual hosts.

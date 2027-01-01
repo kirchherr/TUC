@@ -304,12 +304,12 @@ candidate, project-controlled reproduction and reviewed delivery. Independent
 validation remains a separate claim. Governance configuration, eligible
 review ownership and release provenance are explicit exit requirements.
 
-Completing that bounded delivery advances the proof ladder. The wider mission
-continues through an independently authored backend, a distinct physical
-vendor/ISA proof, separately reviewed performance evidence and an accepted
-organizational pilot. Existing
-same-project integration and hardware observations preserve their original
-scope; independent organizational adoption remains a separate result.
+The [M3 project review](docs/evidence/PROJECT_BACKEND_020.md) covered the
+installed backend contract. The [M4 CPU comparison](docs/evidence/CPU_ISA_0347.md)
+showed that one fixed program produced identical bits on x86-64 and AArch64.
+Independent backend authorship remains a separate goal. The wider mission
+continues through separately reviewed performance evidence and acceptance
+of a real workload by an outside organization.
 
 ### Objective Alpha
 

@@ -1,5 +1,9 @@
 # One ARM64 observation for RFC 0347
 
+The [M4 review](evidence/CPU_ISA_0347.md) records the successful preflight
+and computation on the corrected collector. Use the retained outputs for
+offline review. The previous approvals are spent.
+
 The [manual workflow](../.github/workflows/cpu-isa-arm-observe.yml) is specific
 to [one build job](https://github.com/kirchherr/TUC/actions/runs/52914728973/job/163820365298)
 on [the reviewed source](https://github.com/kirchherr/TUC/commit/ffe057b102159136c58abb83ba74304bcdb55093).

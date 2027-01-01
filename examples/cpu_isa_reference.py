@@ -118,7 +118,7 @@ def main(args: list[str] | None = None) -> int:
         if args:
             if _read_text(REFERENCE, LIMIT) != text:
                 raise ValueError("changed reference")
-            emit_public_text_report("Reference matches. Physical comparison pending.\n")
+            emit_public_text_report("Reference matches. This check covers expected bytes only.\n")
         else:
             emit_public_json_report(text)
         return 0
