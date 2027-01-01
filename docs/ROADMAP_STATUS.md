@@ -2,14 +2,16 @@
 
 ## Current delivery assessment
 
-**M0 through M3 are complete.** [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/)
+**M0 through M4 are complete.** [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/)
 delivers the bounded CPU model path. M3 uses project validation of the
 installed integration contract under [RFC 0346](../rfcs/0346-project-controlled-backend-validation.md).
 The [measurement package review](evidence/PROJECT_BACKEND_020.md) passed
 in two clean installations. The protected merge of
 [#159](https://github.com/kirchherr/TUC/pull/159) recorded M3 acceptance.
 Independent backend authorship remains unverified and optional.
-The next milestone is a distinct physical target under M4.
+For M4, both native CPU runs matched the fixed projection and ReLU.
+The [review and offline replay](evidence/CPU_ISA_0347.md) cover one
+program and vector. M5 requires a separate performance protocol.
 
 Reviewed engineering baseline: `3324f72390c3e5711f1be519fa400dfe906df621`,
 merged through PR #140. The bounded model-to-CPU path is implemented, including
@@ -66,8 +68,8 @@ identities and original observations are available for the freeze review.
 | M1 project validation | Completed in #151 with the [Linux run and offline audits](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
 | M2: accepted research release | Completed. [Release notes and verification commands](release/release-notes.md) · [Publication record](release/0.2.0/publication.json). |
 | M3 project backend validation | Completed in #159. The [project review](evidence/PROJECT_BACKEND_020.md) reproduced both assignments on the unchanged wheel. |
-| M4 distinct physical vendor or ISA | [CPU comparison proposed](../rfcs/0347-cpu-isa-comparison.md). [Offline checks](CPU_ISA_COMPARISON.md) cover the reference, two source plans and transcript format. Both physical observations remain pending. |
-| M5: performance | Future separate protocol; existing performance claim gates remain in force. |
+| M4 distinct physical vendor or ISA | Completed under [RFC 0347](../rfcs/0347-cpu-isa-comparison.md). [x86-64 and AArch64 evidence](evidence/CPU_ISA_0347.md) covers exact bytes and logical copies on the two CPUs. |
+| M5: performance | Next. Review the baseline, methodology, overhead and interpretation criteria before measurements. |
 | M6: organizational pilot | Open long-term adoption goal; requires a real outside workload and attributable acceptance of declared integration/operation criteria. |
 
 Both #140 full suites passed 7,768 tests and two skips. The merged installed

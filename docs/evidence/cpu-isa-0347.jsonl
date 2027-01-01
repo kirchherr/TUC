@@ -1,0 +1,4 @@
+{"schema":"tuc.cpu_isa_worker.v0","cpu":"x86_64","plan":"sha256:781fec1ffe74eab719b5dc044cee0d999374308a8fc8bc5bc02265486eb3cb2a","process_guard":true,"input_copy_bytes":[0,0],"mode":"preflight","calls":[0,0],"exact":[false,false]}
+{"schema":"tuc.cpu_isa_worker.v0","cpu":"x86_64","plan":"sha256:781fec1ffe74eab719b5dc044cee0d999374308a8fc8bc5bc02265486eb3cb2a","process_guard":true,"input_copy_bytes":[128,64],"mode":"execute","calls":[1,1],"exact":[true,true]}
+{"schema":"tuc.cpu_isa_worker.v0","cpu":"aarch64","plan":"sha256:d2402d757caca7a53a584ebb25e9ae1f60171eb5a1d054a9a575a568e0afb961","process_guard":true,"input_copy_bytes":[0,0],"mode":"preflight","calls":[0,0],"exact":[false,false]}
+{"schema":"tuc.cpu_isa_worker.v0","cpu":"aarch64","plan":"sha256:d2402d757caca7a53a584ebb25e9ae1f60171eb5a1d054a9a575a568e0afb961","process_guard":true,"input_copy_bytes":[128,64],"mode":"execute","calls":[1,1],"exact":[true,true]}

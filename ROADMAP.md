@@ -4,7 +4,7 @@
 
 The [TUC Master Plan](TUC_MASTER_PLAN.md) leads this roadmap.
 
-**M0–M3 are complete for [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/).**
+**M0–M4 are complete.** M0–M3 cover [TUC 0.2.0](https://pypi.org/project/tuc/0.2.0/).
 In [#159](https://github.com/kirchherr/TUC/pull/159), the project
 validated a new backend package and reproduced its compiler assignments
 using the installed wheel without changing TUC core.
@@ -15,9 +15,11 @@ from [#158](https://github.com/kirchherr/TUC/pull/158) records
 The [project review](docs/evidence/PROJECT_BACKEND_020.md) records two
 clean installations. Independent authorship remains unverified and optional.
 
-The [next experiment](rfcs/0347-cpu-isa-comparison.md) proposes
-an x86-64 and AArch64 comparison for M4. The [source plans](docs/CPU_ISA_COMPARISON.md)
-can be checked offline. Both physical runs remain pending.
+For M4, the [two CPU runs](docs/evidence/CPU_ISA_0347.md) matched the same
+32 projection bytes and 32 ReLU bytes on x86-64 and AArch64.
+[RFC 0347](rfcs/0347-cpu-isa-comparison.md) limits this result to one
+fixed C11 workload. The installed runtime still targets Linux x86-64.
+M5 is next. Agree on a benchmark protocol before collecting timings.
 
 [PR #150](https://github.com/kirchherr/TUC/pull/150) recorded the reviewed
 [0.2.0 candidate](docs/evidence/RESEARCH_CANDIDATE_9FB35EF.md) from protected
@@ -49,7 +51,7 @@ amendment in [RFC0344](rfcs/0344-project-controlled-release-validation.md).
 | M5 | Performance evidence | Existing performance gates accept methodology, overhead, native comparison and interpreted measurements. |
 | M6 | Organizational pilot | An outside organization accepts a real declared workload, supported interfaces, operation/admission criteria and recorded integration effort. |
 
-M3–M6 continue the larger TUC mission. New feature proposals must identify
+M5 and M6 remain open. New feature proposals must identify
 what evidence of hardware independence they will supply.
 
 ## Implemented model path and evidence
@@ -1786,9 +1788,9 @@ Go/No-Go:
 4. **M3** closed in #159 with [project evidence](docs/evidence/PROJECT_BACKEND_020.md)
    for the original release. The review records the package design,
    effort, negative cases and reproduced assignments without core changes.
-5. **M4** needs review and source-bound authorization for the proposed
-   CPU comparison. Preserve RFCs 0302-0304 and all
-   later accepted CPU/GPU observations with their original claim boundaries.
+5. **M4** closed for the [fixed CPU comparison](docs/evidence/CPU_ISA_0347.md).
+   Replay the recorded outputs offline. Earlier CPU and GPU observations
+   retain their original scope.
 6. **M5:** evaluate planner overhead and native performance only after the
    existing methodology, provenance, security and interpretation gates are met.
 7. **M6:** secure attributable acceptance of a scoped organizational pilot,

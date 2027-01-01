@@ -53,8 +53,9 @@ request and cumulative budgets define its scope. C11/CUDA/mixed source planning
 remains available; this runtime admits only the existing all-C11 Linux x86-64
 boundary. The capability and planning contracts stay hardware-neutral.
 
-M0 through M3 are complete for this scope. M4 now requires a distinct
-physical target. Performance evidence and an accepted organizational
+M0 through M3 are complete for this release. M4 adds a separate
+[physical comparison](evidence/CPU_ISA_0347.md) of one static program on
+x86-64 and AArch64. Performance evidence and an accepted organizational
 pilot remain separate milestones. The bounded release grants no
 production source, plugin or general native backend admission.
 
@@ -130,13 +131,13 @@ are separate optional results.
 | M1 | Reproduce the candidate under project control. Maintainer and Codeowner. | Fresh core, session and CLI results, execution and host record, signed package identities and passing offline audits. | Completed in #151 at `abc9402` for the [original wheel](evidence/PROJECT_REPRODUCTION_9FB35EF.md). |
 | M2 | Publish the accepted bounded research release. Release owner and eligible approver. | Protected exact-source release, wheel/sdist, checksums, SBOM and verified provenance. Release notes bind M1's result and state the supported boundary. | Completed. [Protected publication](https://github.com/kirchherr/TUC/actions/runs/50807286787) and [verification of the two PyPI downloads](release/0.2.0/publication.json) passed. |
 | M3 | Validate the installed backend contract. Project author and maintainer. | New data-only package, design and effort record, negative cases, assignments and byte-identical reproduction on the unchanged release. | Completed in [#159](https://github.com/kirchherr/TUC/pull/159) at [`e5eeb0a`](https://github.com/kirchherr/TUC/commit/e5eeb0a7f5244ca427fbe6b68051c3d6582fa079). [Project evidence](evidence/PROJECT_BACKEND_020.md) met [RFC 0346](../rfcs/0346-project-controlled-backend-validation.md). |
-| M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | [CPU comparison proposed](../rfcs/0347-cpu-isa-comparison.md). [Source plans and offline review](CPU_ISA_COMPARISON.md) prepared. New x86-64 and AArch64 runs are pending. |
-| M5 | Evaluate performance under a separate accepted protocol. Benchmark/review owners. | Planner overhead, native reference provenance, methodology, repeated measurements and interpretation accepted by the existing performance gates. | Future; performance claims remain gated. |
+| M4 | Add a distinct physical portability proof. Hardware operator and compiler/runtime reviewer. | One bounded neutral workload on another vendor or ISA, reviewed source/images/host boundary, correctness and transfer evidence with attributable observations. | Completed under [RFC 0347](../rfcs/0347-cpu-isa-comparison.md). The [two native CPU observations](evidence/CPU_ISA_0347.md) matched both references and the planned host copies. |
+| M5 | Evaluate performance under a separate accepted protocol. Benchmark/review owners. | Planner overhead, native reference provenance, methodology, repeated measurements and interpretation accepted by the existing performance gates. | Next. Review the protocol before benchmarks. Performance claims remain gated. |
 | M6 | Obtain scoped organizational adoption. Pilot organization, maintainer and applicable security reviewers. | Attributable acceptance for a declared real workload, support/compatibility and operational criteria, reviewed admission boundaries and documented integration effort/risk. | Open long-term goal; an organization and pilot workload have not been assigned. |
 
-M4 preparation and M6 pilot design can proceed in parallel. M4/M5 need their own
-concrete RFC, hardware availability and source-bound execution authorization.
-They do not reopen arbitrary source, plugin or device authority by default.
+M5 preparation and M6 pilot design can proceed in parallel. M5 needs its
+own RFC, hardware and source-bound execution authorization. The M4 approvals
+covered only the recorded operations.
 M6 uses the validated integration/portability results applicable to its pilot;
 M5 is required for performance claims or pilot performance acceptance criteria.
 
@@ -246,8 +247,8 @@ The [master plan](../TUC_MASTER_PLAN.md) succeeds when an outside hardware
 organization can integrate with less effort and risk than maintaining its own
 stack. M3 tests the technical integration contract. Outside onboarding
 cost and organizational acceptance remain unmeasured by a project run.
-M4/M5 then test physical portability and performance
-with their own falsifiable acceptance protocols. M6 records an outside
+M4 tested one physical portability case. M5 must evaluate performance
+under its own protocol. M6 records an outside
 organization's actual workload, supported interface/platform agreement,
 operation/recovery expectations, relevant security/admission review and
 integration effort compared with its stated alternative. Its acceptance closes

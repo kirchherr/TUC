@@ -24,7 +24,7 @@ def test_reference_round_trip_without_starting_a_worker(monkeypatch, capsys):
     assert captured.err == ""
     assert captured.out.encode() == reference.REFERENCE.read_bytes()
     assert reference.main(["--check"]) == 0
-    assert capsys.readouterr().out == "Reference matches. Physical comparison pending.\n"
+    assert capsys.readouterr().out == "Reference matches. This check covers expected bytes only.\n"
 
 
 def test_exact_projection_and_terminal_binary32_are_distinct():

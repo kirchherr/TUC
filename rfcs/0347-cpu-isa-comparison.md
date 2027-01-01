@@ -1,9 +1,9 @@
 # RFC 0347 — Compare one fixed C11 workload across CPU instruction sets
 
-**Proposed.** The reference and two [source plans](../docs/CPU_ISA_COMPARISON.md)
-can be checked offline. Both new physical observations, the target-specific
-build review and authorization are open.
-This proposal grants no permission to build or execute native artifacts.
+**Accepted for the recorded pair.** The [M4 decision](../docs/evidence/CPU_ISA_0347.md)
+covers the x86-64 and AArch64 observations for the two
+[source plans](../docs/CPU_ISA_COMPARISON.md). New builds and executions
+require fresh authorization.
 
 ## Experiment
 
@@ -42,7 +42,8 @@ errors masked by ReLU.
 The [reference file](../tests/golden/proofs/cpu_isa_reference.json)
 retains SHA-256 values for both buffers. It contains expected data only.
 The command neither compiles C nor runs a worker. It accepts no input
-path, target override or execution switch. A successful check leaves M4 open.
+path, target override or execution switch. A reference check alone cannot
+establish physical execution.
 
 The [source preparation](../examples/cpu_isa_plans.py) keeps the shared
 functions fixed and binds each target to its own builder manifest and
@@ -86,7 +87,7 @@ must come from separately reviewed records.
    do not measure memory traffic. No host-to-device transfer is required.
 
 The hardware operator and compiler/runtime reviewer must assess both runs
-before a separate evidence decision can close M4. A pass would apply only
-to this program, vector and pair of native configurations. It would confer
-no general backend admission, cross-vendor accelerator support, performance
+before a separate evidence decision can close M4. Acceptance applies only
+to this program, vector and pair of native configurations. It confers no
+general backend admission, cross-vendor accelerator support, performance
 claim or M6 acceptance.
